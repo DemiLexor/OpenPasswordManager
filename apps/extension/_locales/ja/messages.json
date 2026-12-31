@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "OpenPassword – パスワードマネージャー"
+  },
+  "extDesc": {
+    "message": "OpenPassword のログイン情報とパスキーをブラウザで自動入力。デスクトップアプリとエンドツーエンドで暗号化通信します。"
+  },
+  "cmdFill": {
+    "message": "このサイトのログインを入力"
+  }
+}

@@ -22,7 +22,9 @@
       "nsis",
       "msi"
     ],
-    "publisher": "DemiLexor",
+    "publisher": "CloudBird Technologies",
+    "copyright": "© 2026 DemiLexor · CloudBird Technologies",
+    "homepage": "https://github.com/DemiLexor/OpenPasswordManager",
     "category": "Utility",
     "shortDescription": "Open-source, local-first password manager",
     "resources": {

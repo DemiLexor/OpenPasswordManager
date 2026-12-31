@@ -1,6 +1,6 @@
 # Contributing to OpenPassword
 
-Thank you for helping! Bug reports, ideas, translations and pull requests are welcome.
+OpenPassword is developed by CloudBird Technologies and maintained by DemiLexor. Thank you for helping! Bug reports, ideas, translations and pull requests are welcome.
 
 ## Reporting a bug
 

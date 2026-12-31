@@ -32,12 +32,14 @@
   Geschrieben in Rust. Füllt im Browser aus, entsperrt mit Windows Hello und teilt sicher mit deiner Familie oder deinem Team.
 </p>
 
+<p align="center"><sub>Entwickelt von <b>CloudBird Technologies</b> · gepflegt von <a href="https://github.com/DemiLexor">DemiLexor</a></sub></p>
+
 <table align="center">
   <tr>
     <td align="center" width="25%"><h3>2 Geheimnisse</h3>Master-Passwort + 128-Bit-Secret-Key (geheimer Schlüssel)<br><sub>eine gestohlene Tresordatei ist ohne beides wertlos</sub></td>
     <td align="center" width="25%"><h3>100 %</h3>verschlüsselt auf der Festplatte<br><sub>auch Titel, URLs, Tags und Tresornamen</sub></td>
     <td align="center" width="25%"><h3>0</h3>Server oder Konten nötig<br><sub>die Synchronisierung ist Ende-zu-Ende-verschlüsselt</sub></td>
-    <td align="center" width="25%"><h3>74</h3>End-to-End-Tests<br><sub>in echtem Chrome und echten Terminals</sub></td>
+    <td align="center" width="25%"><h3>79</h3>End-to-End-Tests<br><sub>in echtem Chrome und echten Terminals</sub></td>
   </tr>
 </table>
 
@@ -184,4 +186,4 @@ OpenPassword hat keine Telemetrie und kein Konto. Online geht die App nur für D
 
 ## Lizenz
 
-[MIT](../../LICENSE) © DemiLexor. Name, Logo und Symbol von OpenPassword befinden sich in [`docs/brand/`](../brand).
+[MIT](../../LICENSE) © DemiLexor · entwickelt von CloudBird Technologies. Name, Logo und Symbol von OpenPassword befinden sich in [`docs/brand/`](../brand).

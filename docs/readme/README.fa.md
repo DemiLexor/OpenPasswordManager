@@ -34,6 +34,8 @@
   نوشته‌شده با Rust. در مرورگر شما فرم‌ها را پر می‌کند، با Windows Hello باز می‌شود و به‌شکلی امن با خانواده یا تیمتان به اشتراک می‌گذارد.
 </p>
 
+<p align="center"><sub>توسعه توسط <b>CloudBird Technologies</b> · نگهداری توسط <a href="https://github.com/DemiLexor">DemiLexor</a></sub></p>
+
 <table align="center">
   <tr>
     <td align="center" width="25%"><h3>۲ راز</h3>رمز عبور اصلی + Secret Key ‏۱۲۸ بیتی<br><sub>فایل گاوصندوقِ دزدیده‌شده بدون هر دو بی‌فایده است</sub></td>
@@ -198,6 +200,6 @@ OpenPassword هیچ تله‌متری‌ای ندارد و حساب کاربری
 
 ## مجوز
 
-[MIT](../../LICENSE) © DemiLexor. نام، لوگو و نماد OpenPassword در [`docs/brand/`](../brand) قرار دارند.
+[MIT](../../LICENSE) © DemiLexor · توسعه توسط CloudBird Technologies. نام، لوگو و نماد OpenPassword در [`docs/brand/`](../brand) قرار دارند.
 
 </div>

@@ -355,6 +355,36 @@ struct Request {
     user_handle: String,
     #[serde(default)]
     allow: Vec<String>,
+    /// Generator options from the extension (all optional; safe defaults).
+    #[serde(default)]
+    generator: Option<GenRequest>,
+}
+
+#[derive(Deserialize, Clone)]
+struct GenRequest {
+    #[serde(default)]
+    kind: String,
+    #[serde(default)]
+    length: usize,
+    #[serde(default = "yes")]
+    digits: bool,
+    #[serde(default = "yes")]
+    symbols: bool,
+}
+
+fn yes() -> bool {
+    true
+}
+
+/// Clamped generator options: random passwords 8–64 characters, PINs 4–12 digits.
+fn generator_options(g: Option<&GenRequest>) -> GeneratorOptions {
+    let g = g.cloned().unwrap_or(GenRequest { kind: String::new(), length: 0, digits: true, symbols: true });
+    if g.kind == "pin" {
+        let length = if g.length == 0 { 6 } else { g.length.clamp(4, 12) };
+        return GeneratorOptions { length, lowercase: false, uppercase: false, digits: true, symbols: false, avoid_ambiguous: false };
+    }
+    let length = if g.length == 0 { 20 } else { g.length.clamp(8, 64) };
+    GeneratorOptions { length, lowercase: true, uppercase: true, digits: g.digits, symbols: g.symbols, avoid_ambiguous: true }
 }
 
 fn handle_msg(msg: &Value, app: &AppHandle, state: &AppState) -> Value {
@@ -438,7 +468,7 @@ fn run(req: &Request, pid: &str, app: &AppHandle, state: &AppState) -> Result<Va
             Ok(Value::Null)
         }
         "generate" => {
-            let opts = GeneratorOptions { length: 20, lowercase: true, uppercase: true, digits: true, symbols: true, avoid_ambiguous: true };
+            let opts = generator_options(req.generator.as_ref());
             generator::generate_password(&opts).map(|p| json!({ "password": p.as_str() })).map_err(|_| "internal")
         }
         "logins" => {
@@ -814,6 +844,19 @@ pub(crate) fn browser_open_extension_dir(app: AppHandle) -> CmdResult<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn generator_options_are_clamped() {
+        let g = |v: Value| generator_options(serde_json::from_value::<GenRequest>(v).ok().as_ref());
+        let d = generator_options(None);
+        assert_eq!((d.length, d.digits, d.symbols, d.lowercase), (20, true, true, true));
+        let pin = g(json!({ "kind": "pin", "length": 99 }));
+        assert_eq!((pin.length, pin.lowercase, pin.uppercase, pin.symbols, pin.digits), (12, false, false, false, true));
+        assert_eq!(g(json!({ "kind": "pin" })).length, 6);
+        let r = g(json!({ "kind": "random", "length": 2, "symbols": false }));
+        assert_eq!((r.length, r.symbols, r.digits), (8, false, true));
+        assert_eq!(g(json!({ "length": 500 })).length, 64);
+    }
 
     #[test]
     fn pairing_code_and_key_agree() {

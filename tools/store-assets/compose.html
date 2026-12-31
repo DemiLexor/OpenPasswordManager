@@ -1,0 +1,95 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; }
+  body { font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; color: #172033; background: #f8f5ef; position: relative; }
+  .split { position: absolute; inset: 0; display: grid; grid-template-columns: var(--left, 42%) 1fr; }
+  .split > .l { display: flex; flex-direction: column; justify-content: center; padding: 0 30px 0 var(--pad, 72px); position: relative; z-index: 2; }
+  .split > .r { position: relative; background: #efe9df; overflow: hidden; }
+  h1 { font-size: var(--h1, 46px); line-height: 1.16; font-weight: 400; letter-spacing: -.01em; }
+  h1 b { font-weight: 700; color: #0b1b3a; }
+  .lead { margin-top: 18px; font-size: var(--lead, 19px); line-height: 1.5; color: #4b5568; max-width: 440px; }
+  .brand { position: absolute; left: var(--pad, 72px); bottom: 40px; display: flex; align-items: center; gap: 10px; font: 600 17px/1 "Segoe UI", sans-serif; color: #172033; }
+  .brand img { width: 30px; height: 30px; }
+  .brand small { font-weight: 400; color: #6b7385; font-size: 14px; }
+  .sparkle { position: absolute; color: #8aa4d6; font-size: 22px; opacity: .8; z-index: 1; }
+
+  /* Browser window drawn around the real screenshots. */
+  .win { position: absolute; border-radius: 14px; background: #fff; overflow: hidden;
+    box-shadow: 0 30px 70px rgba(23,32,51,.18), 0 0 0 1px rgba(23,32,51,.08); }
+  .bar { height: 46px; display: flex; align-items: center; gap: 10px; padding: 0 14px; background: #eef1f6; border-bottom: 1px solid #dfe4ec; }
+  .dots { display: flex; gap: 7px; } .dots i { width: 11px; height: 11px; border-radius: 50%; background: #d3d8e1; display: block; }
+  .url { flex: 1; height: 30px; border-radius: 15px; background: #fff; display: flex; align-items: center; gap: 8px; padding: 0 14px; font: 14px/1 "Segoe UI", sans-serif; color: #3c4658; }
+  .url svg { width: 13px; height: 13px; color: #6b7385; }
+  .tb { position: relative; width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+  .tb.on { background: #dfe6f3; }
+  .tb img { width: 20px; height: 20px; }
+  .tb .badge { position: absolute; right: -3px; bottom: -2px; min-width: 15px; height: 15px; border-radius: 8px; background: #0a6cff; color: #fff;
+    font: 700 10px/15px "Segoe UI", sans-serif; text-align: center; padding: 0 4px; }
+  .win .page { display: block; width: 100%; }
+  .popup { position: absolute; border-radius: 12px; overflow: hidden; box-shadow: 0 22px 60px rgba(23,32,51,.28), 0 0 0 1px rgba(23,32,51,.1); }
+  .popup img { display: block; width: 100%; }
+
+  /* Promo tiles */
+  .tile { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 18px;
+    background: radial-gradient(circle at 80% 10%, #2a7bff 0, transparent 55%), linear-gradient(135deg, #0a3ea8, #0a6cff); color: #fff; }
+  .tile img { width: 92px; height: 92px; filter: drop-shadow(0 8px 20px rgba(0,0,0,.25)); }
+  .tile h2 { font: 700 36px/1.05 "Segoe UI Variable Display", "Segoe UI", sans-serif; }
+  .tile p { font-size: 16px; opacity: .9; margin-top: 8px; max-width: 220px; line-height: 1.35; }
+</style>
+</head>
+<body>
+<script>
+(() => {
+  const q = new URLSearchParams(location.search);
+  const scene = q.get('scene'), lang = q.get('lang') || 'en', es = lang === 'es';
+  const raw = (n) => `/out/raw/${n}-${lang}.png`;
+  const ICON = '/ext/icons/icon128.png';
+  const S = {
+    autofill: es ? ['Inicia sesión con <b>un clic</b>, en cualquier sitio.', 'OpenPassword reconoce el formulario y te ofrece las cuentas guardadas de ese sitio. Nada se rellena sin que tú lo pidas.']
+                 : ['Sign in with <b>one click</b>, on any site.', 'OpenPassword spots the sign-in form and offers the accounts you saved for that site. Nothing is filled until you ask.'],
+    generator: es ? ['Genera <b>contraseñas seguras</b> con un clic.', 'Elige longitud, números, símbolos o un PIN y rellena el campo al instante. Tus preferencias se recuerdan.']
+                  : ['Generate <b>strong passwords</b> in one click.', 'Pick the length, numbers, symbols or a PIN, then fill the field instantly. Your choices are remembered.'],
+    passkeys: es ? ['Entra con <b>passkeys</b>, sin contraseñas.', 'Crea y usa passkeys guardadas en OpenPassword en los sitios que las admiten, con la misma seguridad que en tu teléfono.']
+                 : ['Sign in with <b>passkeys</b>, no passwords needed.', 'Create and use passkeys stored in OpenPassword on sites that support them.'],
+    popup: es ? ['Tus cuentas, <b>a mano en la barra</b>.', 'Rellena, copia el usuario, la contraseña o el código 2FA. El portapapeles se borra solo.']
+              : ['Your logins, <b>right in the toolbar</b>.', 'Fill, or copy the username, password or 2FA code. The clipboard clears itself.'],
+    save: es ? ['<b>Privado por diseño.</b> Y guarda lo nuevo solo.', 'Tu bóveda vive cifrada en tu PC. La extensión habla con la app de escritorio cifrado de extremo a extremo. Código abierto.']
+             : ['<b>Private by design.</b> Saves new logins for you.', 'Your vault stays encrypted on your PC. The extension talks to the desktop app end-to-end encrypted. Open source.'],
+  };
+  const brand = `<div class="brand"><img src="${ICON}">OpenPassword <small>· CloudBird Technologies</small></div>`;
+  const lock = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+  const win = (img, { x, y, w, on = false, badge = '3' }) =>
+    `<div class="win" style="left:${x}px;top:${y}px;width:${w}px"><div class="bar"><div class="dots"><i></i><i></i><i></i></div>
+      <div class="url">${lock}nimbus.example/login</div><div class="tb ${on ? 'on' : ''}"><img src="${ICON}"><span class="badge">${badge}</span></div></div>
+      <img class="page" src="${img}"></div>`;
+  const sparkles = (list) => list.map(([x, y, s]) => `<span class="sparkle" style="left:${x}px;top:${y}px;font-size:${s}px">✦</span>`).join('');
+
+  if (scene === 'tile') {
+    document.body.innerHTML = `<div class="tile"><img src="${ICON}"><div><h2>OpenPassword</h2><p>${es ? 'Gestor de contraseñas libre, local y cifrado' : 'Free, local-first, encrypted password manager'}</p></div></div>`;
+    return;
+  }
+  if (scene === 'marquee') {
+    document.body.style.setProperty('--left', '46%');
+    document.body.style.setProperty('--h1', '54px');
+    document.body.innerHTML = `<div class="split"><div class="l"><h1>${es ? 'Tus contraseñas, <b>en tu PC</b>. Rellenadas con <b>un clic</b>.' : 'Your passwords, <b>on your PC</b>. Filled in <b>one click</b>.'}</h1>
+      <p class="lead">${es ? 'OpenPassword: gestor de contraseñas libre, local y cifrado de extremo a extremo.' : 'OpenPassword: a free, local-first password manager, end-to-end encrypted.'}</p>${brand}</div>
+      <div class="r">${win(raw('site-menu'), { x: 30, y: 60, w: 580, on: true })}<div class="popup" style="left:302px;top:112px;width:300px"><img src="${raw('popup-generator')}"></div></div></div>`;
+    return;
+  }
+  const [h, lead] = S[scene];
+  let right = '';
+  if (scene === 'autofill') right = win(raw('site-menu'), { x: 40, y: 90, w: 660 });
+  if (scene === 'passkeys') right = win(raw('site-passkey'), { x: 40, y: 90, w: 660 });
+  if (scene === 'save') right = win(raw('site-save'), { x: 40, y: 90, w: 660 });
+  if (scene === 'generator') right = win(raw('site-plain'), { x: 40, y: 90, w: 660, on: true }) + `<div class="popup" style="left:326px;top:142px;width:360px"><img src="${raw('popup-generator')}"></div>`;
+  if (scene === 'popup') right = win(raw('site-plain'), { x: 40, y: 90, w: 660, on: true }) + `<div class="popup" style="left:326px;top:142px;width:360px"><img src="${raw('popup-logins')}"></div>`;
+  document.body.innerHTML = `<div class="split"><div class="l"><h1>${h}</h1><p class="lead">${lead}</p>${brand}</div>
+    <div class="r">${right}${sparkles([[24, 40, 26], [700, 30, 18], [36, 700, 16], [690, 690, 24]])}</div></div>`;
+})();
+</script>
+</body>
+</html>

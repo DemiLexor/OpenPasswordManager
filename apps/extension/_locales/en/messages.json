@@ -1,5 +1,11 @@
 {
-  "extName": { "message": "OpenPassword" },
-  "extDesc": { "message": "Fills your OpenPassword logins in the browser. Talks to the desktop app with end-to-end encryption." },
-  "cmdFill": { "message": "Fill this site's login" }
+  "extName": {
+    "message": "OpenPassword – Password Manager"
+  },
+  "extDesc": {
+    "message": "Fill your OpenPassword logins and passkeys in the browser. Works with the desktop app, end-to-end encrypted."
+  },
+  "cmdFill": {
+    "message": "Fill this site's login"
+  }
 }

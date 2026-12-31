@@ -32,12 +32,14 @@
   Rust ile yazıldı. Tarayıcınızda otomatik doldurur, Windows Hello ile kilidi açılır ve ailenizle ya da ekibinizle güvenle paylaşım yapar.
 </p>
 
+<p align="center"><sub>Geliştiren: <b>CloudBird Technologies</b> · bakımcı: <a href="https://github.com/DemiLexor">DemiLexor</a></sub></p>
+
 <table align="center">
   <tr>
     <td align="center" width="25%"><h3>2 sır</h3>ana parola + 128 bit Secret Key<br><sub>çalınan bir kasa dosyası ikisi olmadan işe yaramaz</sub></td>
     <td align="center" width="25%"><h3>%100</h3>diskte şifreli<br><sub>başlıklar, URL'ler, etiketler ve kasa adları da</sub></td>
     <td align="center" width="25%"><h3>0</h3>sunucu ya da hesap gerekmez<br><sub>eşitleme uçtan uca şifrelidir</sub></td>
-    <td align="center" width="25%"><h3>74</h3>uçtan uca test<br><sub>gerçek Chrome'da ve gerçek terminallerde</sub></td>
+    <td align="center" width="25%"><h3>79</h3>uçtan uca test<br><sub>gerçek Chrome'da ve gerçek terminallerde</sub></td>
   </tr>
 </table>
 
@@ -184,4 +186,4 @@ OpenPassword'de telemetri ve hesap yoktur. Yalnızca görebildiğiniz ve kapatab
 
 ## Lisans
 
-[MIT](../../LICENSE) © DemiLexor. OpenPassword adı, logosu ve simgesi [`docs/brand/`](../brand) klasöründedir.
+[MIT](../../LICENSE) © DemiLexor · geliştiren: CloudBird Technologies. OpenPassword adı, logosu ve simgesi [`docs/brand/`](../brand) klasöründedir.

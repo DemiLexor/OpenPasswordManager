@@ -376,6 +376,31 @@ async function navigate(p, url) {
   fs.writeFileSync(path.join(os.tmpdir(), 'op-e2e-shot-popup.png'), Buffer.from((await send('Page.captureScreenshot', { format: 'png' }, pop)).data, 'base64'));
   execFileSync('powershell', ['-NoProfile', '-Command', 'Set-Clipboard -Value " "']);
 
+  // 11b. Popup generator: options are honoured and "Fill" puts the password in the page.
+  await ev('window.close()', pop).catch(() => {});
+  await sleep(300);
+  await navigate(p, `${BASE}/signup`);
+  await ev(`chrome.tabs.query({ url: '${BASE}/*' }).then(([t]) => chrome.tabs.update(t.id, { active: true })).then(() => true)`, sws);
+  pop = await openPopup();
+  await poll(() => ev('document.querySelector(".pw-box .pw span:not(:empty)") && !/•/.test(document.querySelector(".pw-box").textContent) ? 1 : null', pop));
+  const firstPw = await ev('document.querySelector(".pw-box").textContent', pop);
+  ok('popup generator shows a 20-character password', firstPw.length === 20, firstPw.length);
+  await ev('document.querySelector(".chev").click()', pop);
+  await ev('(() => { const t = [...document.querySelectorAll(".opt")].find((o) => /Símbolos|Symbols/.test(o.textContent)).querySelector("input"); t.click(); return true; })()', pop);
+  const noSym = await poll(async () => { const v = await ev('document.querySelector(".pw-box").textContent', pop); return v !== firstPw && v; });
+  ok('turning symbols off removes them', !!noSym && /^[A-Za-z0-9]+$/.test(noSym), noSym);
+  await ev('(() => { const s = document.querySelector(".opt select"); s.value = "pin"; s.dispatchEvent(new Event("change")); return true; })()', pop);
+  const pin = await poll(async () => { const v = await ev('document.querySelector(".pw-box").textContent', pop); return /^\d{6}$/.test(v) && v; });
+  ok('PIN mode gives 6 digits', !!pin, pin);
+  const stored = await ev('chrome.storage.local.get("generator").then((r) => r.generator)', pop);
+  ok('generator preferences are remembered', stored?.kind === 'pin' && stored?.symbols === false, JSON.stringify(stored));
+  await ev('document.querySelector(".gen-actions .btn.primary").click()', pop);
+  await sleep(700);
+  const gp = await ev('[pw.value, pw2.value]', p.s);
+  ok('popup "Fill" puts the generated password in both fields', gp[0] === pin && gp[1] === pin, JSON.stringify(gp));
+  // Restore defaults for the rest of the run / later runs.
+  await ev('chrome.storage.local.remove("generator").then(() => true)', sws);
+
   // 12. Locked vault: nothing is answered.
   ctxs.length = 0; await send('Runtime.disable', {}, p.s); await send('Runtime.enable', {}, p.s); await sleep(300);
   iso = ctxs.find((c) => c.auxData?.type === 'isolated');

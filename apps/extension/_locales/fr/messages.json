@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "OpenPassword – Gestionnaire de mots de passe"
+  },
+  "extDesc": {
+    "message": "Remplit vos identifiants et clés d'accès OpenPassword dans le navigateur. Chiffré de bout en bout avec l'app de bureau."
+  },
+  "cmdFill": {
+    "message": "Remplir l'identifiant de ce site"
+  }
+}

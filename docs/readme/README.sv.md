@@ -32,12 +32,14 @@
   Skrivet i Rust. Fyller i åt dig i webbläsaren, låses upp med Windows Hello och delar säkert med familjen eller teamet.
 </p>
 
+<p align="center"><sub>Utvecklat av <b>CloudBird Technologies</b> · underhålls av <a href="https://github.com/DemiLexor">DemiLexor</a></sub></p>
+
 <table align="center">
   <tr>
     <td align="center" width="25%"><h3>2 hemligheter</h3>huvudlösenord + 128-bitars Secret Key<br><sub>en stulen valvfil är värdelös utan båda</sub></td>
     <td align="center" width="25%"><h3>100 %</h3>krypterat på disken<br><sub>även titlar, webbadresser, taggar och valvnamn</sub></td>
     <td align="center" width="25%"><h3>0</h3>servrar eller konton behövs<br><sub>synkroniseringen är end-to-end-krypterad</sub></td>
-    <td align="center" width="25%"><h3>74</h3>end-to-end-tester<br><sub>i riktig Chrome och riktiga terminaler</sub></td>
+    <td align="center" width="25%"><h3>79</h3>end-to-end-tester<br><sub>i riktig Chrome och riktiga terminaler</sub></td>
   </tr>
 </table>
 
@@ -184,4 +186,4 @@ OpenPassword har ingen telemetri och inget konto. Den går bara ut på nätet f�
 
 ## Licens
 
-[MIT](../../LICENSE) © DemiLexor. Namnet, logotypen och ikonen för OpenPassword finns i [`docs/brand/`](../brand).
+[MIT](../../LICENSE) © DemiLexor · utvecklat av CloudBird Technologies. Namnet, logotypen och ikonen för OpenPassword finns i [`docs/brand/`](../brand).

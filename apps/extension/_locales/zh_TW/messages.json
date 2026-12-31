@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "OpenPassword – 密碼管理工具"
+  },
+  "extDesc": {
+    "message": "在瀏覽器中自動填入 OpenPassword 登入資訊與通行密鑰。與桌面應用程式端對端加密通訊。"
+  },
+  "cmdFill": {
+    "message": "填入此網站的登入資訊"
+  }
+}

@@ -14,6 +14,9 @@ const T = es ? {
   fill: 'Rellenar', copyUser: 'Copiar usuario', copyPass: 'Copiar contraseña', copyTotp: 'Copiar código 2FA',
   copied: 'Copiado', copiedSecret: 'Copiado · se borrará del portapapeles automáticamente', generate: 'Generar', newPassword: 'Contraseña segura', disconnect: 'Desconectar', disconnectQ: '¿Desconectar esta extensión de OpenPassword?',
   error: 'Algo salió mal', retry: 'Reintentar', shortcut: 'Atajo: Ctrl+Shift+L', fillFailed: 'No se encontraron campos de inicio de sesión en la página.',
+  generator: 'Generador de contraseñas', copy: 'Copiar', fillPw: 'Rellenar', type: 'Tipo', random: 'Contraseña aleatoria', pin: 'PIN',
+  chars: 'Caracteres', digits: 'Números', numbers: 'Dígitos', symbols: 'Símbolos', noPwField: 'No hay un campo de contraseña en esta página.',
+  logins: 'Inicios de sesión', options: 'Opciones', by: 'por CloudBird Technologies',
 } : {
   notInstalled: 'OpenPassword is not connected',
   notInstalledText: 'Install the OpenPassword desktop app and enable “Browser integration” in Settings. Then open this window again.',
@@ -27,6 +30,9 @@ const T = es ? {
   fill: 'Fill', copyUser: 'Copy username', copyPass: 'Copy password', copyTotp: 'Copy 2FA code',
   copied: 'Copied', copiedSecret: 'Copied · it will be cleared from the clipboard automatically', generate: 'Generate', newPassword: 'Strong password', disconnect: 'Disconnect', disconnectQ: 'Disconnect this extension from OpenPassword?',
   error: 'Something went wrong', retry: 'Retry', shortcut: 'Shortcut: Ctrl+Shift+L', fillFailed: 'No login fields were found on the page.',
+  generator: 'Password generator', copy: 'Copy', fillPw: 'Fill', type: 'Type', random: 'Random password', pin: 'PIN',
+  chars: 'Characters', digits: 'Numbers', numbers: 'Digits', symbols: 'Symbols', noPwField: 'There is no password field on this page.',
+  logins: 'Logins', options: 'Options', by: 'by CloudBird Technologies',
 };
 document.documentElement.lang = es ? 'es' : 'en';
 
@@ -56,6 +62,8 @@ const ICONS = {
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   refresh: '<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',
   copy: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
+  chevron: '<path d="m6 9 6 6 6-6"/>',
+  sparkle: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2.5M15.2 15.2l2.5 2.5M6.3 17.7l2.5-2.5M15.2 8.8l2.5-2.5"/>',
 };
 function icon(name) {
   const span = document.createElement('span');
@@ -157,21 +165,114 @@ function loginsView(s) {
   if (!s.url) nodes.push(h('p', { class: 'empty' }, T.noSite));
   else if (!s.logins.length) nodes.push(h('p', { class: 'empty' }, T.none));
   else {
+    nodes.push(h('div', { class: 'section' }, T.logins));
     nodes.push(h('div', { class: 'list' }, s.logins.map(loginRow)));
   }
-  const out = h('output', {}, '••••••••••••••••••••');
-  let generated = '';
-  const regen = async () => {
-    const r = await send({ type: 'generate' });
-    if (r?.ok) { generated = r.data; out.textContent = generated; }
-  };
-  nodes.push(h('div', { class: 'gen' },
-    out,
-    h('button', { class: 'icon', title: T.generate, onclick: regen }, icon('refresh')),
-    h('button', { class: 'btn', title: T.copyPass, onclick: async () => { if (!generated) await regen(); if (generated) copy(generated); } }, icon('copy'))));
-  nodes.push(h('div', { class: 'footer' }, h('span', { class: 'small' }, T.shortcut)));
+  nodes.push(generatorCard(!!s.url));
+  nodes.push(h('div', { class: 'footer' }, h('span', { class: 'small' }, T.shortcut), h('span', { class: 'small' }, T.by)));
   show(...nodes);
-  regen();
+}
+
+// ------------------------------------------------------------ password generator
+
+const GEN_DEFAULTS = { kind: 'random', length: 20, digits: true, symbols: true, open: false };
+
+/** Password with digits and symbols coloured; built from text nodes only. */
+function colored(pw) {
+  const out = h('output', { class: 'pw' });
+  for (const ch of pw) out.append(h('span', { class: /\d/.test(ch) ? 'dg' : /[^\p{L}]/u.test(ch) ? 'sy' : undefined }, ch));
+  return out;
+}
+
+function toggle(label, checked, onchange) {
+  const input = h('input', { type: 'checkbox', role: 'switch', checked });
+  input.addEventListener('change', () => onchange(input.checked));
+  return h('label', { class: 'opt' }, h('span', {}, label), h('span', { class: 'switch' }, input, h('span', { class: 'knob' })));
+}
+
+function generatorCard(canFill) {
+  const card = h('section', { class: 'card gen' });
+  let opts = { ...GEN_DEFAULTS };
+  let generated = '';
+  const out = h('div', { class: 'pw-box' }, colored('••••••••••••••••••••'));
+  const strength = h('div', { class: 'meter' }, h('span'));
+  const optsBox = h('div', { class: 'opts' });
+  const chevron = h('button', { class: 'icon chev', title: T.options, 'aria-expanded': 'false' }, icon('chevron'));
+
+  const save = () => chrome.storage.local.set({ generator: opts });
+  const regen = async () => {
+    const r = await send({ type: 'generate', options: opts });
+    if (!r?.ok) return;
+    generated = r.data;
+    out.replaceChildren(colored(generated));
+    // Rough strength bar: bits = length × log2(pool).
+    const pool = opts.kind === 'pin' ? 10 : 52 + (opts.digits ? 10 : 0) + (opts.symbols ? 25 : 0);
+    const bits = generated.length * Math.log2(pool);
+    const bar = strength.firstChild;
+    bar.style.width = `${Math.min(100, (bits / 128) * 100)}%`;
+    bar.className = bits >= 80 ? 'ok' : bits >= 50 ? 'mid' : 'low';
+  };
+
+  function renderOpts() {
+    const pin = opts.kind === 'pin';
+    const min = pin ? 4 : 8, max = pin ? 12 : 64;
+    opts.length = Math.min(max, Math.max(min, opts.length));
+    const num = h('input', { type: 'number', min, max, value: opts.length, class: 'num' });
+    const range = h('input', { type: 'range', min, max, value: opts.length });
+    const setLen = (v, from) => {
+      const n = Math.min(max, Math.max(min, parseInt(v, 10) || min));
+      opts.length = n;
+      if (from !== range) range.value = n;
+      if (from !== num) num.value = n;
+      save(); regen();
+    };
+    range.addEventListener('input', () => setLen(range.value, range));
+    num.addEventListener('change', () => setLen(num.value, num));
+    const kind = h('select', {}, h('option', { value: 'random' }, T.random), h('option', { value: 'pin' }, T.pin));
+    kind.value = opts.kind;
+    kind.addEventListener('change', () => { opts.kind = kind.value; opts.length = kind.value === 'pin' ? 6 : 20; save(); renderOpts(); regen(); });
+    optsBox.replaceChildren(
+      h('label', { class: 'opt' }, h('span', {}, T.type), kind),
+      h('div', { class: 'opt' }, h('span', {}, T.chars), h('div', { class: 'len' }, range, num)),
+      pin ? '' : toggle(T.digits, opts.digits, (v) => { opts.digits = v; save(); regen(); }),
+      pin ? '' : toggle(T.symbols, opts.symbols, (v) => { opts.symbols = v; save(); regen(); }),
+    );
+  }
+
+  const setOpen = (open) => {
+    opts.open = open;
+    optsBox.hidden = !open;
+    chevron.setAttribute('aria-expanded', String(open));
+    chevron.classList.toggle('up', open);
+  };
+  chevron.addEventListener('click', () => { setOpen(!opts.open); save(); });
+
+  const fillBtn = h('button', {
+    class: 'btn primary sm',
+    disabled: !canFill,
+    onclick: async () => {
+      if (!generated) return;
+      const r = await send({ type: 'fill-password', password: generated });
+      if (r?.ok) window.close(); else toast(T.noPwField);
+    },
+  }, T.fillPw);
+
+  card.append(
+    h('div', { class: 'card-head' }, h('span', { class: 'card-title' }, icon('sparkle'), T.generator), chevron),
+    h('div', { class: 'gen-actions' },
+      h('button', { class: 'btn sm', onclick: async () => { if (!generated) await regen(); if (generated) copy(generated); } }, icon('copy'), T.copy),
+      h('button', { class: 'icon', title: T.generate, onclick: regen }, icon('refresh')),
+      h('span', { class: 'grow' }),
+      fillBtn),
+    out, strength, optsBox);
+
+  chrome.storage.local.get('generator').then(({ generator }) => {
+    opts = { ...GEN_DEFAULTS, ...(generator && typeof generator === 'object' ? generator : {}) };
+    renderOpts();
+    setOpen(!!opts.open);
+    regen();
+  });
+  return card;
 }
 
 /** First letter of the title (or username) for the avatar; IP titles have none. */

@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "OpenPassword – Lösenordshanterare"
+  },
+  "extDesc": {
+    "message": "Fyller i dina OpenPassword-inloggningar och nycklar i webbläsaren. Fungerar med skrivbordsappen, totalsträckskrypterat."
+  },
+  "cmdFill": {
+    "message": "Fyll i inloggningen för den här webbplatsen"
+  }
+}

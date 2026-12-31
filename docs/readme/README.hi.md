@@ -32,12 +32,14 @@
   Rust में लिखा गया। आपके ब्राउज़र में अपने-आप भरता है, Windows Hello से खुलता है और आपके परिवार या टीम के साथ सुरक्षित रूप से शेयर करता है।
 </p>
 
+<p align="center"><sub>विकसित: <b>CloudBird Technologies</b> · अनुरक्षक: <a href="https://github.com/DemiLexor">DemiLexor</a></sub></p>
+
 <table align="center">
   <tr>
     <td align="center" width="25%"><h3>2 रहस्य</h3>मास्टर पासवर्ड + 128-बिट Secret Key<br><sub>चोरी हुई वॉल्ट फ़ाइल दोनों के बिना बेकार है</sub></td>
     <td align="center" width="25%"><h3>100%</h3>डिस्क पर एन्क्रिप्टेड<br><sub>शीर्षक, URL, टैग और वॉल्ट के नाम भी</sub></td>
     <td align="center" width="25%"><h3>0</h3>सर्वर या अकाउंट की ज़रूरत<br><sub>सिंक एंड-टू-एंड एन्क्रिप्टेड है</sub></td>
-    <td align="center" width="25%"><h3>74</h3>एंड-टू-एंड जाँचें<br><sub>असली Chrome और असली टर्मिनल में</sub></td>
+    <td align="center" width="25%"><h3>79</h3>एंड-टू-एंड जाँचें<br><sub>असली Chrome और असली टर्मिनल में</sub></td>
   </tr>
 </table>
 
@@ -184,4 +186,4 @@ OpenPassword में न कोई टेलीमेट्री है, न 
 
 ## लाइसेंस
 
-[MIT](../../LICENSE) © DemiLexor। OpenPassword का नाम, लोगो और आइकन [`docs/brand/`](../brand) में हैं।
+[MIT](../../LICENSE) © DemiLexor · विकसित: CloudBird Technologies। OpenPassword का नाम, लोगो और आइकन [`docs/brand/`](../brand) में हैं।

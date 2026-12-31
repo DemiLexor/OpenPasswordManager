@@ -32,12 +32,14 @@
   Rust로 작성되었습니다. 브라우저에서 자동으로 입력하고, Windows Hello로 잠금을 해제하며, 가족이나 팀과 안전하게 공유할 수 있습니다.
 </p>
 
+<p align="center"><sub>개발: <b>CloudBird Technologies</b> · 관리: <a href="https://github.com/DemiLexor">DemiLexor</a></sub></p>
+
 <table align="center">
   <tr>
     <td align="center" width="25%"><h3>2개의 비밀</h3>마스터 비밀번호 + 128비트 Secret Key(비밀 키)<br><sub>둘 다 없으면 도난당한 보관함 파일은 쓸모가 없습니다</sub></td>
     <td align="center" width="25%"><h3>100%</h3>디스크에 암호화되어 저장<br><sub>제목, URL, 태그, 보관함 이름까지</sub></td>
     <td align="center" width="25%"><h3>0</h3>필요한 서버나 계정<br><sub>동기화는 종단 간 암호화</sub></td>
-    <td align="center" width="25%"><h3>74</h3>개의 종단 간 테스트<br><sub>실제 Chrome과 실제 터미널에서 실행</sub></td>
+    <td align="center" width="25%"><h3>79</h3>개의 종단 간 테스트<br><sub>실제 Chrome과 실제 터미널에서 실행</sub></td>
   </tr>
 </table>
 
@@ -184,4 +186,4 @@ OpenPassword에는 원격 측정(텔레메트리)도 계정도 없습니다. 인
 
 ## 라이선스
 
-[MIT](../../LICENSE) © DemiLexor. OpenPassword의 이름, 로고, 아이콘은 [`docs/brand/`](../brand)에 있습니다.
+[MIT](../../LICENSE) © DemiLexor · 개발: CloudBird Technologies. OpenPassword의 이름, 로고, 아이콘은 [`docs/brand/`](../brand)에 있습니다.

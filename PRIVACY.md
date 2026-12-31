@@ -16,6 +16,22 @@ OpenPassword connects to the internet only for these features, and only when you
 | Exposed e-mail addresses (off by default) | The e-mail addresses you choose to check | XposedOrNot |
 | Direct import from 1Password | Your 1Password sign-in, only while importing | 1Password |
 
-The browser extension talks only to the OpenPassword app on the same computer, never to a server.
+## Browser extension
+
+The OpenPassword extension for Chrome and Edge talks only to the OpenPassword app on the same computer, through Chrome
+native messaging, over a channel that is end-to-end encrypted and paired with a code you confirm in the app. It never
+talks to a server.
+
+- **What it handles:** the address of the page you are on (to find that site's logins in the app); the passwords,
+  passkeys and one-time codes you choose to fill; and the username and password of a form you submit, so it can offer
+  to save them.
+- **What it stores in the browser:** the pairing key with the app and your password-generator preferences, in
+  extension storage on this device. A pending "save this password?" prompt is kept in memory only, for up to 3 minutes.
+- **What it never does:** send data to CloudBird Technologies or third parties, track your browsing, run remote code,
+  or show ads. Its data is not sold or used for anything other than filling and saving your passwords.
+
+## Who we are
+
+OpenPassword is developed by **CloudBird Technologies** (maintainer: DemiLexor).
 
 Questions: open an issue at https://github.com/DemiLexor/OpenPasswordManager/issues.

@@ -34,12 +34,14 @@
   כתוב ב־Rust. ממלא פרטים בדפדפן, נפתח עם Windows Hello ומאפשר שיתוף בטוח עם המשפחה או הצוות.
 </p>
 
+<p align="center"><sub>פותח על ידי <b>CloudBird Technologies</b> · מתוחזק על ידי <a href="https://github.com/DemiLexor">DemiLexor</a></sub></p>
+
 <table align="center">
   <tr>
     <td align="center" width="25%"><h3>2 סודות</h3>סיסמה ראשית + Secret Key של 128 ביט<br><sub>קובץ כספת גנוב חסר ערך בלי שניהם</sub></td>
     <td align="center" width="25%"><h3>100%</h3>מוצפן בדיסק<br><sub>כולל כותרות, כתובות URL, תגיות ושמות כספות</sub></td>
     <td align="center" width="25%"><h3>0</h3>שרתים או חשבונות נדרשים<br><sub>הסנכרון מוצפן מקצה לקצה</sub></td>
-    <td align="center" width="25%"><h3>74</h3>בדיקות מקצה לקצה<br><sub>ב־Chrome אמיתי ובמסופים אמיתיים</sub></td>
+    <td align="center" width="25%"><h3>79</h3>בדיקות מקצה לקצה<br><sub>ב־Chrome אמיתי ובמסופים אמיתיים</sub></td>
   </tr>
 </table>
 
@@ -198,6 +200,6 @@ npm run release                        # → target\release\bundle\ (NSIS instal
 
 ## רישיון
 
-[MIT](../../LICENSE) © DemiLexor. השם, הלוגו והסמל של OpenPassword נמצאים ב־[`docs/brand/`](../brand).
+[MIT](../../LICENSE) © DemiLexor · פותח על ידי CloudBird Technologies. השם, הלוגו והסמל של OpenPassword נמצאים ב־[`docs/brand/`](../brand).
 
 </div>

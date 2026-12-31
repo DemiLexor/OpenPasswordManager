@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "OpenPassword – Trình quản lý mật khẩu"
+  },
+  "extDesc": {
+    "message": "Tự động điền thông tin đăng nhập và khóa truy cập OpenPassword trên trình duyệt. Mã hóa đầu cuối với ứng dụng máy tính."
+  },
+  "cmdFill": {
+    "message": "Điền thông tin đăng nhập của trang này"
+  }
+}

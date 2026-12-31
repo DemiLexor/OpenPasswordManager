@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "OpenPassword – Wachtwoordbeheerder"
+  },
+  "extDesc": {
+    "message": "Vult je OpenPassword-logins en passkeys in de browser in. End-to-end versleuteld met de desktop-app."
+  },
+  "cmdFill": {
+    "message": "Login van deze site invullen"
+  }
+}

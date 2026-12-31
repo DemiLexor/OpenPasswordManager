@@ -95,7 +95,7 @@ async function fromContent(msg, sender) {
     case 'totp':
       return bridge.request('totp', { url, item: msg.item });
     case 'generate':
-      return bridge.request('generate');
+      return bridge.request('generate', { generator: genOptions((await chrome.storage.local.get('generator')).generator) });
     case 'open':
       await bridge.launch();
       return bridge.request('open').catch(() => null);
@@ -163,6 +163,17 @@ async function fromContent(msg, sender) {
   }
 }
 
+/** Generator options from the popup / inline menu, reduced to known keys (the app clamps). */
+function genOptions(o) {
+  if (!o || typeof o !== 'object') return undefined;
+  return {
+    kind: o.kind === 'pin' ? 'pin' : 'random',
+    length: Number.isInteger(o.length) ? o.length : 0,
+    digits: o.digits !== false,
+    symbols: o.symbols !== false,
+  };
+}
+
 const strList = (v) => (Array.isArray(v) ? v : []).filter((x) => typeof x === 'string').slice(0, 64);
 
 // ---------------------------------------------------------------- popup API
@@ -203,7 +214,16 @@ async function fromPopup(msg) {
       return null;
     }
     case 'generate':
-      return (await bridge.request('generate')).password;
+      return (await bridge.request('generate', { generator: genOptions(msg.options) })).password;
+    case 'fill-password': {
+      // A password the user just generated in the popup → the active tab's password field.
+      const tab = await activeTab();
+      if (!tab?.id || !isWebUrl(tab.url)) throw new BridgeError('bad_url');
+      if (typeof msg.password !== 'string' || !msg.password || msg.password.length > 256) throw new BridgeError('bad_request');
+      const filled = await chrome.tabs.sendMessage(tab.id, { type: 'fill-password', password: msg.password }).catch(() => false);
+      if (!filled) throw new BridgeError('no_fields');
+      return null;
+    }
     default:
       throw new BridgeError('unknown');
   }

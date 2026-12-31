@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "OpenPassword – Parola Yöneticisi"
+  },
+  "extDesc": {
+    "message": "OpenPassword girişlerinizi ve geçiş anahtarlarınızı tarayıcıda doldurur. Masaüstü uygulamasıyla uçtan uca şifreli çalışır."
+  },
+  "cmdFill": {
+    "message": "Bu sitenin girişini doldur"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "OpenPassword – 비밀번호 관리자"
+  },
+  "extDesc": {
+    "message": "브라우저에서 OpenPassword 로그인과 패스키를 자동 입력합니다. 데스크톱 앱과 종단 간 암호화로 통신합니다."
+  },
+  "cmdFill": {
+    "message": "이 사이트의 로그인 입력"
+  }
+}

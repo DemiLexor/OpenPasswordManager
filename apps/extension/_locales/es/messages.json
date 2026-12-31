@@ -1,5 +1,11 @@
 {
-  "extName": { "message": "OpenPassword" },
-  "extDesc": { "message": "Autocompleta tus contraseñas de OpenPassword en el navegador. Se comunica cifrado de extremo a extremo con la app de escritorio." },
-  "cmdFill": { "message": "Rellenar el inicio de sesión de este sitio" }
+  "extName": {
+    "message": "OpenPassword – Gestor de contraseñas"
+  },
+  "extDesc": {
+    "message": "Autocompleta tus contraseñas y passkeys de OpenPassword en el navegador. Cifrado de extremo a extremo con la app de escritorio."
+  },
+  "cmdFill": {
+    "message": "Rellenar el inicio de sesión de este sitio"
+  }
 }

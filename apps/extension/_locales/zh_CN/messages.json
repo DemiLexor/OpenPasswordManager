@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "OpenPassword – 密码管理器"
+  },
+  "extDesc": {
+    "message": "在浏览器中自动填充 OpenPassword 登录信息和通行密钥。与桌面应用端到端加密通信。"
+  },
+  "cmdFill": {
+    "message": "填充此网站的登录信息"
+  }
+}

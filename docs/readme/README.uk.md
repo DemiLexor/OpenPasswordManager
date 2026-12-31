@@ -32,12 +32,14 @@
   Написаний на Rust. Заповнює форми в браузері, розблоковується через Windows Hello та дає змогу безпечно ділитися даними з родиною чи командою.
 </p>
 
+<p align="center"><sub>Розробник: <b>CloudBird Technologies</b> · супровід: <a href="https://github.com/DemiLexor">DemiLexor</a></sub></p>
+
 <table align="center">
   <tr>
     <td align="center" width="25%"><h3>2 секрети</h3>головний пароль + 128-бітний Secret Key<br><sub>викрадений файл сховища марний без обох</sub></td>
     <td align="center" width="25%"><h3>100%</h3>зашифровано на диску<br><sub>зокрема заголовки, URL-адреси, мітки й назви сховищ</sub></td>
     <td align="center" width="25%"><h3>0</h3>серверів чи облікових записів не потрібно<br><sub>синхронізація з наскрізним шифруванням</sub></td>
-    <td align="center" width="25%"><h3>74</h3>наскрізні тести<br><sub>у справжньому Chrome і справжніх терміналах</sub></td>
+    <td align="center" width="25%"><h3>79</h3>наскрізні тести<br><sub>у справжньому Chrome і справжніх терміналах</sub></td>
   </tr>
 </table>
 
@@ -184,4 +186,4 @@ npm run release                        # → target\release\bundle\ (NSIS instal
 
 ## Ліцензія
 
-[MIT](../../LICENSE) © DemiLexor. Назва, логотип і значок OpenPassword розміщено в [`docs/brand/`](../brand).
+[MIT](../../LICENSE) © DemiLexor · розробник: CloudBird Technologies. Назва, логотип і значок OpenPassword розміщено в [`docs/brand/`](../brand).

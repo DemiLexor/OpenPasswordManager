@@ -32,12 +32,14 @@
   Rust で開発。ブラウザーで自動入力し、Windows Hello でロックを解除し、家族やチームと安全に共有できます。
 </p>
 
+<p align="center"><sub>開発: <b>CloudBird Technologies</b> · メンテナー: <a href="https://github.com/DemiLexor">DemiLexor</a></sub></p>
+
 <table align="center">
   <tr>
     <td align="center" width="25%"><h3>2 つの秘密</h3>マスターパスワード + 128 ビットの Secret Key（シークレットキー）<br><sub>両方がそろわなければ、盗まれた保管庫ファイルは役に立ちません</sub></td>
     <td align="center" width="25%"><h3>100%</h3>ディスク上で暗号化<br><sub>タイトル、URL、タグ、保管庫名も含めて</sub></td>
     <td align="center" width="25%"><h3>0</h3>必要なサーバーやアカウント<br><sub>同期はエンドツーエンドで暗号化</sub></td>
-    <td align="center" width="25%"><h3>74</h3>件のエンドツーエンドテスト<br><sub>本物の Chrome と本物のターミナルで実行</sub></td>
+    <td align="center" width="25%"><h3>79</h3>件のエンドツーエンドテスト<br><sub>本物の Chrome と本物のターミナルで実行</sub></td>
   </tr>
 </table>
 
@@ -184,4 +186,4 @@ OpenPassword にはテレメトリもアカウントもありません。イン�
 
 ## ライセンス
 
-[MIT](../../LICENSE) © DemiLexor。OpenPassword の名称、ロゴ、アイコンは [`docs/brand/`](../brand) にあります。
+[MIT](../../LICENSE) © DemiLexor · 開発: CloudBird Technologies。OpenPassword の名称、ロゴ、アイコンは [`docs/brand/`](../brand) にあります。

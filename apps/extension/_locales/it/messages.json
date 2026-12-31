@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "OpenPassword – Gestore di password"
+  },
+  "extDesc": {
+    "message": "Compila nel browser i tuoi accessi e passkey di OpenPassword. Comunica con l'app desktop con crittografia end-to-end."
+  },
+  "cmdFill": {
+    "message": "Compila l'accesso di questo sito"
+  }
+}

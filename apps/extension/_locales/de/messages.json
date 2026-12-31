@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "OpenPassword – Passwort-Manager"
+  },
+  "extDesc": {
+    "message": "Füllt deine OpenPassword-Logins und Passkeys im Browser aus. Arbeitet Ende-zu-Ende-verschlüsselt mit der Desktop-App."
+  },
+  "cmdFill": {
+    "message": "Login dieser Website ausfüllen"
+  }
+}

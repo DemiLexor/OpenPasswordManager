@@ -1,5 +1,22 @@
 # Changelog
 
+OpenPassword is developed by CloudBird Technologies.
+
+## Unreleased
+
+### Browser extension 0.2.0 (ready for the Chrome Web Store)
+- New password generator in the popup: random password or PIN, length slider, numbers and symbols switches, strength bar,
+  digits and symbols coloured, and **Fill** to put it straight into the page's password field (and its confirmation).
+  Preferences are remembered.
+- The inline menu previews the suggested strong password before you use it.
+- The OpenPassword icon now appears in the field button, the menu, the save prompt and the passkey card.
+- Store-ready manifest: no `tabs` permission (fewer warnings), icons with the store's padding, name and description in 23 languages, homepage link.
+- `tools/package-extension.ps1` builds the store zip; `docs/chrome-web-store/` has the listing text, privacy answers and images.
+
+### Desktop
+- The native-messaging host accepts generator options (type, length, numbers, symbols), clamped to safe ranges.
+- The installer shows the OpenPassword icon; publisher is CloudBird Technologies.
+
 ## 0.1.0 — 2026-12-31
 
 The first public release.

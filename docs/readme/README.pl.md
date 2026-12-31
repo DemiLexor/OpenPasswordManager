@@ -32,12 +32,14 @@
   Napisany w Rust. Wypełnia formularze w przeglądarce, odblokowuje się przez Windows Hello i pozwala bezpiecznie udostępniać dane rodzinie lub zespołowi.
 </p>
 
+<p align="center"><sub>Tworzone przez <b>CloudBird Technologies</b> · utrzymywane przez <a href="https://github.com/DemiLexor">DemiLexor</a></sub></p>
+
 <table align="center">
   <tr>
     <td align="center" width="25%"><h3>2 sekrety</h3>hasło główne + 128-bitowy Secret Key<br><sub>skradziony plik sejfu jest bezużyteczny bez obu</sub></td>
     <td align="center" width="25%"><h3>100%</h3>zaszyfrowane na dysku<br><sub>również tytuły, adresy URL, tagi i nazwy sejfów</sub></td>
     <td align="center" width="25%"><h3>0</h3>potrzebnych serwerów i kont<br><sub>synchronizacja jest szyfrowana end-to-end</sub></td>
-    <td align="center" width="25%"><h3>74</h3>testy end-to-end<br><sub>w prawdziwym Chrome i prawdziwych terminalach</sub></td>
+    <td align="center" width="25%"><h3>79</h3>testy end-to-end<br><sub>w prawdziwym Chrome i prawdziwych terminalach</sub></td>
   </tr>
 </table>
 
@@ -184,4 +186,4 @@ OpenPassword nie ma telemetrii ani konta. Łączy się z internetem tylko w spra
 
 ## Licencja
 
-[MIT](../../LICENSE) © DemiLexor. Nazwa, logo i ikona OpenPassword znajdują się w [`docs/brand/`](../brand).
+[MIT](../../LICENSE) © DemiLexor · tworzone przez CloudBird Technologies. Nazwa, logo i ikona OpenPassword znajdują się w [`docs/brand/`](../brand).

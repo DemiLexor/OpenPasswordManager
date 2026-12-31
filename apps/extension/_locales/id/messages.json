@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "OpenPassword – Pengelola Kata Sandi"
+  },
+  "extDesc": {
+    "message": "Mengisi login dan kunci sandi OpenPassword Anda di browser. Terenkripsi end-to-end dengan aplikasi desktop."
+  },
+  "cmdFill": {
+    "message": "Isi login situs ini"
+  }
+}

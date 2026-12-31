@@ -32,12 +32,14 @@
   เขียนด้วย Rust กรอกข้อมูลในเบราว์เซอร์ให้อัตโนมัติ ปลดล็อกด้วย Windows Hello และแชร์ให้ครอบครัวหรือทีมของคุณได้อย่างปลอดภัย
 </p>
 
+<p align="center"><sub>พัฒนาโดย <b>CloudBird Technologies</b> · ดูแลโดย <a href="https://github.com/DemiLexor">DemiLexor</a></sub></p>
+
 <table align="center">
   <tr>
     <td align="center" width="25%"><h3>2 ความลับ</h3>รหัสผ่านหลัก + Secret Key ขนาด 128 บิต<br><sub>ไฟล์ห้องนิรภัยที่ถูกขโมยไปจะไร้ประโยชน์หากไม่มีทั้งสองอย่าง</sub></td>
     <td align="center" width="25%"><h3>100%</h3>เข้ารหัสบนดิสก์<br><sub>รวมถึงชื่อรายการ URL แท็ก และชื่อห้องนิรภัย</sub></td>
     <td align="center" width="25%"><h3>0</h3>เซิร์ฟเวอร์หรือบัญชีที่ต้องใช้<br><sub>การซิงค์เข้ารหัสแบบต้นทางถึงปลายทาง</sub></td>
-    <td align="center" width="25%"><h3>74</h3>การทดสอบแบบ end-to-end<br><sub>บน Chrome จริงและเทอร์มินัลจริง</sub></td>
+    <td align="center" width="25%"><h3>79</h3>การทดสอบแบบ end-to-end<br><sub>บน Chrome จริงและเทอร์มินัลจริง</sub></td>
   </tr>
 </table>
 
@@ -184,4 +186,4 @@ OpenPassword ไม่มีการเก็บข้อมูลการใ�
 
 ## สัญญาอนุญาต
 
-[MIT](../../LICENSE) © DemiLexor ชื่อ โลโก้ และไอคอนของ OpenPassword อยู่ใน [`docs/brand/`](../brand)
+[MIT](../../LICENSE) © DemiLexor · พัฒนาโดย CloudBird Technologies ชื่อ โลโก้ และไอคอนของ OpenPassword อยู่ใน [`docs/brand/`](../brand)

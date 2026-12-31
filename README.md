@@ -32,12 +32,14 @@
   Written in Rust. Fills in your browser, unlocks with Windows Hello and shares safely with your family or team.
 </p>
 
+<p align="center"><sub>Developed by <b>CloudBird Technologies</b> · maintained by <a href="https://github.com/DemiLexor">DemiLexor</a></sub></p>
+
 <table align="center">
   <tr>
     <td align="center" width="25%"><h3>2 secrets</h3>master password + 128-bit Secret Key<br><sub>a stolen vault file is useless without both</sub></td>
     <td align="center" width="25%"><h3>100%</h3>encrypted on disk<br><sub>titles, URLs, tags and vault names too</sub></td>
     <td align="center" width="25%"><h3>0</h3>servers or accounts needed<br><sub>sync is end-to-end encrypted</sub></td>
-    <td align="center" width="25%"><h3>74</h3>end-to-end checks<br><sub>in real Chrome and real terminals</sub></td>
+    <td align="center" width="25%"><h3>79</h3>end-to-end checks<br><sub>in real Chrome and real terminals</sub></td>
   </tr>
 </table>
 
@@ -158,9 +160,9 @@ The browser tests drive a real Chrome against a test copy of the app: see [tools
 | `crates/op-1password` | Direct import from a 1Password account |
 | `apps/desktop/src-tauri` | The app's Rust side: commands, Windows Hello, keychain, clipboard, auto-lock, LAN sync, browser bridge, SSH agent, CLI server |
 | `apps/desktop/src` | The interface (React + TypeScript) |
-| `apps/extension` | The Chrome/Edge extension (Manifest V3, plain JavaScript, no build step) |
+| `apps/extension` | The Chrome/Edge extension (Manifest V3, plain JavaScript, no build step); store listing in [`docs/chrome-web-store`](docs/chrome-web-store/README.md) |
 | `apps/cli` | The `opw` command-line tool |
-| `tools` | Browser and developer-tools end-to-end tests, and an exporter for the old OpenPassword server |
+| `tools` | Browser and developer-tools end-to-end tests, Chrome Web Store packaging and images, and an exporter for the old OpenPassword server |
 
 </details>
 
@@ -184,4 +186,4 @@ OpenPassword has no telemetry and no account. It only goes online for what you c
 
 ## License
 
-[MIT](LICENSE) © DemiLexor. The OpenPassword name, logo and icon are in [`docs/brand/`](docs/brand).
+[MIT](LICENSE) © DemiLexor · developed by CloudBird Technologies. The OpenPassword name, logo and icon are in [`docs/brand/`](docs/brand).

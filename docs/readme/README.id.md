@@ -32,12 +32,14 @@
   Ditulis dengan Rust. Mengisi otomatis di browser Anda, dibuka dengan Windows Hello, dan berbagi dengan aman bersama keluarga atau tim Anda.
 </p>
 
+<p align="center"><sub>Dikembangkan oleh <b>CloudBird Technologies</b> · dikelola oleh <a href="https://github.com/DemiLexor">DemiLexor</a></sub></p>
+
 <table align="center">
   <tr>
     <td align="center" width="25%"><h3>2 rahasia</h3>kata sandi utama + Secret Key 128-bit<br><sub>file brankas yang dicuri tidak berguna tanpa keduanya</sub></td>
     <td align="center" width="25%"><h3>100%</h3>terenkripsi di disk<br><sub>termasuk judul, URL, tag, dan nama brankas</sub></td>
     <td align="center" width="25%"><h3>0</h3>server atau akun yang dibutuhkan<br><sub>sinkronisasi terenkripsi ujung ke ujung</sub></td>
-    <td align="center" width="25%"><h3>74</h3>pengujian ujung ke ujung<br><sub>di Chrome sungguhan dan terminal sungguhan</sub></td>
+    <td align="center" width="25%"><h3>79</h3>pengujian ujung ke ujung<br><sub>di Chrome sungguhan dan terminal sungguhan</sub></td>
   </tr>
 </table>
 
@@ -184,4 +186,4 @@ OpenPassword tidak memiliki telemetri dan tidak memerlukan akun. Aplikasi ini ha
 
 ## Lisensi
 
-[MIT](../../LICENSE) © DemiLexor. Nama, logo, dan ikon OpenPassword ada di [`docs/brand/`](../brand).
+[MIT](../../LICENSE) © DemiLexor · dikembangkan oleh CloudBird Technologies. Nama, logo, dan ikon OpenPassword ada di [`docs/brand/`](../brand).

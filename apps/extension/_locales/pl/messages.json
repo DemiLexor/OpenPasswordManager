@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "OpenPassword – Menedżer haseł"
+  },
+  "extDesc": {
+    "message": "Uzupełnia loginy i klucze dostępu OpenPassword w przeglądarce. Szyfrowanie end-to-end z aplikacją na komputer."
+  },
+  "cmdFill": {
+    "message": "Wypełnij logowanie na tej stronie"
+  }
+}

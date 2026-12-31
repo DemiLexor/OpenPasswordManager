@@ -32,12 +32,14 @@
   Geschreven in Rust. Vult in je browser in, ontgrendelt met Windows Hello en deelt veilig met je gezin of team.
 </p>
 
+<p align="center"><sub>Ontwikkeld door <b>CloudBird Technologies</b> · onderhouden door <a href="https://github.com/DemiLexor">DemiLexor</a></sub></p>
+
 <table align="center">
   <tr>
     <td align="center" width="25%"><h3>2 geheimen</h3>hoofdwachtwoord + 128-bits Secret Key<br><sub>een gestolen kluisbestand is zonder beide waardeloos</sub></td>
     <td align="center" width="25%"><h3>100%</h3>versleuteld op schijf<br><sub>ook titels, URL's, tags en kluisnamen</sub></td>
     <td align="center" width="25%"><h3>0</h3>servers of accounts nodig<br><sub>synchronisatie is end-to-end versleuteld</sub></td>
-    <td align="center" width="25%"><h3>74</h3>end-to-endtests<br><sub>in echte Chrome en echte terminals</sub></td>
+    <td align="center" width="25%"><h3>79</h3>end-to-endtests<br><sub>in echte Chrome en echte terminals</sub></td>
   </tr>
 </table>
 
@@ -184,4 +186,4 @@ OpenPassword heeft geen telemetrie en geen account. Het gaat alleen online voor 
 
 ## Licentie
 
-[MIT](../../LICENSE) © DemiLexor. De naam, het logo en het pictogram van OpenPassword staan in [`docs/brand/`](../brand).
+[MIT](../../LICENSE) © DemiLexor · ontwikkeld door CloudBird Technologies. De naam, het logo en het pictogram van OpenPassword staan in [`docs/brand/`](../brand).

@@ -34,12 +34,14 @@
   مكتوب بلغة Rust. يملأ البيانات في متصفحك، ويُفتح بـ Windows Hello، ويتيح المشاركة الآمنة مع عائلتك أو فريقك.
 </p>
 
+<p align="center"><sub>تطوير <b>CloudBird Technologies</b> · يشرف عليه <a href="https://github.com/DemiLexor">DemiLexor</a></sub></p>
+
 <table align="center">
   <tr>
     <td align="center" width="25%"><h3>سرّان</h3>كلمة مرور رئيسية + Secret Key بطول 128 بت<br><sub>ملف الخزنة المسروق عديم الفائدة من دونهما معًا</sub></td>
     <td align="center" width="25%"><h3>100%</h3>مشفّر على القرص<br><sub>بما في ذلك العناوين والروابط والوسوم وأسماء الخزائن</sub></td>
     <td align="center" width="25%"><h3>0</h3>خوادم أو حسابات مطلوبة<br><sub>المزامنة مشفّرة تشفيرًا تامًا بين الطرفين</sub></td>
-    <td align="center" width="25%"><h3>74</h3>اختبارًا شاملًا من البداية إلى النهاية<br><sub>في Chrome حقيقي وطرفيات حقيقية</sub></td>
+    <td align="center" width="25%"><h3>79</h3>اختبارًا شاملًا من البداية إلى النهاية<br><sub>في Chrome حقيقي وطرفيات حقيقية</sub></td>
   </tr>
 </table>
 
@@ -198,6 +200,6 @@ npm run release                        # → target\release\bundle\ (NSIS instal
 
 ## الترخيص
 
-[MIT](../../LICENSE) © DemiLexor. اسم OpenPassword وشعاره وأيقونته موجودة في [`docs/brand/`](../brand).
+[MIT](../../LICENSE) © DemiLexor · تطوير CloudBird Technologies. اسم OpenPassword وشعاره وأيقونته موجودة في [`docs/brand/`](../brand).
 
 </div>

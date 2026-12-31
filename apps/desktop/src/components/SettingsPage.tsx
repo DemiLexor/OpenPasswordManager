@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { getVersion } from '@tauri-apps/api/app';
+import appIcon from '../assets/icon.png';
 import { DatabaseBackup, FileDown, FileUp, FolderOpen, Printer, Trash2 } from 'lucide-react';
 import { VaultAvatar } from '../categories';
 import { api, entropyBits, errorCode } from '../api';
@@ -182,12 +184,37 @@ export function SettingsPage({ settings, onSettings, onVaultsChanged: notifyPare
           </div>
         </div>
 
+        <AboutSection />
+
         {dialog === 'password' && <ChangePasswordDialog onClose={() => setDialog(null)} />}
         {dialog === 'secret' && <RevealSecretKeyDialog onClose={() => setDialog(null)} />}
         {dialog === 'import' && <ImportDialog vaults={vaults} onClose={() => setDialog(null)} onImported={onVaultsChanged} />}
         {dialog === 'export' && <ExportDialog onClose={() => setDialog(null)} />}
         {dialog === 'revoke' && <RevokeDialog onClose={() => setDialog(null)} />}
         <p className="small" style={{ color: 'var(--text-3)', textAlign: 'center', marginTop: 8 }}>{t.shortcuts}</p>
+      </div>
+    </div>
+  );
+}
+
+const REPO_URL = 'https://github.com/DemiLexor/OpenPasswordManager';
+
+function AboutSection() {
+  const { t } = useI18n();
+  const [version, setVersion] = useState('');
+  useEffect(() => { getVersion().then(setVersion).catch(() => setVersion('')); }, []);
+  return (
+    <div className="settings-section">
+      <h4>{t.about}</h4>
+      <div className="settings-group">
+        <div className="setting-row about-row">
+          <img src={appIcon} alt="" width={40} height={40} />
+          <div className="grow">
+            <div style={{ fontWeight: 600 }}>OpenPassword{version && <span className="small" style={{ fontWeight: 400, color: 'var(--text-2)' }}> · {t.aboutVersion} {version}</span>}</div>
+            <div className="small" style={{ color: 'var(--text-2)' }}>{t.aboutDeveloper}</div>
+            <div className="small" style={{ color: 'var(--text-3)' }}>{t.aboutLicense} · {t.aboutSource}: <span style={{ userSelect: 'text' }}>{REPO_URL.replace('https://', '')}</span></div>
+          </div>
+        </div>
       </div>
     </div>
   );

@@ -2,6 +2,8 @@
   "name": "openpassword-desktop",
   "private": true,
   "version": "0.1.0",
+  "author": "DemiLexor (CloudBird Technologies)",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",

@@ -32,12 +32,14 @@
   使用 Rust 编写。可在浏览器中自动填充，支持 Windows Hello 解锁，并能安全地与家人或团队共享。
 </p>
 
+<p align="center"><sub>开发者： <b>CloudBird Technologies</b> · 维护者： <a href="https://github.com/DemiLexor">DemiLexor</a></sub></p>
+
 <table align="center">
   <tr>
     <td align="center" width="25%"><h3>2 重秘密</h3>主密码 + 128 位 Secret Key（秘密密钥）<br><sub>缺少任何一个，被盗的密码库文件都毫无用处</sub></td>
     <td align="center" width="25%"><h3>100%</h3>磁盘数据全部加密<br><sub>标题、网址、标签和密码库名称也不例外</sub></td>
     <td align="center" width="25%"><h3>0</h3>需要的服务器或账号<br><sub>同步采用端到端加密</sub></td>
-    <td align="center" width="25%"><h3>74</h3>项端到端测试<br><sub>在真实的 Chrome 和真实的终端中运行</sub></td>
+    <td align="center" width="25%"><h3>79</h3>项端到端测试<br><sub>在真实的 Chrome 和真实的终端中运行</sub></td>
   </tr>
 </table>
 
@@ -184,4 +186,4 @@ OpenPassword 没有遥测，也不需要账号。它只会为你能看到并可�
 
 ## 许可证
 
-[MIT](../../LICENSE) © DemiLexor。OpenPassword 的名称、标志和图标位于 [`docs/brand/`](../brand)。
+[MIT](../../LICENSE) © DemiLexor · 开发者： CloudBird Technologies。OpenPassword 的名称、标志和图标位于 [`docs/brand/`](../brand)。

@@ -1,5 +1,7 @@
 # Security policy
 
+OpenPassword is developed by CloudBird Technologies and maintained by DemiLexor.
+
 ## Reporting a vulnerability
 
 Please **don't open a public issue**. Report it privately through

@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "OpenPassword – Gerenciador de senhas"
+  },
+  "extDesc": {
+    "message": "Preenche seus logins e chaves de acesso do OpenPassword no navegador. Criptografia de ponta a ponta com o app de desktop."
+  },
+  "cmdFill": {
+    "message": "Preencher o login deste site"
+  }
+}

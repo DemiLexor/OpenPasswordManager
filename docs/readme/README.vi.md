@@ -32,12 +32,14 @@
   Viết bằng Rust. Tự động điền trong trình duyệt, mở khóa bằng Windows Hello và chia sẻ an toàn với gia đình hoặc nhóm của bạn.
 </p>
 
+<p align="center"><sub>Phát triển bởi <b>CloudBird Technologies</b> · duy trì bởi <a href="https://github.com/DemiLexor">DemiLexor</a></sub></p>
+
 <table align="center">
   <tr>
     <td align="center" width="25%"><h3>2 bí mật</h3>mật khẩu chính + Secret Key 128 bit<br><sub>tệp kho bị đánh cắp sẽ vô dụng nếu thiếu một trong hai</sub></td>
     <td align="center" width="25%"><h3>100%</h3>được mã hóa trên ổ đĩa<br><sub>kể cả tiêu đề, URL, thẻ và tên kho</sub></td>
     <td align="center" width="25%"><h3>0</h3>máy chủ hay tài khoản cần thiết<br><sub>đồng bộ được mã hóa đầu cuối</sub></td>
-    <td align="center" width="25%"><h3>74</h3>bài kiểm thử đầu cuối<br><sub>trên Chrome thật và terminal thật</sub></td>
+    <td align="center" width="25%"><h3>79</h3>bài kiểm thử đầu cuối<br><sub>trên Chrome thật và terminal thật</sub></td>
   </tr>
 </table>
 
@@ -184,4 +186,4 @@ OpenPassword không có telemetry và không cần tài khoản. Ứng dụng ch
 
 ## Giấy phép
 
-[MIT](../../LICENSE) © DemiLexor. Tên, logo và biểu tượng OpenPassword nằm trong [`docs/brand/`](../brand).
+[MIT](../../LICENSE) © DemiLexor · phát triển bởi CloudBird Technologies. Tên, logo và biểu tượng OpenPassword nằm trong [`docs/brand/`](../brand).
