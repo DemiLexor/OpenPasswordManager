@@ -1,0 +1,20 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/op-1password", "crates/op-core", "apps/desktop/src-tauri", "apps/cli"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/DemiLexor/OpenPasswordManager"
+
+# Crypto code must be fast even in debug builds (Argon2 is unusable at opt-level 0).
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

@@ -1,0 +1,5 @@
+{
+  "extName": { "message": "OpenPassword" },
+  "extDesc": { "message": "Autocompleta tus contraseñas de OpenPassword en el navegador. Se comunica cifrado de extremo a extremo con la app de escritorio." },
+  "cmdFill": { "message": "Rellenar el inicio de sesión de este sitio" }
+}

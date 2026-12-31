@@ -1,0 +1,25 @@
+[package]
+name = "op-1password"
+description = "Read-only access to a 1Password.com account (sign in, download and decrypt vaults) for importing into OpenPassword"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+aes-gcm = "0.11.1"
+data-encoding = "2.12.0"
+getrandom = "0.4"
+hkdf = "0.13"
+hmac = "0.13"
+num-bigint = "0.5.1"
+num-traits = "0.2.19"
+pbkdf2 = "0.13.0"
+rsa = "0.10.0"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+sha1 = "0.11"
+sha2 = "0.11"
+unicode-normalization = "0.1.26"
+ureq = { version = "3.6.1", default-features = false, features = ["rustls", "json"] }
+zeroize = "1.9.2"

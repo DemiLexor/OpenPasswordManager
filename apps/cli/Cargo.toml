@@ -1,0 +1,15 @@
+[package]
+name = "opw"
+description = "OpenPassword command-line tool (talks to the running desktop app)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "opw"
+path = "src/main.rs"
+
+[dependencies]
+serde_json = "1.0.157"
+zeroize = "1.9.2"

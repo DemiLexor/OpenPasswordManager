@@ -1,0 +1,187 @@
+<p align="center">
+  <a href="../../README.md">English</a> ·
+  <a href="README.es.md">Español</a> ·
+  <b>简体中文</b> ·
+  <a href="README.zh-TW.md">繁體中文</a> ·
+  <a href="README.ja.md">日本語</a> ·
+  <a href="README.ko.md">한국어</a> ·
+  <a href="README.de.md">Deutsch</a> ·
+  <a href="README.fr.md">Français</a> ·
+  <a href="README.it.md">Italiano</a> ·
+  <a href="README.pt-BR.md">Português (Brasil)</a> ·
+  <a href="README.ru.md">Русский</a> ·
+  <a href="README.uk.md">Українська</a> ·
+  <a href="README.pl.md">Polski</a> ·
+  <a href="README.nl.md">Nederlands</a> ·
+  <a href="README.tr.md">Türkçe</a> ·
+  <a href="README.ar.md">العربية</a> ·
+  <a href="README.fa.md">فارسی</a> ·
+  <a href="README.hi.md">हिंदी</a> ·
+  <a href="README.id.md">Bahasa Indonesia</a> ·
+  <a href="README.vi.md">Tiếng Việt</a> ·
+  <a href="README.th.md">ไทย</a> ·
+  <a href="README.sv.md">Svenska</a> ·
+  <a href="README.he.md">עברית</a>
+</p>
+
+<img alt="OpenPassword：一款本地、开源的密码管理器" src="../brand/banner.png" width="100%">
+
+<p align="center">
+  <b>你的密码，留在你自己的电脑上。加密、开源，无需账号，无需订阅。</b><br>
+  密码、一次性验证码、通行密钥、银行卡、笔记和 SSH 密钥都存放在同一个密码库中，除非你允许，它永远不会离开你的电脑。<br>
+  使用 Rust 编写。可在浏览器中自动填充，支持 Windows Hello 解锁，并能安全地与家人或团队共享。
+</p>
+
+<table align="center">
+  <tr>
+    <td align="center" width="25%"><h3>2 重秘密</h3>主密码 + 128 位 Secret Key（秘密密钥）<br><sub>缺少任何一个，被盗的密码库文件都毫无用处</sub></td>
+    <td align="center" width="25%"><h3>100%</h3>磁盘数据全部加密<br><sub>标题、网址、标签和密码库名称也不例外</sub></td>
+    <td align="center" width="25%"><h3>0</h3>需要的服务器或账号<br><sub>同步采用端到端加密</sub></td>
+    <td align="center" width="25%"><h3>74</h3>项端到端测试<br><sub>在真实的 Chrome 和真实的终端中运行</sub></td>
+  </tr>
+</table>
+
+<p align="center">
+  <a href="https://github.com/DemiLexor/OpenPasswordManager/releases/latest"><img alt="最新版本" src="https://img.shields.io/github/v/release/DemiLexor/OpenPasswordManager?label=download&labelColor=232326&color=0a6cff"></a>
+  <a href="https://github.com/DemiLexor/OpenPasswordManager/releases"><img alt="下载量" src="https://img.shields.io/github/downloads/DemiLexor/OpenPasswordManager/total?labelColor=232326&color=3d3d44"></a>
+  <img alt="Windows 10 和 11，x64" src="https://img.shields.io/badge/Windows_10_|_11-x64-3d3d44?labelColor=232326">
+  <img alt="使用 Rust 编写" src="https://img.shields.io/badge/written_in-Rust-3d3d44?labelColor=232326&logo=rust&logoColor=white">
+  <a href="../../LICENSE"><img alt="MIT 许可证" src="https://img.shields.io/badge/license-MIT-3d3d44?labelColor=232326"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe"><img alt="下载 Windows 版（x64）" src="https://img.shields.io/badge/Download_for_Windows-0A6CFF?style=for-the-badge&logo=windows11&logoColor=white"></a>
+  <a href="https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-x64.msi"><img alt="MSI 安装包" src="https://img.shields.io/badge/MSI_package-232326?style=for-the-badge&logo=windows11&logoColor=white"></a>
+  <a href="#build-from-source"><img alt="从源代码构建" src="https://img.shields.io/badge/Build_from_source-232326?style=for-the-badge&logo=rust&logoColor=white"></a>
+  <br>
+  <sub>适用于 Windows 10 和 11 的安装程序，无需管理员权限。MSI 安装包供需要批量部署软件的 IT 部门使用。</sub>
+</p>
+
+> [!NOTE]
+> **应用界面提供英文和西班牙文**（**Settings › General › Language**，即“设置 › 常规 › 语言”）；本页面提供 24 种语言版本。
+> 首次运行时，Windows SmartScreen 可能会提示“Windows 已保护你的电脑”，因为该应用暂未进行代码签名：请点击
+> **更多信息**，然后点击**仍要运行**。
+
+## 0.1.0 版本新功能
+
+首个公开版本：
+
+- **电脑上的加密密码库**：登录信息、一次性验证码（TOTP）、通行密钥、信用卡、银行账户、身份信息、安全笔记、Wi-Fi、服务器、SSH 密钥和文件附件，密码库数量不限。
+- 适用于 Chrome 和 Edge 的**浏览器扩展**：通过输入框内的菜单填充登录信息和一次性验证码，提示保存或更新密码，生成高强度密码，还能**创建并使用通行密钥**。
+- **Windows Hello**：使用面部、指纹或 PIN 解锁，密钥保存在电脑的 TPM 芯片中。
+- **共享**：通过代码将项目发送给任何人，或加密封装后发送给指定联系人；还可以创建**群组**（家人、工作、朋友），借助你已在共享的文件夹（OneDrive、Google Drive、Dropbox……）保持同步。
+- **Watchtower**：检查弱密码、重复使用的密码和陈旧密码、已泄露的密码（使用 k-匿名机制检查）、已被入侵的网站以及已泄露的电子邮件地址。
+- **旅行模式**：出行时不需要的密码库会从电脑上移除，之后可凭一次性代码恢复。
+- **开发者工具**：用于 Git 和 OpenSSH 的 SSH 代理，以及 `opw` 命令行工具，可在脚本中使用机密信息而无需明文写出。
+- **导入**：支持从 1Password（也可直接从你的账号导入）、Bitwarden、Chrome、Edge、Brave、Firefox、Safari、KeePass 和 LastPass 导入。
+
+完整列表见 [CHANGELOG.md](../../CHANGELOG.md)。
+
+## 截图
+
+| | |
+|---|---|
+| ![主窗口](../screenshots/main.png) **所有项目**，支持搜索、收藏和标签 | ![深色模式](../screenshots/dark.png) **深色模式**、一次性验证码和通行密钥 |
+| ![Watchtower](../screenshots/watchtower.png) **Watchtower**：安全评分与泄露检测 | ![共享](../screenshots/sharing.png) **共享**：联系人以及家庭或工作群组 |
+| ![新建项目](../screenshots/new-item.png) **新建项目**，内置密码生成器 | ![设置](../screenshots/settings.png) **设置**：安全、同步、浏览器、开发者 |
+| ![解锁](../screenshots/unlock.png) 使用主密码或 Windows Hello **解锁** | ![PassEncrypt](../screenshots/passencrypt.png) **PassEncrypt**：面向开发者的哈希与加密工具 |
+
+## 功能一览
+
+- **密码库。** 支持各类项目、自定义字段、标签、收藏、归档、密码历史、最大 25 MB 的附件、多个密码库，以及每日加密备份（还可同步镜像到第二块磁盘）。
+- **浏览器。** 登录输入框内的菜单、键盘填充（<kbd>Alt</kbd>+<kbd>↓</kbd>）、保存和更新提示、两步登录、注册表单密码生成器、一次性验证码、通行密钥，以及显示当前网站登录信息数量的徽标。它只与你本机上的应用通信。
+- **解锁。** 主密码加 Secret Key、Windows Hello，以及在闲置、按下 <kbd>Win</kbd>+<kbd>L</kbd>、睡眠和（可选）最小化时自动锁定。复制的机密信息不会进入剪贴板历史记录，并会被自动清除。
+- **共享。** 带有安全码的联系人卡片（可当面核对）、可设置过期时间的 `.opshare` 包，以及成员分为“可编辑”和“只读”的群组。移除成员时会更换群组密钥。
+- **同步。** 在同一网络内的设备之间同步，全程端到端加密，无需任何服务器；可从任意已同步的设备恢复。
+- **Watchtower。** 安全评分、绝不发送你密码的泄露检查、已被入侵的网站、两步验证（2FA）和通行密钥覆盖情况，以及可选的每日检查。
+- **旅行模式。** 标记可以安全随身携带的密码库；其余密码库会离开电脑，直到你回来。
+- **开发者。** SSH 代理（密钥永不离开密码库，每个终端都需在应用中批准）、`opw read`、`opw run`、`opw inject`、兼容 1Password 的 `op://` 引用，以及 PassEncrypt（bcrypt、Argon2id、SHA、HMAC、AES）。
+
+<details>
+<summary><b>30 秒了解开发者工具</b></summary>
+
+在 **Settings › Developer**（设置 › 开发者）中开启。终端首次请求机密信息时，OpenPassword 会请你确认是否允许。
+
+```powershell
+opw read "opw://Personal/GitHub/password"
+opw run --env-file .env -- npm start       # .env: DB_PASSWORD=opw://Work/Database/password
+opw inject -i config.tpl -o config.yml     # {{ opw://Work/API/token }}
+opw item list --vault Personal
+ssh -T git@github.com                       # signed by the key stored in your vault
+```
+
+</details>
+
+## 安全
+
+- **Argon2id**（256 MiB）将你的主密码和 **Secret Key** 转换为打开账号的密钥；Secret Key 在你的电脑上生成，保存在 Windows 凭据管理器以及可打印的 Emergency Kit（应急工具包）中。
+- 每条记录都使用 **XChaCha20-Poly1305** 加密并与其位置绑定，因此记录无法在不被察觉的情况下被调换或回滚；完整性清单可发现在应用之外被修改的文件。
+- 应用窗口在严格的内容安全策略（Content-Security-Policy）下运行，无网络访问权限，也无法访问文件；密码库锁定时，密钥会从内存中清除。
+- 共享、群组和同步均采用**端到端加密**并经过签名。存储这些文件的一方（云文件夹、你的网络）只能看到密文。
+
+完整的设计说明，包括 OpenPassword 无法防护的情况，请参阅 [docs/SECURITY.md](../SECURITY.md)。
+
+## 安装
+
+**安装程序：** 下载 [OpenPassword-Setup-x64.exe](https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe) 并运行。它只为当前用户安装，因此不需要管理员权限，并会将 OpenPassword 添加到“开始”菜单。卸载方式与其他应用相同，在**设置 → 应用**中移除即可。面向企业部署，另提供 [MSI 安装包](https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-x64.msi)。
+
+首次打开时，OpenPassword 会创建你的密码库和 **Secret Key**。请打印或保存 Emergency Kit：没有主密码和 Secret Key，任何人（包括你自己）都无法打开密码库。
+
+**浏览器扩展：** 在 **Settings › Browser extension**（设置 › 浏览器扩展）中开启 **Chrome and Edge integration**（Chrome 和 Edge 集成），然后点击 **Open folder**（打开文件夹）。打开 `chrome://extensions`（或 `edge://extensions`），开启**开发者模式**，选择**加载已解压的扩展程序**并选中该文件夹。然后点击工具栏中的 OpenPassword 图标，点击 **Connect**（连接），并确认显示的代码与应用中的一致。
+
+需要 Windows 10 或 11（64 位）及 WebView2 运行时，两个系统均已自带。密码库位于 `%LOCALAPPDATA%\com.cloudbird.openpassword`。
+
+<a id="build-from-source"></a>
+
+### 从源代码构建
+
+你需要 [Rust](https://rustup.rs)（stable 版）、[Node.js](https://nodejs.org) 20 或更高版本，以及 Visual Studio C++ 生成工具。
+
+```
+git clone https://github.com/DemiLexor/OpenPasswordManager
+cd OpenPasswordManager
+cargo test --workspace                 # core, app and CLI tests
+cd apps/desktop
+npm install
+npx tauri dev                          # run the app with hot reload
+npm run release                        # → target\release\bundle\ (NSIS installer and MSI, with opw.exe)
+```
+
+浏览器测试会驱动真实的 Chrome，针对应用的测试副本运行：详见 [tools/extension-e2e](../../tools/extension-e2e/README.md)。
+
+<details>
+<summary><b>项目结构</b></summary>
+
+| 文件夹 | 内容 |
+|---|---|
+| `crates/op-core` | 加密、密码库文件、同步记录、共享、群组、旅行模式、通行密钥、SSH、导入、TOTP 和生成器，附带测试 |
+| `crates/op-1password` | 从 1Password 账号直接导入 |
+| `apps/desktop/src-tauri` | 应用的 Rust 部分：命令、Windows Hello、钥匙串、剪贴板、自动锁定、局域网同步、浏览器桥接、SSH 代理、CLI 服务器 |
+| `apps/desktop/src` | 用户界面（React + TypeScript） |
+| `apps/extension` | Chrome/Edge 扩展（Manifest V3，纯 JavaScript，无需构建步骤） |
+| `apps/cli` | `opw` 命令行工具 |
+| `tools` | 浏览器和开发者工具的端到端测试，以及旧版 OpenPassword 服务器的导出工具 |
+
+</details>
+
+## 路线图
+
+- [ ] 通过云文件夹在你自己的设备之间同步
+- [ ] 可自托管的零知识同步服务器
+- [ ] Android 和 iOS 应用
+- [ ] 上架 Chrome 应用商店和 Edge 加载项；支持 Firefox
+- [ ] macOS 和 Linux 版本
+- [ ] 紧急访问
+- [ ] 代码签名的发布版本和自动更新
+
+## 参与贡献
+
+欢迎提交错误报告、想法和拉取请求：请参阅 [CONTRIBUTING.md](../../CONTRIBUTING.md)。如发现安全问题，请按照 [SECURITY.md](../../SECURITY.md) 中的说明私下报告。
+
+## 隐私
+
+OpenPassword 没有遥测，也不需要账号。它只会为你能看到并可以关闭的功能联网：网站图标、泄露密码检查（只有哈希值的前 5 个字符会离开你的电脑）、公开的已泄露网站列表，以及（如果你开启）已泄露电子邮件检查。请参阅[隐私政策](../../PRIVACY.md)。
+
+## 许可证
+
+[MIT](../../LICENSE) © DemiLexor。OpenPassword 的名称、标志和图标位于 [`docs/brand/`](../brand)。

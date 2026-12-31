@@ -1,0 +1,35 @@
+[package]
+name = "op-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+argon2 = "0.6.0"
+ed25519-dalek = "3.0.0"
+chacha20poly1305 = "0.11.0"
+csv = "1.4.0"
+data-encoding = "2.12.0"
+getrandom = "0.4"
+hkdf = "0.13.0"
+hmac = "0.13.0"
+p256 = { version = "0.14.0", default-features = false, features = ["ecdsa", "std"] }
+psl = "2.1.284"
+rusqlite = { version = "0.44.0", features = ["bundled"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+sha1 = "0.11.0"
+sha2 = "0.11.3"
+signature = "3.0.0"
+ssh-key = { version = "0.7.0-rc.13", default-features = false, features = ["std", "alloc", "ed25519", "p256", "rsa", "encryption"] }
+thiserror = "2.0.27"
+unicode-normalization = "0.1.26"
+x25519-dalek = { version = "2.0.1", features = ["static_secrets"] }
+uuid = { version = "1.30.0", features = ["v4", "serde"] }
+zeroize = { version = "1.9.2", features = ["derive"] }
+zip = { version = "9.10.1", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+zxcvbn = "3.1.2"
+
+[dev-dependencies]
+tempfile = "3.27.0"

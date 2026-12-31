@@ -1,0 +1,5 @@
+{
+  "extName": { "message": "OpenPassword" },
+  "extDesc": { "message": "Fills your OpenPassword logins in the browser. Talks to the desktop app with end-to-end encryption." },
+  "cmdFill": { "message": "Fill this site's login" }
+}

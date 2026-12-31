@@ -1,0 +1,9 @@
+/target
+**/*.rs.bk
+*.opvault
+*.opvault-wal
+*.opvault-shm
+.env
+node_modules/
+apps/desktop/dist/
+apps/desktop/src-tauri/gen/schemas/
