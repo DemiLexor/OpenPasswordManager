@@ -39,7 +39,7 @@
     <td align="center" width="25%"><h3>2 hemligheter</h3>huvudlösenord + 128-bitars Secret Key<br><sub>en stulen valvfil är värdelös utan båda</sub></td>
     <td align="center" width="25%"><h3>100 %</h3>krypterat på disken<br><sub>även titlar, webbadresser, taggar och valvnamn</sub></td>
     <td align="center" width="25%"><h3>0</h3>servrar eller konton behövs<br><sub>synkroniseringen är end-to-end-krypterad</sub></td>
-    <td align="center" width="25%"><h3>79</h3>end-to-end-tester<br><sub>i riktig Chrome och riktiga terminaler</sub></td>
+    <td align="center" width="25%"><h3>90</h3>end-to-end-tester<br><sub>i riktig Chrome och riktiga terminaler</sub></td>
   </tr>
 </table>
 
@@ -54,9 +54,10 @@
 <p align="center">
   <a href="https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe"><img alt="Ladda ned för Windows (x64)" src="https://img.shields.io/badge/Download_for_Windows-0A6CFF?style=for-the-badge&logo=windows11&logoColor=white"></a>
   <a href="https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-x64.msi"><img alt="MSI-paket" src="https://img.shields.io/badge/MSI_package-232326?style=for-the-badge&logo=windows11&logoColor=white"></a>
+  <a href="https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj"><img alt="Chrome-tillägg" src="https://img.shields.io/badge/Chrome_extension-232326?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
   <a href="#build-from-source"><img alt="Bygg från källkod" src="https://img.shields.io/badge/Build_from_source-232326?style=for-the-badge&logo=rust&logoColor=white"></a>
   <br>
-  <sub>Ett installationsprogram för Windows 10 och 11, inga administratörsrättigheter krävs. MSI-paketet är till för IT-avdelningar som distribuerar programvara.</sub>
+  <sub>Ett installationsprogram för Windows 10 och 11, inga administratörsrättigheter krävs. MSI-paketet är till för IT-avdelningar som distribuerar programvara.<br>Chrome-tillägget fungerar i Chrome, Edge, Brave och andra Chromium-webbläsare; sidan i butiken granskas fortfarande av Google.</sub>
 </p>
 
 > [!NOTE]
@@ -64,18 +65,16 @@
 > Windows SmartScreen kan första gången visa "Windows protected your PC" (Windows skyddade datorn), eftersom appen ännu inte är kodsignerad: klicka
 > på **Mer information** och sedan på **Kör ändå**.
 
-## Nytt i 0.1.0
+## Nytt i 0.2.0
 
-Den första offentliga versionen:
+- **Webbläsartillägget är på väg till [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)** (granskas av Google), med ett nytt utseende och OpenPassword-ikonen överallt.
+- **Lösenordsgenerator i tillägget**: slumpat lösenord eller PIN-kod, längd, siffror och symboler, en styrkemätare och **Fill** (Fyll i) för att sätta in det direkt på sidan.
+- **Fyller även i ensamma fält för e-post och användarnamn**: första steget i en inloggning, sidor för återställning av lösenord och fält som bara känns igen på sin etikett.
+- **Sparar nya konton på moderna webbplatser** som registrerar eller loggar in med JavaScript; ett ändrat lösenord ger valen **Update** (Uppdatera) eller **Save as new** (Spara som nytt).
+- **"Logga in med Google, Facebook, Apple, Microsoft, GitHub…"**: OpenPassword kommer ihåg webbplatserna där du använder det och trycker på den knappen åt dig.
+- En **About**-del (Om) i inställningarna, och CloudBird Technologies som utgivare.
 
-- **Ett krypterat valv på din dator**: inloggningar, engångskoder (TOTP), passkeys, kreditkort, bankkonton, identiteter, säkra anteckningar, wifi, servrar, SSH-nycklar och bifogade filer, i så många valv du vill.
-- **Webbläsartillägg** för Chrome och Edge: fyller i inloggningar och engångskoder från en meny i fältet, erbjuder att spara eller uppdatera lösenord, genererar starka lösenord och **skapar och använder passkeys**.
-- **Windows Hello**: lås upp med ansikte, fingeravtryck eller PIN-kod, med en nyckel som finns i datorns TPM-krets.
-- **Delning**: skicka objekt till vem som helst med en kod, eller förseglade till en kontakt, och skapa **grupper** (familj, jobb, vänner) som hålls synkroniserade via en mapp du redan delar (OneDrive, Google Drive, Dropbox…).
-- **Watchtower**: svaga, återanvända och gamla lösenord, läckta lösenord (kontrollerade med k-anonymitet), komprometterade webbplatser och exponerade e-postadresser.
-- **Reseläge**: valv du inte behöver på resan tas bort från datorn och kommer tillbaka med en engångskod.
-- **Utvecklarverktyg**: en SSH-agent för Git och OpenSSH, och kommandoradsverktyget `opw` för att använda hemligheter i skript utan att skriva ned dem.
-- **Import** från 1Password (även direkt från ditt konto), Bitwarden, Chrome, Edge, Brave, Firefox, Safari, KeePass och LastPass.
+0.1.0 var den första offentliga versionen: ett krypterat valv på din dator, Windows Hello, delning och grupper, Watchtower, Reseläge, utvecklarverktyg och import från 1Password, Bitwarden, webbläsare, KeePass och LastPass.
 
 Hela listan finns i [CHANGELOG.md](../../CHANGELOG.md).
 
@@ -87,6 +86,52 @@ Hela listan finns i [CHANGELOG.md](../../CHANGELOG.md).
 | ![Watchtower](../screenshots/watchtower.png) **Watchtower**: säkerhetspoäng och upptäckt av dataläckor | ![Delning](../screenshots/sharing.png) **Delning**: kontakter och familje- eller jobbgrupper |
 | ![Nytt objekt](../screenshots/new-item.png) **Nytt objekt** med lösenordsgeneratorn | ![Inställningar](../screenshots/settings.png) **Inställningar**: säkerhet, synkronisering, webbläsare, utvecklare |
 | ![Lås upp](../screenshots/unlock.png) **Lås upp** med ditt huvudlösenord eller Windows Hello | ![PassEncrypt](../screenshots/passencrypt.png) **PassEncrypt**: hashar och kryptering för utvecklare |
+
+## Webbläsartillägg
+
+OpenPassword-tillägget fyller i dina inloggningar, passkeys och engångskoder i **Chrome, Edge, Brave** och andra Chromium-webbläsare, och sparar nya. Det arbetar tillsammans med skrivbordsappen: ditt valv lämnar aldrig din dator.
+
+| | |
+|---|---|
+| ![Logga in med ett klick](../chrome-web-store/images/en/1-autofill.png) **Ett klick för att logga in**: OpenPassword-knappen visas i inloggningsfälten | ![Lösenordsgenerator](../chrome-web-store/images/en/2-generator.png) **Starka lösenord** med generatorn i verktygsfältet |
+| ![Passkeys](../chrome-web-store/images/en/3-passkeys.png) **Passkeys**: skapa dem och logga in utan lösenord | ![Popup i verktygsfältet](../chrome-web-store/images/en/4-popup.png) **Den här webbplatsens inloggningar** i verktygsfältet: fyll i eller kopiera |
+| ![Fråga om att spara](../chrome-web-store/images/en/5-private.png) **Sparar nya inloggningar** när du godkänner, och uppdaterar ändrade lösenord | |
+
+<a id="install-and-connect-it"></a>
+
+### Installera och anslut
+
+1. Installera [OpenPassword-appen](https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe) och skapa ditt valv.
+2. Öppna **Settings › Browser extension** (Inställningar › Webbläsartillägg) i appen och slå på **Chrome and Edge integration**.
+3. Lägg till tillägget från **[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)**. Edge och Brave kan också installera det därifrån.
+   Tills Google har granskat klart använder du kopian som följer med appen: tryck på **Open folder** (Öppna mapp) på samma inställningssida, gå till `chrome://extensions`, slå på **Utvecklarläge**, välj **Läs in okomprimerat tillägg** och välj mappen.
+4. Klicka på OpenPassword-ikonen i verktygsfältet (fäst den med pusselikonen) och tryck på **Connect** (Anslut). Appen visar en kod: om den är densamma på båda ställena trycker du på **Allow** (Tillåt) i appen.
+
+Klart. Ikonen visar hur många inloggningar du har för webbplatsen du är på, eller ett hänglås 🔒 medan appen är låst.
+
+### Använda det
+
+- **Fyll i en inloggning:** klicka i ett fält för användarnamn, e-post eller lösenord och tryck på OpenPassword-knappen i det, eller tryck på <kbd>Alt</kbd>+<kbd>↓</kbd>, och välj sedan kontot. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> fyller i den bästa träffen direkt.
+- **Tvåfaktorskoder:** i ett fält för engångskod fyller menyn i den aktuella koden; när du fyller i en inloggning fylls koden också i om sidan ber om den.
+- **Nya konton:** i ett registreringsformulär föreslår menyn ett starkt lösenord. När du skickar ett formulär med ett nytt eller ändrat lösenord frågar OpenPassword **Save** (Spara), **Update** (Uppdatera) eller **Save as new** (Spara som nytt).
+- **"Logga in med Google/Facebook/…":** när du har använt det på en webbplats erbjuder OpenPassword att komma ihåg det. Nästa gång visar menyn *Sign in with Google* och trycker på webbplatsens knapp åt dig.
+- **Passkeys:** när en webbplats vill skapa eller använda en passkey erbjuder OpenPassword att spara den i ditt valv eller logga in dig med den. *Use another method* (Använd en annan metod) lämnar över till webbläsaren.
+- **Popup i verktygsfältet:** den här webbplatsens inloggningar (fyll i, kopiera användarnamn, lösenord eller 2FA-kod) och lösenordsgeneratorn. Kopierade hemligheter rensas automatiskt från urklipp.
+
+### Så fungerar det
+
+```
+ web page ──► extension (content script) ──► extension (service worker) ══► OpenPassword app ──► encrypted vault
+                 closed shadow root            Chrome native messaging        on the same PC
+                 trusted clicks only           end-to-end encrypted, paired
+```
+
+- Tillägget har **inga egna lösenord** och pratar med **ingen server**. Det frågar appen på din dator, via Chrome native messaging, över en kanal som är end-to-end-krypterad och parkopplad med koden du bekräftade.
+- Inloggningar erbjuds bara på den webbplats de hör till (samma registrerbara domän; `https`-inloggningar aldrig på `http`). Webbplatsens adress kommer från webbläsaren, aldrig från sidan, och appen kontrollerar den en gång till.
+- Inget fylls i när en sida laddas: bara efter ditt klick, kortkommandot eller popupen. Knapparna finns i en stängd shadow root som sidor inte kan läsa eller klicka på.
+- Återkalla en webbläsare när som helst under **Settings › Browser extension**.
+
+Detaljerna finns i [docs/SECURITY.md](../SECURITY.md) och [PRIVACY.md](../../PRIVACY.md).
 
 ## Vad den gör
 
@@ -129,7 +174,7 @@ Hela designen, inklusive vad OpenPassword inte kan skydda dig mot, finns i [docs
 
 Första gången du öppnar det skapar OpenPassword ditt valv och din **Secret Key**. Skriv ut eller spara ditt Emergency Kit: utan huvudlösenordet och din Secret Key kan ingen, inte ens du, öppna valvet.
 
-**Webbläsartillägg:** under **Settings › Browser extension** (Inställningar › Webbläsartillägg) slår du på *Chrome and Edge integration* och trycker på *Open folder* (Öppna mapp). Gå till `chrome://extensions` (eller `edge://extensions`), slå på **Utvecklarläge**, välj **Läs in okomprimerat tillägg** och välj den mappen. Klicka sedan på OpenPassword-ikonen i verktygsfältet, tryck på **Connect** (Anslut) och kontrollera att koden stämmer med den i appen.
+**Webbläsartillägg:** se [Installera och anslut](#install-and-connect-it): [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj), eller kopian som följer med appen.
 
 Det kräver Windows 10 eller 11 (64-bitars) med WebView2-körningen, som båda redan har. Valvet ligger i `%LOCALAPPDATA%\com.cloudbird.openpassword`.
 
@@ -171,7 +216,8 @@ Webbläsartesterna styr en riktig Chrome mot en testkopia av appen: se [tools/ex
 - [ ] Synkronisering via en molnmapp mellan dina egna enheter
 - [ ] Egenhostad synkroniseringsserver med nollkunskap (zero-knowledge)
 - [ ] Appar för Android och iOS
-- [ ] Tillägget i Chrome Web Store och Edge-tillägg; Firefox
+- [x] Tillägget i Chrome Web Store (granskas)
+- [ ] Edge Add-ons och Firefox
 - [ ] Versioner för macOS och Linux
 - [ ] Nödåtkomst
 - [ ] Kodsignerade versioner och automatiska uppdateringar

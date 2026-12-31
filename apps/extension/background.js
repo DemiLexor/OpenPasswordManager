@@ -70,9 +70,76 @@ async function takeUsername(tabId, url) {
   if (!u || Date.now() - u.at > PENDING_TTL || siteKey(new URL(u.url).hostname) !== siteKey(new URL(url).hostname)) return null;
   return u.username;
 }
-chrome.tabs.onRemoved.addListener((tabId) => {
-  chrome.storage.session.remove([`pending:${tabId}`, `user:${tabId}`]);
+chrome.tabs.onRemoved.addListener(async (tabId) => {
+  chrome.storage.session.remove([`pending:${tabId}`, `user:${tabId}`, `social:${tabId}`]);
   badges.delete(tabId);
+  // A sign-in popup (Google, Facebook…) opened by a tab closed: offer to save in that tab.
+  const all = await chrome.storage.session.get(null);
+  for (const [k, v] of Object.entries(all)) {
+    if (k.startsWith('social:') && v.popup === tabId) setTimeout(() => offerSocial(Number(k.slice(7))), 1500);
+  }
+});
+
+// ---------------------------------------------------------------- "sign in with Google/…"
+
+const PROVIDERS = ['Google', 'Facebook', 'Apple', 'Microsoft', 'GitHub', 'X', 'Discord', 'LinkedIn', 'Amazon', 'Steam', 'Twitch',
+  'Epic Games', 'PlayStation', 'Xbox', 'Yahoo', 'GitLab', 'Slack'];
+// The providers' own sites: their sign-in pages are never "a site you use with Google".
+const PROVIDER_SITES = new Set(['google.com', 'facebook.com', 'apple.com', 'microsoft.com', 'live.com', 'microsoftonline.com', 'github.com',
+  'twitter.com', 'x.com', 'discord.com', 'linkedin.com', 'amazon.com', 'steampowered.com', 'steamcommunity.com', 'twitch.tv', 'epicgames.com',
+  'playstation.com', 'xbox.com', 'yahoo.com', 'gitlab.com', 'slack.com']);
+const SOCIAL_TTL = 5 * 60 * 1000;
+const hostOf = (u) => { try { return new URL(u).hostname; } catch { return ''; } };
+
+async function getSocial(tabId) {
+  const key = `social:${tabId}`;
+  const p = (await chrome.storage.session.get(key))[key];
+  if (p && Date.now() - p.at > SOCIAL_TTL) { await chrome.storage.session.remove(key); return null; }
+  return p || null;
+}
+
+/** Readable site name for prompts: registrable domain, or the host for IPs / localhost. */
+const siteLabel = (u) => { const h = hostOf(u).replace(/^www\./, ''); return /^[\d.]+$|^\[|^localhost$/.test(h) ? h : siteKey(h); };
+
+/**
+ * After a social sign-in, when the tab is back on the same site: should we ask to
+ * remember it? Marks the pending entry ready (once) and returns it.
+ */
+async function socialReady(tabId, url) {
+  const p = await getSocial(tabId);
+  if (!p || !isWebUrl(url) || siteKey(hostOf(url)) !== siteKey(hostOf(p.url))) return null;
+  if (p.ready) return p;
+  const no = `socialNo:${siteKey(hostOf(p.url))}|${p.provider}`;
+  if ((await chrome.storage.session.get(no))[no]) return null;
+  const status = await bridge.status();
+  if (!status.paired || status.state !== 'unlocked') return null;
+  const r = await safe(() => bridge.request('logins', { url }));
+  if (!r.ok || r.data.logins.some((l) => l.social === p.provider)) { await chrome.storage.session.remove(`social:${tabId}`); return null; }
+  const ready = { ...p, ready: true };
+  await chrome.storage.session.set({ [`social:${tabId}`]: ready });
+  return ready;
+}
+
+/** The tab is back on the site after a social sign-in: ask whether to remember it. */
+async function offerSocial(tabId) {
+  const tab = await chrome.tabs.get(tabId).catch(() => null);
+  const p = tab && (await getSocial(tabId));
+  if (!p || p.ready) return;
+  if (await socialReady(tabId, tab.url)) chrome.tabs.sendMessage(tabId, { type: 'show-save' }, { frameId: 0 }).catch(() => {});
+}
+
+chrome.tabs.onCreated.addListener(async (tab) => {
+  if (tab.openerTabId === undefined) return;
+  const p = await getSocial(tab.openerTabId);
+  if (p && !p.ready && Date.now() - p.at < 60_000) await chrome.storage.session.set({ [`social:${tab.openerTabId}`]: { ...p, popup: tab.id } });
+});
+chrome.tabs.onUpdated.addListener(async (tabId, info, tab) => {
+  if (!info.url && info.status !== 'complete') return;
+  const p = await getSocial(tabId);
+  if (!p || p.ready || !isWebUrl(tab.url)) return;
+  const sameSite = siteKey(hostOf(tab.url)) === siteKey(hostOf(p.url));
+  if (!sameSite && !p.left) await chrome.storage.session.set({ [`social:${tabId}`]: { ...p, left: true } });
+  else if (sameSite && p.left && info.status === 'complete') offerSocial(tabId);
 });
 
 // ---------------------------------------------------------------- content script API
@@ -121,14 +188,41 @@ async function fromContent(msg, sender) {
     case 'pending-save': {
       if (sender.frameId !== 0) return null;
       const p = await takePending(tabId, url, false);
-      return p && { username: p.username, status: p.status, title: p.title };
+      if (p) return { username: p.username, status: p.status, title: p.title };
+      // Back from a social sign-in in this tab (page reloaded on the site): ask now.
+      const s = await getSocial(tabId);
+      if (!s || (!s.ready && !s.left)) return null;
+      const ready = await socialReady(tabId, url);
+      return ready && { kind: 'social', provider: ready.provider, site: siteLabel(url) };
     }
     case 'save-decision': {
       if (sender.frameId !== 0) return null;
       const p = await takePending(tabId, url, true);
-      if (!p || !msg.save) return null;
-      return bridge.request('save', { url: p.url, username: p.username, password: p.password, item: p.item || undefined, title: '' });
+      if (p) {
+        if (!msg.save) return null;
+        // "Save as new" keeps the existing login and adds another one.
+        const item = msg.asNew ? undefined : p.item || undefined;
+        return bridge.request('save', { url: p.url, username: p.username, password: p.password, item, title: '' });
+      }
+      const s = await getSocial(tabId);
+      await chrome.storage.session.remove(`social:${tabId}`);
+      // "Not now" is remembered until the browser closes, so it doesn't ask on every sign-in.
+      if (s?.ready && !msg.save) await chrome.storage.session.set({ [`socialNo:${siteKey(hostOf(s.url))}|${s.provider}`]: true });
+      if (!s?.ready || !msg.save || siteKey(hostOf(s.url)) !== siteKey(hostOf(url))) return null;
+      return bridge.request('save_social', { url, field: s.provider, username: '' });
     }
+    case 'social-click': {
+      // Any frame (Google's button lives in its own iframe); the site is the TAB's.
+      const provider = PROVIDERS.includes(msg.provider) ? msg.provider : null;
+      const tabUrl = sender.tab?.url;
+      if (!provider || !isWebUrl(tabUrl) || PROVIDER_SITES.has(siteKey(hostOf(tabUrl)))) return null;
+      await chrome.storage.session.set({ [`social:${tabId}`]: { url: tabUrl, provider, at: Date.now(), left: false, popup: null, ready: false } });
+      return null;
+    }
+    case 'social-done':
+      // The button went away without leaving the page (FedCM prompt, in-page popup).
+      setTimeout(() => offerSocial(tabId), 1200);
+      return null;
     // Passkeys (top frame only; requests come from passkeys.js after a user click).
     case 'passkey-state': {
       if (sender.frameId !== 0) throw new BridgeError('forbidden');
@@ -200,7 +294,8 @@ async function fromPopup(msg) {
     case 'fill': {
       const tab = await activeTab();
       if (!tab?.id || !isWebUrl(tab.url)) throw new BridgeError('bad_url');
-      const filled = await chrome.tabs.sendMessage(tab.id, { type: 'fill', item: msg.item }).catch(() => false);
+      const social = PROVIDERS.includes(msg.social) ? msg.social : undefined;
+      const filled = await chrome.tabs.sendMessage(tab.id, { type: 'fill', item: msg.item, social }).catch(() => false);
       if (!filled) throw new BridgeError('no_fields');
       return null;
     }
@@ -288,5 +383,5 @@ chrome.commands.onCommand.addListener(async (command) => {
     return;
   }
   const best = r.data.logins[0];
-  if (best) chrome.tabs.sendMessage(tab.id, { type: 'fill', item: best.id }).catch(() => {});
+  if (best) chrome.tabs.sendMessage(tab.id, { type: 'fill', item: best.id, social: best.social }).catch(() => {});
 });

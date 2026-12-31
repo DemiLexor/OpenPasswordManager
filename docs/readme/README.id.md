@@ -39,7 +39,7 @@
     <td align="center" width="25%"><h3>2 rahasia</h3>kata sandi utama + Secret Key 128-bit<br><sub>file brankas yang dicuri tidak berguna tanpa keduanya</sub></td>
     <td align="center" width="25%"><h3>100%</h3>terenkripsi di disk<br><sub>termasuk judul, URL, tag, dan nama brankas</sub></td>
     <td align="center" width="25%"><h3>0</h3>server atau akun yang dibutuhkan<br><sub>sinkronisasi terenkripsi ujung ke ujung</sub></td>
-    <td align="center" width="25%"><h3>79</h3>pengujian ujung ke ujung<br><sub>di Chrome sungguhan dan terminal sungguhan</sub></td>
+    <td align="center" width="25%"><h3>90</h3>pengujian ujung ke ujung<br><sub>di Chrome sungguhan dan terminal sungguhan</sub></td>
   </tr>
 </table>
 
@@ -54,9 +54,10 @@
 <p align="center">
   <a href="https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe"><img alt="Unduh untuk Windows (x64)" src="https://img.shields.io/badge/Download_for_Windows-0A6CFF?style=for-the-badge&logo=windows11&logoColor=white"></a>
   <a href="https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-x64.msi"><img alt="Paket MSI" src="https://img.shields.io/badge/MSI_package-232326?style=for-the-badge&logo=windows11&logoColor=white"></a>
+  <a href="https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj"><img alt="Ekstensi Chrome" src="https://img.shields.io/badge/Chrome_extension-232326?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
   <a href="#build-from-source"><img alt="Build dari kode sumber" src="https://img.shields.io/badge/Build_from_source-232326?style=for-the-badge&logo=rust&logoColor=white"></a>
   <br>
-  <sub>Penginstal untuk Windows 10 dan 11, tanpa perlu hak administrator. MSI ditujukan bagi departemen TI yang mendistribusikan perangkat lunak.</sub>
+  <sub>Penginstal untuk Windows 10 dan 11, tanpa perlu hak administrator. MSI ditujukan bagi departemen TI yang mendistribusikan perangkat lunak.<br>Ekstensi Chrome berfungsi di Chrome, Edge, Brave, dan browser Chromium lainnya; halamannya di toko sedang ditinjau oleh Google.</sub>
 </p>
 
 > [!NOTE]
@@ -64,18 +65,16 @@
 > Saat pertama kali dijalankan, Windows SmartScreen mungkin menampilkan "Windows protected your PC", karena aplikasi ini belum ditandatangani secara digital: klik
 > **More info**, lalu **Run anyway**.
 
-## Yang baru di 0.1.0
+## Yang baru di 0.2.0
 
-Rilis publik pertama:
+- **Ekstensi browser sedang menuju [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)** (sedang ditinjau oleh Google), dengan tampilan baru dan ikon OpenPassword di mana-mana.
+- **Pembuat kata sandi di ekstensi**: kata sandi acak atau PIN, panjang, angka, dan simbol, bilah kekuatan, serta **Fill** (Isi) untuk langsung memasukkannya ke halaman.
+- **Mengisi kolom e-mail dan nama pengguna yang berdiri sendiri** juga: langkah pertama login, halaman reset kata sandi, dan kolom yang hanya dikenali dari labelnya.
+- **Menyimpan akun baru di situs modern** yang mendaftar atau login dengan JavaScript; kata sandi yang berubah menawarkan **Update** (Perbarui) atau **Save as new** (Simpan sebagai baru).
+- **"Masuk dengan Google, Facebook, Apple, Microsoft, GitHub…"**: OpenPassword mengingat situs tempat Anda menggunakannya dan menekan tombol tersebut untuk Anda.
+- Bagian **About** (Tentang) di Pengaturan, dan CloudBird Technologies sebagai penerbit.
 
-- **Brankas terenkripsi di PC Anda**: login, kode sekali pakai (TOTP), passkey, kartu kredit, rekening bank, identitas, catatan aman, Wi-Fi, server, kunci SSH, dan lampiran file, dalam brankas sebanyak yang Anda mau.
-- **Ekstensi browser** untuk Chrome dan Edge: mengisi login dan kode sekali pakai dari menu di dalam kolom, menawarkan untuk menyimpan atau memperbarui kata sandi, membuat kata sandi yang kuat, serta **membuat dan menggunakan passkey**.
-- **Windows Hello**: buka kunci dengan wajah, sidik jari, atau PIN Anda, menggunakan kunci yang tersimpan di chip TPM PC.
-- **Berbagi**: kirim item ke siapa saja dengan sebuah kode, atau tersegel khusus untuk satu kontak, dan buat **grup** (keluarga, kantor, teman) yang tetap tersinkron melalui folder yang sudah Anda bagikan (OneDrive, Google Drive, Dropbox…).
-- **Watchtower**: kata sandi lemah, dipakai ulang, dan usang, kata sandi yang bocor (diperiksa dengan k-anonymity), situs web yang dibobol, dan alamat e-mail yang terekspos.
-- **Mode Perjalanan**: brankas yang tidak Anda perlukan selama bepergian dihapus dari komputer dan kembali dengan kode sekali pakai.
-- **Alat pengembang**: agen SSH untuk Git dan OpenSSH, serta alat baris perintah `opw` untuk memakai rahasia dalam skrip tanpa menuliskannya.
-- **Impor** dari 1Password (juga langsung dari akun Anda), Bitwarden, Chrome, Edge, Brave, Firefox, Safari, KeePass, dan LastPass.
+0.1.0 adalah rilis publik pertama: brankas terenkripsi di PC Anda, Windows Hello, berbagi dan grup, Watchtower, Mode Perjalanan, alat pengembang, dan impor dari 1Password, Bitwarden, browser, KeePass, dan LastPass.
 
 Daftar lengkapnya ada di [CHANGELOG.md](../../CHANGELOG.md).
 
@@ -87,6 +86,52 @@ Daftar lengkapnya ada di [CHANGELOG.md](../../CHANGELOG.md).
 | ![Watchtower](../screenshots/watchtower.png) **Watchtower**: skor keamanan dan deteksi kebocoran | ![Berbagi](../screenshots/sharing.png) **Berbagi**: kontak serta grup keluarga atau kantor |
 | ![Item baru](../screenshots/new-item.png) **Item baru** dengan pembuat kata sandi | ![Pengaturan](../screenshots/settings.png) **Pengaturan**: keamanan, sinkronisasi, browser, pengembang |
 | ![Buka kunci](../screenshots/unlock.png) **Buka kunci** dengan kata sandi utama atau Windows Hello | ![PassEncrypt](../screenshots/passencrypt.png) **PassEncrypt**: hash dan enkripsi untuk pengembang |
+
+## Ekstensi browser
+
+Ekstensi OpenPassword mengisi login, passkey, dan kode sekali pakai Anda di **Chrome, Edge, Brave** dan browser Chromium lainnya, serta menyimpan yang baru. Ekstensi ini bekerja bersama aplikasi desktop: brankas Anda tidak pernah meninggalkan PC Anda.
+
+| | |
+|---|---|
+| ![Masuk dengan satu klik](../chrome-web-store/images/en/1-autofill.png) **Satu klik untuk masuk**: tombol OpenPassword muncul di dalam kolom login | ![Pembuat kata sandi](../chrome-web-store/images/en/2-generator.png) **Kata sandi kuat** dengan pembuat kata sandi di bilah alat |
+| ![Passkey](../chrome-web-store/images/en/3-passkeys.png) **Passkey**: buat dan masuk tanpa kata sandi | ![Popup bilah alat](../chrome-web-store/images/en/4-popup.png) **Login untuk situs ini** di bilah alat: isi atau salin |
+| ![Tawaran simpan](../chrome-web-store/images/en/5-private.png) **Menyimpan login baru** saat Anda setuju, dan memperbarui kata sandi yang berubah | |
+
+<a id="install-and-connect-it"></a>
+
+### Memasang dan menghubungkannya
+
+1. Pasang [aplikasi OpenPassword](https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe) dan buat brankas Anda.
+2. Di aplikasi, buka **Settings › Browser extension** (Pengaturan › Ekstensi browser) lalu aktifkan **Chrome and Edge integration** (Integrasi Chrome dan Edge).
+3. Tambahkan ekstensi dari **[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)**. Edge dan Brave juga bisa memasangnya dari sana.
+   Sampai Google selesai meninjaunya, gunakan salinan yang disertakan bersama aplikasi: tekan **Open folder** (Buka folder) di halaman pengaturan yang sama, buka `chrome://extensions`, aktifkan **Mode developer**, pilih **Muat yang belum dibuka** lalu pilih folder tersebut.
+4. Klik ikon OpenPassword di bilah alat (sematkan dengan ikon puzzle) lalu tekan **Connect** (Hubungkan). Aplikasi menampilkan sebuah kode: jika kodenya sama di keduanya, tekan **Allow** (Izinkan) di aplikasi.
+
+Selesai. Ikon menampilkan berapa banyak login yang Anda miliki untuk situs yang sedang dibuka, atau gembok 🔒 saat aplikasi terkunci.
+
+### Cara menggunakannya
+
+- **Mengisi login:** klik kolom nama pengguna, e-mail, atau kata sandi lalu tekan tombol OpenPassword di dalamnya, atau tekan <kbd>Alt</kbd>+<kbd>↓</kbd>, lalu pilih akunnya. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> langsung mengisi kecocokan terbaik.
+- **Kode dua faktor:** di kolom kode sekali pakai, menu mengisi kode saat ini; saat Anda mengisi login, kodenya juga diisi jika halaman memintanya.
+- **Akun baru:** di formulir pendaftaran, menu menyarankan kata sandi yang kuat. Saat Anda mengirim formulir dengan kata sandi baru atau yang berubah, OpenPassword menanyakan **Save** (Simpan), **Update** (Perbarui), atau **Save as new** (Simpan sebagai baru).
+- **"Masuk dengan Google/Facebook/…":** setelah Anda menggunakannya di sebuah situs, OpenPassword menawarkan untuk mengingatnya. Lain kali menu menampilkan *Sign in with Google* dan menekan tombol situs itu untuk Anda.
+- **Passkey:** saat sebuah situs meminta untuk membuat atau menggunakan passkey, OpenPassword menawarkan untuk menyimpannya di brankas Anda atau membuat Anda masuk dengannya. *Use another method* (Gunakan metode lain) menyerahkannya ke browser.
+- **Popup bilah alat:** login untuk situs ini (isi, salin nama pengguna, kata sandi, atau kode 2FA) dan pembuat kata sandi. Rahasia yang disalin dihapus dari clipboard secara otomatis.
+
+### Cara kerjanya
+
+```
+ web page ──► extension (content script) ──► extension (service worker) ══► OpenPassword app ──► encrypted vault
+                 closed shadow root            Chrome native messaging        on the same PC
+                 trusted clicks only           end-to-end encrypted, paired
+```
+
+- Ekstensi ini **tidak menyimpan kata sandi sendiri** dan **tidak berkomunikasi dengan server mana pun**. Ia bertanya kepada aplikasi di PC Anda, melalui Chrome native messaging, lewat saluran yang terenkripsi ujung ke ujung dan dipasangkan dengan kode yang Anda konfirmasi.
+- Login hanya ditawarkan di situs pemiliknya (domain terdaftar yang sama, login `https` tidak pernah di `http`). Alamat situs berasal dari browser, tidak pernah dari halaman, dan aplikasi memeriksanya lagi.
+- Tidak ada yang diisi saat halaman dimuat: hanya setelah klik Anda, pintasan, atau popup. Tombol-tombolnya berada di closed shadow root yang tidak bisa dibaca atau diklik oleh halaman.
+- Cabut akses sebuah browser kapan saja di **Settings › Browser extension**.
+
+Detailnya ada di [docs/SECURITY.md](../SECURITY.md) dan [PRIVACY.md](../../PRIVACY.md).
 
 ## Apa yang dilakukannya
 
@@ -129,7 +174,7 @@ Seluruh desainnya, termasuk hal-hal yang tidak dapat dilindungi oleh OpenPasswor
 
 Saat pertama kali dibuka, OpenPassword membuat brankas dan **Secret Key** Anda. Cetak atau simpan Emergency Kit: tanpa kata sandi utama dan Secret Key, tidak ada seorang pun, bahkan Anda sendiri, yang bisa membuka brankas.
 
-**Ekstensi browser:** di **Settings › Browser extension** (Pengaturan › Ekstensi browser) aktifkan *Chrome and Edge integration* lalu tekan *Open folder* (Buka folder). Buka `chrome://extensions` (atau `edge://extensions`), aktifkan **Mode developer**, pilih **Muat yang belum dibuka** lalu pilih folder tersebut. Kemudian klik ikon OpenPassword di bilah alat, tekan **Connect** (Hubungkan), dan pastikan kodenya sama dengan yang ada di aplikasi.
+**Ekstensi browser:** lihat [Memasang dan menghubungkannya](#install-and-connect-it): [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj), atau salinan yang disertakan bersama aplikasi.
 
 Diperlukan Windows 10 atau 11 (64-bit) dengan runtime WebView2, yang sudah tersedia di keduanya. Brankas disimpan di `%LOCALAPPDATA%\com.cloudbird.openpassword`.
 
@@ -171,7 +216,8 @@ Pengujian browser menjalankan Chrome sungguhan terhadap salinan uji aplikasi: li
 - [ ] Sinkronisasi melalui folder cloud antarperangkat Anda sendiri
 - [ ] Server sinkronisasi zero-knowledge yang di-host sendiri
 - [ ] Aplikasi Android dan iOS
-- [ ] Ekstensi di Chrome Web Store dan Edge Add-ons; Firefox
+- [x] Ekstensi di Chrome Web Store (sedang ditinjau)
+- [ ] Edge Add-ons dan Firefox
 - [ ] Build untuk macOS dan Linux
 - [ ] Akses darurat
 - [ ] Rilis yang ditandatangani secara digital dan pembaruan otomatis

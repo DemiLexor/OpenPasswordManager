@@ -41,7 +41,7 @@
     <td align="center" width="25%"><h3>سرّان</h3>كلمة مرور رئيسية + Secret Key بطول 128 بت<br><sub>ملف الخزنة المسروق عديم الفائدة من دونهما معًا</sub></td>
     <td align="center" width="25%"><h3>100%</h3>مشفّر على القرص<br><sub>بما في ذلك العناوين والروابط والوسوم وأسماء الخزائن</sub></td>
     <td align="center" width="25%"><h3>0</h3>خوادم أو حسابات مطلوبة<br><sub>المزامنة مشفّرة تشفيرًا تامًا بين الطرفين</sub></td>
-    <td align="center" width="25%"><h3>79</h3>اختبارًا شاملًا من البداية إلى النهاية<br><sub>في Chrome حقيقي وطرفيات حقيقية</sub></td>
+    <td align="center" width="25%"><h3>90</h3>اختبارًا شاملًا من البداية إلى النهاية<br><sub>في Chrome حقيقي وطرفيات حقيقية</sub></td>
   </tr>
 </table>
 
@@ -56,9 +56,10 @@
 <p align="center">
   <a href="https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe"><img alt="تنزيل لنظام Windows (x64)" src="https://img.shields.io/badge/Download_for_Windows-0A6CFF?style=for-the-badge&logo=windows11&logoColor=white"></a>
   <a href="https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-x64.msi"><img alt="حزمة MSI" src="https://img.shields.io/badge/MSI_package-232326?style=for-the-badge&logo=windows11&logoColor=white"></a>
+  <a href="https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj"><img alt="إضافة Chrome" src="https://img.shields.io/badge/Chrome_extension-232326?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
   <a href="#build-from-source"><img alt="البناء من الشيفرة المصدرية" src="https://img.shields.io/badge/Build_from_source-232326?style=for-the-badge&logo=rust&logoColor=white"></a>
   <br>
-  <sub>مثبّت لنظامي Windows 10 و11، دون الحاجة إلى صلاحيات المسؤول. حزمة MSI مخصّصة لأقسام تقنية المعلومات التي تنشر البرامج.</sub>
+  <sub>مثبّت لنظامي Windows 10 و11، دون الحاجة إلى صلاحيات المسؤول. حزمة MSI مخصّصة لأقسام تقنية المعلومات التي تنشر البرامج.<br>تعمل إضافة Chrome مع Chrome وEdge وBrave وغيرها من متصفحات Chromium؛ وصفحتها في المتجر قيد المراجعة لدى Google.</sub>
 </p>
 
 > [!NOTE]
@@ -66,18 +67,16 @@
 > قد يعرض Windows SmartScreen في المرة الأولى رسالة "Windows protected your PC" (قام Windows بحماية الكمبيوتر)، لأن التطبيق غير موقَّع رقميًا بعد: انقر
 > **مزيد من المعلومات**، ثم **تشغيل على أي حال**.
 
-## الجديد في الإصدار 0.1.0
+## الجديد في الإصدار 0.2.0
 
-أول إصدار عام:
+- **إضافة المتصفح في طريقها إلى [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)** (قيد المراجعة لدى Google)، بمظهر جديد وأيقونة OpenPassword في كل مكان.
+- **مولّد كلمات المرور في الإضافة**: كلمة مرور عشوائية أو رمز PIN، مع تحديد الطول والأرقام والرموز، وشريط لقوة كلمة المرور، وزر **Fill** (ملء) لوضعها مباشرة في الصفحة.
+- **يملأ حقول البريد الإلكتروني أو اسم المستخدم المنفردة** أيضًا: الخطوة الأولى من تسجيل الدخول، وصفحات إعادة تعيين كلمة المرور، والحقول التي لا تُعرف إلا من تسميتها.
+- **يحفظ الحسابات الجديدة في المواقع الحديثة** التي تُجري التسجيل أو تسجيل الدخول عبر JavaScript؛ وعند تغيّر كلمة المرور يعرض **Update** (تحديث) أو **Save as new** (حفظ كعنصر جديد).
+- **"تسجيل الدخول باستخدام Google وFacebook وApple وMicrosoft وGitHub…"**: يتذكّر OpenPassword المواقع التي تستخدم فيها هذه الطريقة ويضغط ذلك الزر نيابةً عنك.
+- قسم **About** (حول) في الإعدادات، وCloudBird Technologies بصفتها الناشر.
 
-- **خزنة مشفّرة على حاسوبك**: بيانات تسجيل الدخول، والرموز لمرة واحدة (TOTP)، ومفاتيح المرور (passkeys)، وبطاقات الائتمان، والحسابات المصرفية، والهويات، والملاحظات الآمنة، وشبكات Wi-Fi، والخوادم، ومفاتيح SSH، والملفات المرفقة، في أي عدد تريده من الخزائن.
-- **إضافة للمتصفح** لـ Chrome وEdge: تملأ بيانات تسجيل الدخول والرموز لمرة واحدة من قائمة داخل الحقل، وتعرض حفظ كلمات المرور أو تحديثها، وتولّد كلمات مرور قوية، و**تنشئ مفاتيح المرور وتستخدمها**.
-- **Windows Hello**: افتح القفل بوجهك أو بصمة إصبعك أو رمز PIN، بمفتاح محفوظ في شريحة TPM في حاسوبك.
-- **المشاركة**: أرسل العناصر إلى أي شخص برمز، أو مختومة لجهة اتصال، وأنشئ **مجموعات** (العائلة، العمل، الأصدقاء) تبقى متزامنة عبر مجلد تشاركه بالفعل (OneDrive، Google Drive، Dropbox…).
-- **Watchtower**: كلمات المرور الضعيفة والمكررة والقديمة، وكلمات المرور المسرّبة (يُتحقَّق منها بأسلوب k-anonymity)، والمواقع المخترقة، وعناوين البريد الإلكتروني المكشوفة.
-- **وضع السفر**: الخزائن التي لا تحتاج إليها في رحلتك تُزال من الحاسوب وتعود برمز لمرة واحدة.
-- **أدوات المطوّرين**: وكيل SSH لـ Git وOpenSSH، وأداة سطر الأوامر `opw` لاستخدام الأسرار في السكربتات دون كتابتها.
-- **الاستيراد** من 1Password (ومباشرة من حسابك أيضًا)، وBitwarden، وChrome، وEdge، وBrave، وFirefox، وSafari، وKeePass، وLastPass.
+كان الإصدار 0.1.0 أول إصدار عام: خزنة مشفّرة على حاسوبك، وWindows Hello، والمشاركة والمجموعات، وWatchtower، ووضع السفر، وأدوات المطوّرين، والاستيراد من 1Password وBitwarden والمتصفحات وKeePass وLastPass.
 
 القائمة الكاملة موجودة في [CHANGELOG.md](../../CHANGELOG.md).
 
@@ -89,6 +88,56 @@
 | ![Watchtower](../screenshots/watchtower.png) **Watchtower**: درجة الأمان واكتشاف التسريبات | ![المشاركة](../screenshots/sharing.png) **المشاركة**: جهات الاتصال ومجموعات العائلة أو العمل |
 | ![عنصر جديد](../screenshots/new-item.png) **عنصر جديد** مع مولّد كلمات المرور | ![الإعدادات](../screenshots/settings.png) **الإعدادات**: الأمان، والمزامنة، والمتصفح، والمطوّر |
 | ![فتح القفل](../screenshots/unlock.png) **افتح القفل** بكلمة مرورك الرئيسية أو Windows Hello | ![PassEncrypt](../screenshots/passencrypt.png) **PassEncrypt**: التجزئة والتشفير للمطوّرين |
+
+## إضافة المتصفح
+
+تملأ إضافة OpenPassword بيانات تسجيل الدخول ومفاتيح المرور والرموز لمرة واحدة في **Chrome وEdge وBrave** وغيرها من متصفحات Chromium، وتحفظ الجديد منها. وهي تعمل مع تطبيق سطح المكتب: خزنتك لا تغادر حاسوبك أبدًا.
+
+| | |
+|---|---|
+| ![تسجيل الدخول بنقرة واحدة](../chrome-web-store/images/en/1-autofill.png) **نقرة واحدة لتسجيل الدخول**: يظهر زر OpenPassword داخل حقول تسجيل الدخول | ![مولّد كلمات المرور](../chrome-web-store/images/en/2-generator.png) **كلمات مرور قوية** بالمولّد في شريط الأدوات |
+| ![مفاتيح المرور](../chrome-web-store/images/en/3-passkeys.png) **مفاتيح المرور**: أنشئها وسجّل الدخول دون كلمة مرور | ![النافذة المنبثقة في شريط الأدوات](../chrome-web-store/images/en/4-popup.png) **بيانات تسجيل الدخول لهذا الموقع** في شريط الأدوات: املأها أو انسخها |
+| ![اقتراح الحفظ](../chrome-web-store/images/en/5-private.png) **يحفظ بيانات تسجيل الدخول الجديدة** عندما توافق، ويحدّث كلمات المرور المتغيّرة | |
+
+<a id="install-and-connect-it"></a>
+
+### التثبيت والربط
+
+1. ثبّت [تطبيق OpenPassword](https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe) وأنشئ خزنتك.
+2. في التطبيق، افتح **Settings › Browser extension** (الإعدادات › إضافة المتصفح) وفعّل **Chrome and Edge integration** (التكامل مع Chrome وEdge).
+3. أضف الإضافة من **[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)**. ويمكن لـ Edge وBrave تثبيتها من هناك أيضًا.
+   وإلى أن تنتهي Google من مراجعتها، استخدم النسخة المرفقة بالتطبيق: اضغط **Open folder** (فتح المجلد) في صفحة الإعدادات نفسها، وانتقل إلى `chrome://extensions`، وفعّل **وضع مطوّر البرامج**، واختر **تحميل إضافة غير مضغوطة** وحدّد ذلك المجلد.
+4. انقر أيقونة OpenPassword في شريط الأدوات (ثبّتها عبر أيقونة قطعة الأحجية) واضغط **Connect** (اتصال). يعرض التطبيق رمزًا: إذا كان هو نفسه في الجهتين، فاضغط **Allow** (سماح) في التطبيق.
+
+هذا كل شيء. تعرض الأيقونة عدد بيانات تسجيل الدخول التي لديك للموقع الذي تتصفحه، أو قفلًا 🔒 عندما يكون التطبيق مقفلًا.
+
+### الاستخدام
+
+- **ملء بيانات تسجيل الدخول:** انقر حقل اسم المستخدم أو البريد الإلكتروني أو كلمة المرور واضغط زر OpenPassword داخله، أو اضغط <kbd>Alt</kbd>+<kbd>↓</kbd>، ثم اختر الحساب. ويملأ <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> أفضل تطابق مباشرةً.
+- **رموز المصادقة الثنائية:** في حقل الرمز لمرة واحدة تملأ القائمة الرمز الحالي؛ وعند ملء بيانات تسجيل الدخول يُملأ الرمز أيضًا إذا طلبته الصفحة.
+- **الحسابات الجديدة:** في نموذج التسجيل تقترح القائمة كلمة مرور قوية. وعند إرسال نموذج بكلمة مرور جديدة أو متغيّرة، يسألك OpenPassword: **Save** (حفظ) أو **Update** (تحديث) أو **Save as new** (حفظ كعنصر جديد).
+- **"تسجيل الدخول باستخدام Google/Facebook/…":** بعد أن تستخدمه في موقع ما، يعرض OpenPassword تذكّره. وفي المرة التالية تعرض القائمة *Sign in with Google* وتضغط زر الموقع نيابةً عنك.
+- **مفاتيح المرور:** عندما يطلب موقع إنشاء مفتاح مرور أو استخدامه، يعرض OpenPassword حفظه في خزنتك أو تسجيل دخولك به. ويُسلِّم *Use another method* (استخدام طريقة أخرى) المهمة إلى المتصفح.
+- **النافذة المنبثقة في شريط الأدوات:** بيانات تسجيل الدخول لهذا الموقع (ملء، ونسخ اسم المستخدم أو كلمة المرور أو رمز 2FA) ومولّد كلمات المرور. تُمسح الأسرار المنسوخة من الحافظة تلقائيًا.
+
+### كيف تعمل
+
+</div>
+
+```
+ web page ──► extension (content script) ──► extension (service worker) ══► OpenPassword app ──► encrypted vault
+                 closed shadow root            Chrome native messaging        on the same PC
+                 trusted clicks only           end-to-end encrypted, paired
+```
+
+<div dir="rtl">
+
+- لا تملك الإضافة **أي كلمات مرور خاصة بها** ولا تتواصل مع **أي خادم**. بل تطلب من التطبيق على حاسوبك، عبر Chrome native messaging، من خلال قناة مشفّرة تشفيرًا تامًا بين الطرفين ومقترنة بالرمز الذي أكّدته.
+- لا تُعرض بيانات تسجيل الدخول إلا على الموقع الذي تنتمي إليه (النطاق القابل للتسجيل نفسه، وبيانات `https` لا تُعرض أبدًا على `http`). يأتي عنوان الموقع من المتصفح، لا من الصفحة أبدًا، ويتحقق منه التطبيق مرة أخرى.
+- لا يُملأ شيء عند تحميل الصفحة: فقط بعد نقرتك، أو اختصار لوحة المفاتيح، أو النافذة المنبثقة. وتوجد أزرارها في closed shadow root لا تستطيع الصفحات قراءته أو النقر عليه.
+- يمكنك إلغاء ربط أي متصفح في أي وقت من **Settings › Browser extension**.
+
+التفاصيل موجودة في [docs/SECURITY.md](../SECURITY.md) و[PRIVACY.md](../../PRIVACY.md).
 
 ## ما الذي يقدّمه
 
@@ -139,7 +188,7 @@ ssh -T git@github.com                       # signed by the key stored in your v
 
 في المرة الأولى التي تفتحه فيها، ينشئ OpenPassword خزنتك و**Secret Key** الخاص بك. اطبع Emergency Kit أو احفظها: فبدون كلمة المرور الرئيسية وSecret Key لا يستطيع أحد، ولا حتى أنت، فتح الخزنة.
 
-**إضافة المتصفح:** في **Settings › Browser extension** (الإعدادات › إضافة المتصفح) فعّل *Chrome and Edge integration* واضغط *Open folder* (فتح المجلد). انتقل إلى `chrome://extensions` (أو `edge://extensions`)، وفعّل **وضع مطوّر البرامج**، واختر **تحميل إضافة غير مضغوطة** وحدّد ذلك المجلد. ثم انقر أيقونة OpenPassword في شريط الأدوات، واضغط **Connect** (اتصال) وتحقّق من أن الرمز يطابق الرمز الظاهر في التطبيق.
+**إضافة المتصفح:** راجع [التثبيت والربط](#install-and-connect-it): من [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)، أو النسخة المرفقة بالتطبيق.
 
 يتطلب Windows 10 أو 11 (64 بت) مع وقت تشغيل WebView2، وكلاهما يتضمنه مسبقًا. تُحفظ الخزنة في `%LOCALAPPDATA%\com.cloudbird.openpassword`.
 
@@ -185,7 +234,8 @@ npm run release                        # → target\release\bundle\ (NSIS instal
 - [ ] المزامنة عبر مجلد سحابي بين أجهزتك الخاصة
 - [ ] خادم مزامنة مستضاف ذاتيًا بمبدأ انعدام المعرفة (zero-knowledge)
 - [ ] تطبيقات Android وiOS
-- [ ] الإضافة في سوق Chrome الإلكتروني وإضافات Edge؛ وFirefox
+- [x] الإضافة في Chrome Web Store (قيد المراجعة)
+- [ ] Edge Add-ons وFirefox
 - [ ] إصدارات macOS وLinux
 - [ ] الوصول في حالات الطوارئ
 - [ ] إصدارات موقَّعة رقميًا وتحديثات تلقائية

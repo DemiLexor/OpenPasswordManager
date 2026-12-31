@@ -47,7 +47,9 @@ use crate::{AppState, CmdResult, VaultState, err, visible_vaults};
 
 pub(crate) const HOST_NAME: &str = "com.cloudbird.openpassword";
 /// Extension ids allowed to start the native host (unpacked build; store ids get added here).
-pub(crate) const EXTENSION_IDS: &[&str] = &["bekndldolhppfhfameahedbnpcooaiaj"];
+/// Extension ids allowed to use the native-messaging host: the unpacked copy installed
+/// with the app (fixed by the manifest "key") and the Chrome Web Store item.
+pub(crate) const EXTENSION_IDS: &[&str] = &["bekndldolhppfhfameahedbnpcooaiaj", "gdfhhgijdnbjbjgjjidbamhiehiedhnj"];
 pub(crate) const ENDPOINT_FILE: &str = "browser-endpoint.json";
 const HOST_MANIFEST: &str = "browser-host.json";
 const CACHE: &str = "browser-pairings";
@@ -478,7 +480,7 @@ fn run(req: &Request, pid: &str, app: &AppHandle, state: &AppState) -> Result<Va
             let vaults = visible_vaults(s, &g.settings).map_err(|_| "internal")?;
             let names: HashMap<Uuid, String> = vaults.iter().map(|v| (v.id, v.data.name.clone())).collect();
             let items: Vec<_> = s.list_items(None).map_err(|_| "internal")?.into_iter().filter(|i| names.contains_key(&i.vault_id)).collect();
-            let list: Vec<Value> = autofill::logins_for(&items, &req.url)
+            let mut list: Vec<Value> = autofill::logins_for(&items, &req.url)
                 .into_iter()
                 .take(50)
                 .map(|(i, q)| json!({
@@ -486,6 +488,11 @@ fn run(req: &Request, pid: &str, app: &AppHandle, state: &AppState) -> Result<Va
                     "vault": names.get(&i.vault_id), "exact": q == 2, "hasTotp": i.data.otp.is_some(),
                 }))
                 .collect();
+            // "Sign in with Google/…" logins: no secret, the extension clicks the site's button.
+            list.extend(autofill::social_logins_for(&items, &req.url).into_iter().take(10).map(|(i, q, provider)| json!({
+                "id": i.id, "title": i.data.title, "username": i.data.username.clone().unwrap_or_default(),
+                "vault": names.get(&i.vault_id), "exact": q == 2, "hasTotp": false, "social": provider,
+            })));
             Ok(json!({ "logins": list }))
         }
         "fill" | "totp" | "copy" => {
@@ -590,6 +597,40 @@ fn run(req: &Request, pid: &str, app: &AppHandle, state: &AppState) -> Result<Va
             drop(g);
             let _ = app.emit("vault-synced", ());
             Ok(json!({ "id": id }))
+        }
+        "save_social" => {
+            // Records that the user signs in to this site with an identity provider
+            // (no password). `field` = provider name from the fixed list.
+            check_url()?;
+            if !rate_ok(state, pid) {
+                return Err("rate_limited");
+            }
+            let origin = autofill::parse_origin(&req.url).ok_or("bad_url")?;
+            let provider = *autofill::PROVIDERS.iter().find(|p| **p == req.field).ok_or("bad_request")?;
+            if req.username.len() > 512 {
+                return Err("bad_request");
+            }
+            let mut g = state.lock();
+            let settings = g.settings.clone();
+            let VaultState::Unlocked(s) = &mut g.state else { return Err("locked") };
+            let vaults = visible_vaults(s, &settings).map_err(|_| "internal")?;
+            let visible: Vec<Uuid> = vaults.iter().map(|v| v.id).collect();
+            let items: Vec<_> = s.list_items(None).map_err(|_| "internal")?.into_iter().filter(|i| visible.contains(&i.vault_id)).collect();
+            if let Some((i, _, _)) = autofill::social_logins_for(&items, &req.url).into_iter().find(|(_, _, p)| *p == provider) {
+                return Ok(json!({ "id": i.id, "existing": true }));
+            }
+            let vault = vaults.first().ok_or("no_vault")?.id;
+            let mut data = ItemData::default();
+            data.category = Category::Login;
+            data.title = autofill::site_of(&origin.host).unwrap_or(&origin.host).to_string();
+            data.username = (!req.username.trim().is_empty()).then(|| req.username.trim().to_string());
+            let port = origin.port.map(|p| format!(":{p}")).unwrap_or_default();
+            data.urls = vec![format!("{}://{}{}", origin.scheme, origin.host, port)];
+            data.fields.push(autofill::sign_in_with_field(provider));
+            let id = s.create_item(vault, data).map_err(|_| "internal")?.id;
+            drop(g);
+            let _ = app.emit("vault-synced", ());
+            Ok(json!({ "id": id, "existing": false }))
         }
         "passkeys" => {
             // Passkeys usable on this page (for the sign-in prompt). No secret leaves.

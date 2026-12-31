@@ -39,7 +39,7 @@
     <td align="center" width="25%"><h3>2 bí mật</h3>mật khẩu chính + Secret Key 128 bit<br><sub>tệp kho bị đánh cắp sẽ vô dụng nếu thiếu một trong hai</sub></td>
     <td align="center" width="25%"><h3>100%</h3>được mã hóa trên ổ đĩa<br><sub>kể cả tiêu đề, URL, thẻ và tên kho</sub></td>
     <td align="center" width="25%"><h3>0</h3>máy chủ hay tài khoản cần thiết<br><sub>đồng bộ được mã hóa đầu cuối</sub></td>
-    <td align="center" width="25%"><h3>79</h3>bài kiểm thử đầu cuối<br><sub>trên Chrome thật và terminal thật</sub></td>
+    <td align="center" width="25%"><h3>90</h3>bài kiểm thử đầu cuối<br><sub>trên Chrome thật và terminal thật</sub></td>
   </tr>
 </table>
 
@@ -54,9 +54,10 @@
 <p align="center">
   <a href="https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe"><img alt="Tải xuống cho Windows (x64)" src="https://img.shields.io/badge/Download_for_Windows-0A6CFF?style=for-the-badge&logo=windows11&logoColor=white"></a>
   <a href="https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-x64.msi"><img alt="Gói MSI" src="https://img.shields.io/badge/MSI_package-232326?style=for-the-badge&logo=windows11&logoColor=white"></a>
+  <a href="https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj"><img alt="Tiện ích Chrome" src="https://img.shields.io/badge/Chrome_extension-232326?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
   <a href="#build-from-source"><img alt="Biên dịch từ mã nguồn" src="https://img.shields.io/badge/Build_from_source-232326?style=for-the-badge&logo=rust&logoColor=white"></a>
   <br>
-  <sub>Trình cài đặt cho Windows 10 và 11, không cần quyền quản trị viên. Gói MSI dành cho bộ phận IT triển khai phần mềm.</sub>
+  <sub>Trình cài đặt cho Windows 10 và 11, không cần quyền quản trị viên. Gói MSI dành cho bộ phận IT triển khai phần mềm.<br>Tiện ích Chrome hoạt động với Chrome, Edge, Brave và các trình duyệt Chromium khác; trang của tiện ích trên cửa hàng đang được Google xét duyệt.</sub>
 </p>
 
 > [!NOTE]
@@ -64,18 +65,16 @@
 > Lần đầu chạy, Windows SmartScreen có thể hiện thông báo "Windows protected your PC" vì ứng dụng chưa được ký mã: hãy nhấp
 > **More info**, rồi chọn **Run anyway**.
 
-## Có gì mới trong 0.1.0
+## Có gì mới trong 0.2.0
 
-Bản phát hành công khai đầu tiên:
+- **Tiện ích trình duyệt đang trên đường lên [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)** (đang được Google xét duyệt), với giao diện mới và biểu tượng OpenPassword ở khắp nơi.
+- **Trình tạo mật khẩu ngay trong tiện ích**: mật khẩu ngẫu nhiên hoặc mã PIN, độ dài, chữ số và ký hiệu, thanh đo độ mạnh, và nút **Fill** (Điền) để đưa thẳng vào trang.
+- **Điền cả những ô e-mail và tên người dùng đứng riêng**: bước đầu tiên của quá trình đăng nhập, trang đặt lại mật khẩu và những ô chỉ nhận biết được qua nhãn của chúng.
+- **Lưu tài khoản mới trên các trang web hiện đại** đăng ký hoặc đăng nhập bằng JavaScript; khi mật khẩu thay đổi, tiện ích đề nghị **Update** (Cập nhật) hoặc **Save as new** (Lưu thành mục mới).
+- **"Đăng nhập bằng Google, Facebook, Apple, Microsoft, GitHub…"**: OpenPassword ghi nhớ những trang bạn dùng cách này và nhấn nút đó thay cho bạn.
+- Mục **About** (Giới thiệu) trong Cài đặt, và CloudBird Technologies là nhà phát hành.
 
-- **Kho được mã hóa trên PC của bạn**: thông tin đăng nhập, mã dùng một lần (TOTP), passkey, thẻ tín dụng, tài khoản ngân hàng, danh tính, ghi chú bảo mật, Wi-Fi, máy chủ, khóa SSH và tệp đính kèm, với bao nhiêu kho tùy thích.
-- **Tiện ích mở rộng trình duyệt** cho Chrome và Edge: điền thông tin đăng nhập và mã dùng một lần từ menu ngay trong ô nhập, đề nghị lưu hoặc cập nhật mật khẩu, tạo mật khẩu mạnh và **tạo cũng như sử dụng passkey**.
-- **Windows Hello**: mở khóa bằng khuôn mặt, vân tay hoặc mã PIN, với khóa nằm trong chip TPM của PC.
-- **Chia sẻ**: gửi mục cho bất kỳ ai kèm một mã, hoặc niêm phong riêng cho một liên hệ, và tạo **nhóm** (gia đình, công việc, bạn bè) luôn được đồng bộ qua một thư mục bạn vẫn đang chia sẻ (OneDrive, Google Drive, Dropbox…).
-- **Watchtower**: mật khẩu yếu, dùng lại và cũ, mật khẩu đã bị rò rỉ (kiểm tra bằng k-anonymity), trang web bị xâm phạm và địa chỉ e-mail bị lộ.
-- **Chế độ Du lịch**: những kho bạn không cần trong chuyến đi sẽ được gỡ khỏi máy tính và quay lại bằng một mã dùng một lần.
-- **Công cụ cho nhà phát triển**: SSH agent cho Git và OpenSSH, cùng công cụ dòng lệnh `opw` để dùng bí mật trong script mà không phải ghi chúng ra.
-- **Nhập dữ liệu** từ 1Password (kể cả trực tiếp từ tài khoản của bạn), Bitwarden, Chrome, Edge, Brave, Firefox, Safari, KeePass và LastPass.
+0.1.0 là bản phát hành công khai đầu tiên: kho được mã hóa trên PC của bạn, Windows Hello, chia sẻ và nhóm, Watchtower, Chế độ Du lịch, công cụ cho nhà phát triển và nhập dữ liệu từ 1Password, Bitwarden, các trình duyệt, KeePass và LastPass.
 
 Danh sách đầy đủ có trong [CHANGELOG.md](../../CHANGELOG.md).
 
@@ -87,6 +86,52 @@ Danh sách đầy đủ có trong [CHANGELOG.md](../../CHANGELOG.md).
 | ![Watchtower](../screenshots/watchtower.png) **Watchtower**: điểm bảo mật và phát hiện rò rỉ | ![Chia sẻ](../screenshots/sharing.png) **Chia sẻ**: liên hệ và nhóm gia đình hoặc công việc |
 | ![Mục mới](../screenshots/new-item.png) **Mục mới** với trình tạo mật khẩu | ![Cài đặt](../screenshots/settings.png) **Cài đặt**: bảo mật, đồng bộ, trình duyệt, nhà phát triển |
 | ![Mở khóa](../screenshots/unlock.png) **Mở khóa** bằng mật khẩu chính hoặc Windows Hello | ![PassEncrypt](../screenshots/passencrypt.png) **PassEncrypt**: hàm băm và mã hóa cho nhà phát triển |
+
+## Tiện ích trình duyệt
+
+Tiện ích OpenPassword điền thông tin đăng nhập, passkey và mã dùng một lần của bạn trong **Chrome, Edge, Brave** và các trình duyệt Chromium khác, đồng thời lưu những thông tin mới. Tiện ích hoạt động cùng ứng dụng máy tính: kho của bạn không bao giờ rời khỏi PC.
+
+| | |
+|---|---|
+| ![Đăng nhập chỉ với một cú nhấp](../chrome-web-store/images/en/1-autofill.png) **Một cú nhấp để đăng nhập**: nút OpenPassword xuất hiện ngay trong ô đăng nhập | ![Trình tạo mật khẩu](../chrome-web-store/images/en/2-generator.png) **Mật khẩu mạnh** với trình tạo mật khẩu trên thanh công cụ |
+| ![Passkey](../chrome-web-store/images/en/3-passkeys.png) **Passkey**: tạo và đăng nhập không cần mật khẩu | ![Cửa sổ bật lên trên thanh công cụ](../chrome-web-store/images/en/4-popup.png) **Thông tin đăng nhập của trang này** trên thanh công cụ: điền hoặc sao chép |
+| ![Lời nhắc lưu](../chrome-web-store/images/en/5-private.png) **Lưu thông tin đăng nhập mới** khi bạn đồng ý, và cập nhật mật khẩu đã thay đổi | |
+
+<a id="install-and-connect-it"></a>
+
+### Cài đặt và kết nối
+
+1. Cài [ứng dụng OpenPassword](https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe) và tạo kho của bạn.
+2. Trong ứng dụng, mở **Settings › Browser extension** (Cài đặt › Tiện ích trình duyệt) và bật **Chrome and Edge integration** (Tích hợp Chrome và Edge).
+3. Thêm tiện ích từ **[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)**. Edge và Brave cũng có thể cài đặt từ đó.
+   Cho đến khi Google xét duyệt xong, hãy dùng bản đi kèm ứng dụng: nhấn **Open folder** (Mở thư mục) ngay trên trang cài đặt đó, truy cập `chrome://extensions`, bật **Chế độ dành cho nhà phát triển**, chọn **Tải tiện ích đã giải nén** và chọn thư mục đó.
+4. Nhấp vào biểu tượng OpenPassword trên thanh công cụ (ghim nó bằng biểu tượng mảnh ghép) và nhấn **Connect** (Kết nối). Ứng dụng hiển thị một mã: nếu mã giống nhau ở cả hai bên, hãy nhấn **Allow** (Cho phép) trong ứng dụng.
+
+Vậy là xong. Biểu tượng cho biết bạn có bao nhiêu thông tin đăng nhập cho trang đang mở, hoặc hiện ổ khóa 🔒 khi ứng dụng đang khóa.
+
+### Cách sử dụng
+
+- **Điền thông tin đăng nhập:** nhấp vào ô tên người dùng, e-mail hoặc mật khẩu và nhấn nút OpenPassword bên trong, hoặc nhấn <kbd>Alt</kbd>+<kbd>↓</kbd>, rồi chọn tài khoản. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> điền ngay kết quả khớp nhất.
+- **Mã xác thực hai yếu tố:** trong ô mã dùng một lần, menu điền mã hiện tại; khi bạn điền thông tin đăng nhập, mã cũng được điền nếu trang yêu cầu.
+- **Tài khoản mới:** trong biểu mẫu đăng ký, menu gợi ý một mật khẩu mạnh. Khi bạn gửi biểu mẫu với mật khẩu mới hoặc đã thay đổi, OpenPassword hỏi **Save** (Lưu), **Update** (Cập nhật) hay **Save as new** (Lưu thành mục mới).
+- **"Đăng nhập bằng Google/Facebook/…":** sau khi bạn dùng cách này trên một trang, OpenPassword đề nghị ghi nhớ. Lần sau menu sẽ hiện *Sign in with Google* và nhấn nút của trang thay cho bạn.
+- **Passkey:** khi một trang yêu cầu tạo hoặc dùng passkey, OpenPassword đề nghị lưu nó vào kho của bạn hoặc đăng nhập cho bạn bằng nó. *Use another method* (Dùng phương thức khác) chuyển việc này cho trình duyệt.
+- **Cửa sổ bật lên trên thanh công cụ:** thông tin đăng nhập của trang này (điền, sao chép tên người dùng, mật khẩu hoặc mã 2FA) và trình tạo mật khẩu. Bí mật đã sao chép được tự động xóa khỏi bảng nhớ tạm.
+
+### Cách hoạt động
+
+```
+ web page ──► extension (content script) ──► extension (service worker) ══► OpenPassword app ──► encrypted vault
+                 closed shadow root            Chrome native messaging        on the same PC
+                 trusted clicks only           end-to-end encrypted, paired
+```
+
+- Tiện ích **không có mật khẩu riêng** và **không giao tiếp với máy chủ nào**. Nó hỏi ứng dụng trên PC của bạn, thông qua Chrome native messaging, qua một kênh được mã hóa đầu cuối và ghép đôi bằng mã bạn đã xác nhận.
+- Thông tin đăng nhập chỉ được đề xuất trên đúng trang mà nó thuộc về (cùng tên miền có thể đăng ký, thông tin đăng nhập `https` không bao giờ dùng trên `http`). Địa chỉ trang lấy từ trình duyệt, không bao giờ từ trang web, và ứng dụng kiểm tra lại một lần nữa.
+- Không có gì được điền khi trang tải: chỉ sau khi bạn nhấp, dùng phím tắt hoặc cửa sổ bật lên. Các nút của tiện ích nằm trong một closed shadow root mà trang web không thể đọc hay nhấp vào.
+- Thu hồi quyền của một trình duyệt bất cứ lúc nào trong **Settings › Browser extension**.
+
+Chi tiết có trong [docs/SECURITY.md](../SECURITY.md) và [PRIVACY.md](../../PRIVACY.md).
 
 ## Tính năng
 
@@ -129,7 +174,7 @@ Toàn bộ thiết kế, bao gồm cả những gì OpenPassword không thể b�
 
 Lần đầu mở, OpenPassword sẽ tạo kho và **Secret Key** của bạn. Hãy in hoặc lưu Emergency Kit: thiếu mật khẩu chính và Secret Key thì không ai, kể cả bạn, có thể mở được kho.
 
-**Tiện ích trình duyệt:** trong **Settings › Browser extension** (Cài đặt › Tiện ích trình duyệt), bật *Chrome and Edge integration* rồi nhấn *Open folder* (Mở thư mục). Truy cập `chrome://extensions` (hoặc `edge://extensions`), bật **Chế độ dành cho nhà phát triển**, chọn **Tải tiện ích đã giải nén** và chọn thư mục đó. Sau đó nhấp vào biểu tượng OpenPassword trên thanh công cụ, nhấn **Connect** (Kết nối) và kiểm tra xem mã có khớp với mã trong ứng dụng không.
+**Tiện ích trình duyệt:** xem [Cài đặt và kết nối](#install-and-connect-it): [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj), hoặc bản đi kèm ứng dụng.
 
 Yêu cầu Windows 10 hoặc 11 (64 bit) có WebView2 runtime, vốn đã có sẵn trên cả hai. Kho được lưu tại `%LOCALAPPDATA%\com.cloudbird.openpassword`.
 
@@ -171,7 +216,8 @@ Các bài kiểm thử trình duyệt điều khiển một Chrome thật trên 
 - [ ] Đồng bộ qua thư mục đám mây giữa các thiết bị của chính bạn
 - [ ] Máy chủ đồng bộ zero-knowledge tự lưu trữ
 - [ ] Ứng dụng Android và iOS
-- [ ] Tiện ích trên Chrome Web Store và Edge Add-ons; Firefox
+- [x] Tiện ích trên Chrome Web Store (đang xét duyệt)
+- [ ] Edge Add-ons và Firefox
 - [ ] Bản dựng cho macOS và Linux
 - [ ] Truy cập khẩn cấp
 - [ ] Bản phát hành được ký mã và cập nhật tự động

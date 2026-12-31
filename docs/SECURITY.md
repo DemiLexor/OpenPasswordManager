@@ -334,9 +334,18 @@ extension ──Native Messaging──▶ OpenPassword.exe (host mode: relay onl
 * **Copy from the popup** is done by the app, not the browser: the value is cleared after
   the configured delay and kept out of the Windows clipboard history, and the secret never
   reaches the popup.
-* **Save prompts** only follow real (trusted) user submits; a page can't trigger one by
-  script. In two-step sign-ins the username typed on the first page is kept in session
-  memory (same tab and site, 3 minutes) to label the login saved on the second page.
+* **Save prompts** only follow real (trusted) user actions; a page can't trigger one by
+  script. A form submit, Enter, or a click on a submit-like button sends what was typed;
+  for sign-ins done with JavaScript, a snapshot taken at the user's click is sent only if
+  the password field then disappears (within ~5 s) or the page is left (within 10 s).
+  Nothing is saved without the user pressing Save / Update / Save as new. In two-step
+  sign-ins the username typed on the first page is kept in session memory (same tab and
+  site, 3 minutes) to label the login saved on the second page.
+* **"Sign in with Google/Facebook/…"** is recognised from a trusted click on the site's
+  provider button. When the tab comes back to the same site, the user is asked whether to
+  remember it; the app stores a Login with no password and a "Sign in with" field, only
+  for providers on a fixed list and never for the providers' own sites. Choosing it later
+  just presses the site's button. "Not now" is remembered until the browser closes.
 * **Content scripts.** UI in a closed shadow root; credentials are requested only after
   a trusted (real) user click, the keyboard shortcut or the popup, never automatically on
   page load, and only filled into visible fields of the frame that asked. Pending

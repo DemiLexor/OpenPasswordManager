@@ -39,7 +39,7 @@
     <td align="center" width="25%"><h3>2 道秘密</h3>主密碼 + 128 位元 Secret Key（祕密金鑰）<br><sub>少了任何一個，被偷走的保險庫檔案都毫無用處</sub></td>
     <td align="center" width="25%"><h3>100%</h3>磁碟上的資料全部加密<br><sub>標題、網址、標籤和保險庫名稱也一樣</sub></td>
     <td align="center" width="25%"><h3>0</h3>需要的伺服器或帳號<br><sub>同步採用端對端加密</sub></td>
-    <td align="center" width="25%"><h3>79</h3>項端對端測試<br><sub>在真實的 Chrome 與真實的終端機中執行</sub></td>
+    <td align="center" width="25%"><h3>90</h3>項端對端測試<br><sub>在真實的 Chrome 與真實的終端機中執行</sub></td>
   </tr>
 </table>
 
@@ -54,9 +54,10 @@
 <p align="center">
   <a href="https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe"><img alt="下載 Windows 版（x64）" src="https://img.shields.io/badge/Download_for_Windows-0A6CFF?style=for-the-badge&logo=windows11&logoColor=white"></a>
   <a href="https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-x64.msi"><img alt="MSI 套件" src="https://img.shields.io/badge/MSI_package-232326?style=for-the-badge&logo=windows11&logoColor=white"></a>
+  <a href="https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj"><img alt="Chrome 擴充功能" src="https://img.shields.io/badge/Chrome_extension-232326?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
   <a href="#build-from-source"><img alt="從原始碼建置" src="https://img.shields.io/badge/Build_from_source-232326?style=for-the-badge&logo=rust&logoColor=white"></a>
   <br>
-  <sub>適用於 Windows 10 與 11 的安裝程式，不需要系統管理員權限。MSI 套件則是給需要大量部署軟體的 IT 部門使用。</sub>
+  <sub>適用於 Windows 10 與 11 的安裝程式，不需要系統管理員權限。MSI 套件則是給需要大量部署軟體的 IT 部門使用。<br>Chrome 擴充功能適用於 Chrome、Edge、Brave 及其他 Chromium 瀏覽器；商店頁面正在接受 Google 審查。</sub>
 </p>
 
 > [!NOTE]
@@ -64,18 +65,16 @@
 > 第一次執行時，Windows SmartScreen 可能會顯示「Windows 已保護您的電腦」，因為這個應用程式尚未進行程式碼簽署：請點選
 > **其他資訊**，再點選**仍要執行**。
 
-## 0.1.0 版的新功能
+## 0.2.0 版的新功能
 
-第一個公開版本：
+- **瀏覽器擴充功能即將上架 [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)**（正在接受 Google 審查），換上全新外觀，各處都改用 OpenPassword 圖示。
+- **擴充功能內建密碼產生器**：隨機密碼或 PIN 碼，可設定長度、數字和符號，附強度列，按下 **Fill**（填入）即可直接填入頁面。
+- **也能填入單獨的電子郵件和使用者名稱欄位**：例如登入的第一步、重設密碼頁面，以及只能從標籤辨識的欄位。
+- **在現代網站上儲存新帳號**，即使網站用 JavaScript 註冊或登入；密碼變更時會提供 **Update**（更新）或 **Save as new**（另存為新項目）。
+- **「使用 Google、Facebook、Apple、Microsoft、GitHub… 登入」**：OpenPassword 會記住你在哪些網站使用這種方式，並替你按下那個按鈕。
+- 設定中新增**關於**區塊，發行者為 CloudBird Technologies。
 
-- **電腦上的加密保險庫**：登入資訊、一次性驗證碼（TOTP）、通行金鑰、信用卡、銀行帳戶、身分資料、安全筆記、Wi-Fi、伺服器、SSH 金鑰和附加檔案，保險庫數量不限。
-- 適用於 Chrome 與 Edge 的**瀏覽器擴充功能**：從欄位內的選單填入登入資訊和一次性驗證碼、詢問是否儲存或更新密碼、產生高強度密碼，還能**建立並使用通行金鑰**。
-- **Windows Hello**：用臉部、指紋或 PIN 解鎖，金鑰存放在電腦的 TPM 晶片中。
-- **分享**：用一組代碼把項目傳給任何人，或加密封裝後傳給特定聯絡人；還能建立**群組**（家人、工作、朋友），透過你已在共用的資料夾（OneDrive、Google Drive、Dropbox…）保持同步。
-- **Watchtower**：找出強度不足、重複使用和過舊的密碼、已外洩的密碼（以 k-匿名機制檢查）、遭入侵的網站，以及外洩的電子郵件地址。
-- **旅行模式**：旅途中用不到的保險庫會從電腦上移除，之後再用一次性代碼取回。
-- **開發者工具**：適用於 Git 與 OpenSSH 的 SSH 代理程式，以及 `opw` 命令列工具，讓你在指令碼中使用機密資料而不必寫出來。
-- **匯入**：支援從 1Password（也可直接從你的帳號匯入）、Bitwarden、Chrome、Edge、Brave、Firefox、Safari、KeePass 和 LastPass 匯入。
+0.1.0 是第一個公開版本：電腦上的加密保險庫、Windows Hello、分享與群組、Watchtower、旅行模式、開發者工具，以及從 1Password、Bitwarden、瀏覽器、KeePass 和 LastPass 匯入。
 
 完整清單請見 [CHANGELOG.md](../../CHANGELOG.md)。
 
@@ -87,6 +86,52 @@
 | ![Watchtower](../screenshots/watchtower.png) **Watchtower**：安全評分與外洩偵測 | ![分享](../screenshots/sharing.png) **分享**：聯絡人以及家庭或工作群組 |
 | ![新增項目](../screenshots/new-item.png) **新增項目**，內建密碼產生器 | ![設定](../screenshots/settings.png) **設定**：安全性、同步、瀏覽器、開發者 |
 | ![解鎖](../screenshots/unlock.png) 用主密碼或 Windows Hello **解鎖** | ![PassEncrypt](../screenshots/passencrypt.png) **PassEncrypt**：給開發者的雜湊與加密工具 |
+
+## 瀏覽器擴充功能
+
+OpenPassword 擴充功能可在 **Chrome、Edge、Brave** 及其他 Chromium 瀏覽器中填入你的登入資訊、通行金鑰和一次性驗證碼，並儲存新的登入資訊。它與桌面應用程式搭配運作：你的保險庫永遠不會離開你的電腦。
+
+| | |
+|---|---|
+| ![一鍵登入](../chrome-web-store/images/en/1-autofill.png) **一鍵登入**：OpenPassword 按鈕會出現在登入欄位內 | ![密碼產生器](../chrome-web-store/images/en/2-generator.png) 用工具列中的產生器建立**高強度密碼** |
+| ![通行金鑰](../chrome-web-store/images/en/3-passkeys.png) **通行金鑰**：建立通行金鑰，不用密碼就能登入 | ![工具列彈出視窗](../chrome-web-store/images/en/4-popup.png) 工具列中顯示**這個網站的登入資訊**：填入或複製 |
+| ![儲存提示](../chrome-web-store/images/en/5-private.png) 經你同意後**儲存新的登入資訊**，並更新已變更的密碼 | |
+
+<a id="install-and-connect-it"></a>
+
+### 安裝並連線
+
+1. 安裝 [OpenPassword 應用程式](https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe)並建立你的保險庫。
+2. 在應用程式中開啟 **Settings › Browser extension**（設定 › 瀏覽器擴充功能），並開啟 **Chrome and Edge integration**（Chrome 與 Edge 整合）。
+3. 從 **[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)** 加入擴充功能。Edge 和 Brave 也能從那裡安裝。
+   在 Google 完成審查之前，請使用應用程式隨附的副本：在同一個設定頁面中按下 **Open folder**（開啟資料夾），前往 `chrome://extensions`，開啟**開發人員模式**，選擇**載入未封裝項目**並選取該資料夾。
+4. 點選工具列上的 OpenPassword 圖示（可用拼圖圖示將它釘選），然後按下 **Connect**（連線）。應用程式會顯示一組代碼：如果兩邊相同，請在應用程式中按下 **Allow**（允許）。
+
+就這樣。圖示會顯示你在目前網站有幾筆登入資訊；應用程式鎖定時則顯示鎖頭 🔒。
+
+### 使用方式
+
+- **填入登入資訊：** 點選使用者名稱、電子郵件或密碼欄位，再按下欄位內的 OpenPassword 按鈕，或按 <kbd>Alt</kbd>+<kbd>↓</kbd>，然後選擇帳號。<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> 會立即填入最符合的登入資訊。
+- **兩步驟驗證碼：** 在一次性驗證碼欄位中，選單會填入目前的驗證碼；填入登入資訊時，如果頁面要求，驗證碼也會一併填入。
+- **新帳號：** 在註冊表單中，選單會建議一組高強度密碼。當你送出含有新密碼或已變更密碼的表單時，OpenPassword 會詢問 **Save**（儲存）、**Update**（更新）或 **Save as new**（另存為新項目）。
+- **「使用 Google/Facebook/… 登入」：** 你在某個網站使用過這種方式後，OpenPassword 會詢問是否記住。下次選單會顯示 *Sign in with Google*（使用 Google 登入），並替你按下網站上的按鈕。
+- **通行金鑰：** 當網站要求建立或使用通行金鑰時，OpenPassword 會提議將它儲存在你的保險庫中，或用它幫你登入。*Use another method*（使用其他方式）會交給瀏覽器處理。
+- **工具列彈出視窗：** 這個網站的登入資訊（填入、複製使用者名稱、密碼或 2FA 驗證碼）以及密碼產生器。複製的機密資料會自動從剪貼簿中清除。
+
+### 運作方式
+
+```
+ web page ──► extension (content script) ──► extension (service worker) ══► OpenPassword app ──► encrypted vault
+                 closed shadow root            Chrome native messaging        on the same PC
+                 trusted clicks only           end-to-end encrypted, paired
+```
+
+- 擴充功能**本身不存放任何密碼**，也**不與任何伺服器**通訊。它透過 Chrome 原生訊息傳遞（native messaging）向你電腦上的應用程式詢問，所用的通道採端對端加密，並以你確認過的代碼完成配對。
+- 登入資訊只會在其所屬的網站上提供（相同的可註冊網域，`https` 的登入資訊絕不會用在 `http` 上）。網站位址來自瀏覽器而非頁面，應用程式還會再檢查一次。
+- 頁面載入時不會填入任何內容：只有在你點選、使用快速鍵或彈出視窗之後才會填入。它的按鈕位於封閉的 shadow root 中，頁面無法讀取或點選。
+- 你隨時可以在 **Settings › Browser extension**（設定 › 瀏覽器擴充功能）中撤銷某個瀏覽器。
+
+詳細資訊請見 [docs/SECURITY.md](../SECURITY.md) 和 [PRIVACY.md](../../PRIVACY.md)。
 
 ## 功能介紹
 
@@ -129,7 +174,7 @@ ssh -T git@github.com                       # signed by the key stored in your v
 
 第一次開啟時，OpenPassword 會建立你的保險庫和 **Secret Key**。請列印或儲存 Emergency Kit：沒有主密碼和 Secret Key，任何人（包括你自己）都無法開啟保險庫。
 
-**瀏覽器擴充功能：** 在 **Settings › Browser extension**（設定 › 瀏覽器擴充功能）中開啟 **Chrome and Edge integration**（Chrome 與 Edge 整合），然後按下 **Open folder**（開啟資料夾）。前往 `chrome://extensions`（或 `edge://extensions`），開啟**開發人員模式**，選擇**載入未封裝項目**並選取該資料夾。接著點選工具列上的 OpenPassword 圖示，按下 **Connect**（連線），並確認代碼與應用程式中顯示的相同。
+**瀏覽器擴充功能：** 請見[安裝並連線](#install-and-connect-it)：可從 [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj) 安裝，或使用應用程式隨附的副本。
 
 需要 Windows 10 或 11（64 位元）及 WebView2 執行階段，兩者皆已內建。保險庫位於 `%LOCALAPPDATA%\com.cloudbird.openpassword`。
 
@@ -171,7 +216,8 @@ npm run release                        # → target\release\bundle\ (NSIS instal
 - [ ] 透過雲端資料夾在你自己的裝置之間同步
 - [ ] 可自行架設的零知識同步伺服器
 - [ ] Android 與 iOS 應用程式
-- [ ] 在 Chrome 線上應用程式商店與 Edge 附加元件上架；支援 Firefox
+- [x] 在 Chrome Web Store 上架（審查中）
+- [ ] Edge 附加元件與 Firefox
 - [ ] macOS 與 Linux 版本
 - [ ] 緊急存取
 - [ ] 經程式碼簽署的版本與自動更新

@@ -16,7 +16,7 @@ const T = es ? {
   error: 'Algo salió mal', retry: 'Reintentar', shortcut: 'Atajo: Ctrl+Shift+L', fillFailed: 'No se encontraron campos de inicio de sesión en la página.',
   generator: 'Generador de contraseñas', copy: 'Copiar', fillPw: 'Rellenar', type: 'Tipo', random: 'Contraseña aleatoria', pin: 'PIN',
   chars: 'Caracteres', digits: 'Números', numbers: 'Dígitos', symbols: 'Símbolos', noPwField: 'No hay un campo de contraseña en esta página.',
-  logins: 'Inicios de sesión', options: 'Opciones', by: 'por CloudBird Technologies',
+  logins: 'Inicios de sesión', options: 'Opciones', by: 'por CloudBird Technologies', signIn: 'Entrar', withProvider: (p) => `Con ${p}`,
 } : {
   notInstalled: 'OpenPassword is not connected',
   notInstalledText: 'Install the OpenPassword desktop app and enable “Browser integration” in Settings. Then open this window again.',
@@ -32,7 +32,7 @@ const T = es ? {
   error: 'Something went wrong', retry: 'Retry', shortcut: 'Shortcut: Ctrl+Shift+L', fillFailed: 'No login fields were found on the page.',
   generator: 'Password generator', copy: 'Copy', fillPw: 'Fill', type: 'Type', random: 'Random password', pin: 'PIN',
   chars: 'Characters', digits: 'Numbers', numbers: 'Digits', symbols: 'Symbols', noPwField: 'There is no password field on this page.',
-  logins: 'Logins', options: 'Options', by: 'by CloudBird Technologies',
+  logins: 'Logins', options: 'Options', by: 'by CloudBird Technologies', signIn: 'Sign in', withProvider: (p) => `With ${p}`,
 };
 document.documentElement.lang = es ? 'es' : 'en';
 
@@ -287,20 +287,21 @@ function loginRow(l) {
     const r = await send({ type: 'copy', item: l.id, field });
     toast(r?.ok ? T.copiedSecret : T.error);
   };
+  const sub = l.social ? [T.withProvider(l.social), l.username].filter(Boolean).join(' · ') : l.username || l.vault || '';
   return h('div', { class: 'login' },
-    h('div', { class: 'av' }, initial(l)),
-    h('div', { class: 'grow' }, h('div', { class: 't' }, l.title), h('div', { class: 's' }, l.username || l.vault || '')),
+    h('div', { class: l.social ? 'av social' : 'av' }, l.social ? l.social[0] : initial(l)),
+    h('div', { class: 'grow' }, h('div', { class: 't' }, l.title), h('div', { class: 's' }, sub)),
     h('div', { class: 'acts' },
       l.username ? h('button', { class: 'icon', title: T.copyUser, onclick: act('username') }, icon('user')) : null,
-      h('button', { class: 'icon', title: T.copyPass, onclick: act('password') }, icon('key')),
+      l.social ? null : h('button', { class: 'icon', title: T.copyPass, onclick: act('password') }, icon('key')),
       l.hasTotp ? h('button', { class: 'icon', title: T.copyTotp, onclick: act('totp') }, icon('clock')) : null),
     h('button', {
       class: 'fill',
       onclick: async () => {
-        const r = await send({ type: 'fill', item: l.id });
+        const r = await send({ type: 'fill', item: l.id, social: l.social });
         if (r?.ok) window.close(); else toast(T.fillFailed);
       },
-    }, T.fill));
+    }, l.social ? T.signIn : T.fill));
 }
 
 menuBtn.title = T.disconnect;

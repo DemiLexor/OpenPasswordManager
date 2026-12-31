@@ -39,7 +39,7 @@
     <td align="center" width="25%"><h3>2 sır</h3>ana parola + 128 bit Secret Key<br><sub>çalınan bir kasa dosyası ikisi olmadan işe yaramaz</sub></td>
     <td align="center" width="25%"><h3>%100</h3>diskte şifreli<br><sub>başlıklar, URL'ler, etiketler ve kasa adları da</sub></td>
     <td align="center" width="25%"><h3>0</h3>sunucu ya da hesap gerekmez<br><sub>eşitleme uçtan uca şifrelidir</sub></td>
-    <td align="center" width="25%"><h3>79</h3>uçtan uca test<br><sub>gerçek Chrome'da ve gerçek terminallerde</sub></td>
+    <td align="center" width="25%"><h3>90</h3>uçtan uca test<br><sub>gerçek Chrome'da ve gerçek terminallerde</sub></td>
   </tr>
 </table>
 
@@ -54,9 +54,10 @@
 <p align="center">
   <a href="https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe"><img alt="Windows için indir (x64)" src="https://img.shields.io/badge/Download_for_Windows-0A6CFF?style=for-the-badge&logo=windows11&logoColor=white"></a>
   <a href="https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-x64.msi"><img alt="MSI paketi" src="https://img.shields.io/badge/MSI_package-232326?style=for-the-badge&logo=windows11&logoColor=white"></a>
+  <a href="https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj"><img alt="Chrome uzantısı" src="https://img.shields.io/badge/Chrome_extension-232326?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
   <a href="#build-from-source"><img alt="Kaynak koddan derle" src="https://img.shields.io/badge/Build_from_source-232326?style=for-the-badge&logo=rust&logoColor=white"></a>
   <br>
-  <sub>Windows 10 ve 11 için bir yükleyici; yönetici hakları gerekmez. MSI, yazılım dağıtan BT departmanları içindir.</sub>
+  <sub>Windows 10 ve 11 için bir yükleyici; yönetici hakları gerekmez. MSI, yazılım dağıtan BT departmanları içindir.<br>Chrome uzantısı Chrome, Edge, Brave ve diğer Chromium tabanlı tarayıcılarda çalışır; mağaza sayfası Google'ın incelemesinde.</sub>
 </p>
 
 > [!NOTE]
@@ -64,18 +65,16 @@
 > Uygulama henüz kod imzalı olmadığından Windows SmartScreen ilk seferde "Windows protected your PC" (Windows bilgisayarınızı korudu) uyarısı verebilir:
 > **Ek bilgi**'ye, ardından **Yine de çalıştır**'a tıklayın.
 
-## 0.1.0 sürümündeki yenilikler
+## 0.2.0 sürümündeki yenilikler
 
-İlk herkese açık sürüm:
+- **Tarayıcı uzantısı [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj) yolunda** (Google'ın incelemesinde); yeni bir görünüm ve her yerde OpenPassword simgesiyle.
+- **Uzantıda parola üreticisi**: rastgele parola veya PIN, uzunluk, rakamlar ve semboller, bir güç çubuğu ve parolayı doğrudan sayfaya yerleştirmek için **Fill** (Doldur).
+- **Tek başına duran e-posta ve kullanıcı adı alanlarını da doldurur**: oturum açmanın ilk adımı, parola sıfırlama sayfaları ve yalnızca etiketinden tanınabilen alanlar.
+- JavaScript ile kayıt olunan veya oturum açılan **modern sitelerde yeni hesapları kaydeder**; değişen bir parola için **Update** (Güncelle) veya **Save as new** (Yeni olarak kaydet) önerir.
+- **"Google, Facebook, Apple, Microsoft, GitHub ile oturum aç…"**: OpenPassword bunu kullandığınız siteleri hatırlar ve o düğmeye sizin yerinize basar.
+- Ayarlarda bir **About** (Hakkında) bölümü ve yayıncı olarak CloudBird Technologies.
 
-- **Bilgisayarınızda şifreli bir kasa**: oturum açma bilgileri, tek kullanımlık kodlar (TOTP), geçiş anahtarları, kredi kartları, banka hesapları, kimlikler, güvenli notlar, Wi-Fi, sunucular, SSH anahtarları ve dosya ekleri; istediğiniz kadar kasada.
-- Chrome ve Edge için **tarayıcı uzantısı**: oturum açma bilgilerini ve tek kullanımlık kodları alanın içindeki bir menüden doldurur, parolaları kaydetmeyi veya güncellemeyi önerir, güçlü parolalar üretir ve **geçiş anahtarları oluşturup kullanır**.
-- **Windows Hello**: yüzünüz, parmak iziniz ya da PIN'inizle, bilgisayarın TPM yongasında duran bir anahtarla kilidi açın.
-- **Paylaşım**: öğeleri bir kodla herkese ya da bir kişiye mühürlü olarak gönderin; zaten paylaştığınız bir klasör (OneDrive, Google Drive, Dropbox…) üzerinden eşitlenmiş kalan **gruplar** (aile, iş, arkadaşlar) oluşturun.
-- **Watchtower**: zayıf, tekrar kullanılan ve eski parolalar, sızdırılmış parolalar (k-anonimlik ile denetlenir), ele geçirilmiş web siteleri ve açığa çıkmış e-posta adresleri.
-- **Seyahat Modu**: seyahatte ihtiyacınız olmayan kasalar bilgisayardan kaldırılır ve tek kullanımlık bir kodla geri gelir.
-- **Geliştirici araçları**: Git ve OpenSSH için bir SSH ajanı ve sırları bir yere yazmadan betiklerde kullanmanızı sağlayan `opw` komut satırı aracı.
-- 1Password (doğrudan hesabınızdan da), Bitwarden, Chrome, Edge, Brave, Firefox, Safari, KeePass ve LastPass'ten **içe aktarma**.
+0.1.0 ilk herkese açık sürümdü: bilgisayarınızda şifreli bir kasa, Windows Hello, paylaşım ve gruplar, Watchtower, Seyahat Modu, geliştirici araçları ve 1Password, Bitwarden, tarayıcılar, KeePass ve LastPass'ten içe aktarma.
 
 Tam liste [CHANGELOG.md](../../CHANGELOG.md) dosyasında.
 
@@ -87,6 +86,52 @@ Tam liste [CHANGELOG.md](../../CHANGELOG.md) dosyasında.
 | ![Watchtower](../screenshots/watchtower.png) **Watchtower**: güvenlik puanı ve sızıntı tespiti | ![Paylaşım](../screenshots/sharing.png) **Paylaşım**: kişiler ve aile ya da iş grupları |
 | ![Yeni öğe](../screenshots/new-item.png) Parola üreticisiyle **yeni öğe** | ![Ayarlar](../screenshots/settings.png) **Ayarlar**: güvenlik, eşitleme, tarayıcı, geliştirici |
 | ![Kilidi aç](../screenshots/unlock.png) Ana parolanız veya Windows Hello ile **kilidi açın** | ![PassEncrypt](../screenshots/passencrypt.png) **PassEncrypt**: geliştiriciler için özetler (hash) ve şifreleme |
+
+## Tarayıcı uzantısı
+
+OpenPassword uzantısı, oturum açma bilgilerinizi, geçiş anahtarlarınızı ve tek kullanımlık kodlarınızı **Chrome, Edge, Brave** ve diğer Chromium tabanlı tarayıcılarda doldurur ve yenilerini kaydeder. Masaüstü uygulamasıyla birlikte çalışır: kasanız bilgisayarınızdan asla çıkmaz.
+
+| | |
+|---|---|
+| ![Tek tıkla oturum açma](../chrome-web-store/images/en/1-autofill.png) **Tek tıkla oturum açın**: OpenPassword düğmesi oturum açma alanlarının içinde belirir | ![Parola üreticisi](../chrome-web-store/images/en/2-generator.png) Araç çubuğundaki üreticiyle **güçlü parolalar** |
+| ![Geçiş anahtarları](../chrome-web-store/images/en/3-passkeys.png) **Geçiş anahtarları**: oluşturun ve parolasız oturum açın | ![Araç çubuğu açılır penceresi](../chrome-web-store/images/en/4-popup.png) Araç çubuğunda **bu sitenin oturum açma bilgileri**: doldurun veya kopyalayın |
+| ![Kaydetme önerisi](../chrome-web-store/images/en/5-private.png) Onay verdiğinizde **yeni oturum açma bilgilerini kaydeder** ve değişen parolaları günceller | |
+
+<a id="install-and-connect-it"></a>
+
+### Kurulum ve bağlantı
+
+1. [OpenPassword uygulamasını](https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe) kurun ve kasanızı oluşturun.
+2. Uygulamada **Settings › Browser extension** (Ayarlar › Tarayıcı uzantısı) bölümünü açın ve **Chrome and Edge integration** seçeneğini açın.
+3. Uzantıyı **[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)**'dan ekleyin. Edge ve Brave de onu oradan kurabilir.
+   Google incelemeyi bitirene kadar uygulamayla birlikte gelen kopyayı kullanın: aynı ayarlar sayfasında **Open folder** (Klasörü aç) düğmesine basın, `chrome://extensions` adresine gidin, **Geliştirici modu**'nu açın, **Paketlenmemiş öğe yükle**'yi seçin ve klasörü belirleyin.
+4. Araç çubuğundaki OpenPassword simgesine tıklayın (yapboz simgesiyle sabitleyin) ve **Connect** (Bağlan) düğmesine basın. Uygulama bir kod gösterir: ikisinde de aynıysa uygulamada **Allow** (İzin ver) düğmesine basın.
+
+Bu kadar. Simge, bulunduğunuz site için kaç oturum açma bilginiz olduğunu ya da uygulama kilitliyken bir asma kilit 🔒 gösterir.
+
+### Kullanım
+
+- **Oturum açma bilgisi doldurma:** bir kullanıcı adı, e-posta veya parola alanına tıklayıp içindeki OpenPassword düğmesine basın ya da <kbd>Alt</kbd>+<kbd>↓</kbd> tuşlarına basın, ardından hesabı seçin. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> en iyi eşleşmeyi hemen doldurur.
+- **İki faktörlü kodlar:** tek kullanımlık kod alanında menü geçerli kodu doldurur; bir oturum açma bilgisini doldurduğunuzda, sayfa isterse kod da doldurulur.
+- **Yeni hesaplar:** kayıt formunda menü güçlü bir parola önerir. Yeni veya değiştirilmiş bir parolayla form gönderdiğinizde OpenPassword **Save** (Kaydet), **Update** (Güncelle) veya **Save as new** (Yeni olarak kaydet) seçeneklerini sunar.
+- **"Google/Facebook/… ile oturum aç":** bunu bir sitede kullandıktan sonra OpenPassword hatırlamayı önerir. Bir dahaki sefere menü *Sign in with Google* seçeneğini gösterir ve sitenin düğmesine sizin yerinize basar.
+- **Geçiş anahtarları:** bir site geçiş anahtarı oluşturmak veya kullanmak istediğinde OpenPassword onu kasanıza kaydetmeyi veya onunla oturumunuzu açmayı önerir. *Use another method* (Başka bir yöntem kullan) işi tarayıcıya devreder.
+- **Araç çubuğu açılır penceresi:** bu sitenin oturum açma bilgileri (doldurma; kullanıcı adını, parolayı veya 2FA kodunu kopyalama) ve parola üreticisi. Kopyalanan sırlar panodan otomatik olarak temizlenir.
+
+### Nasıl çalışır
+
+```
+ web page ──► extension (content script) ──► extension (service worker) ══► OpenPassword app ──► encrypted vault
+                 closed shadow root            Chrome native messaging        on the same PC
+                 trusted clicks only           end-to-end encrypted, paired
+```
+
+- Uzantının **kendine ait parolası yoktur** ve **hiçbir sunucuyla** konuşmaz. Bilgisayarınızdaki uygulamaya Chrome native messaging aracılığıyla, uçtan uca şifreli ve onayladığınız kodla eşleştirilmiş bir kanal üzerinden sorar.
+- Oturum açma bilgileri yalnızca ait oldukları sitede sunulur (aynı kayıt edilebilir alan adı; `https` oturum açma bilgileri asla `http` üzerinde sunulmaz). Sitenin adresi sayfadan değil, tarayıcıdan gelir ve uygulama onu bir kez daha denetler.
+- Sayfa yüklendiğinde hiçbir şey doldurulmaz: yalnızca tıklamanızdan, kısayoldan veya açılır pencereden sonra. Düğmeleri, sayfaların okuyamadığı ve tıklayamadığı kapalı bir shadow root içinde durur.
+- Bir tarayıcının erişimini istediğiniz zaman **Settings › Browser extension** bölümünden iptal edin.
+
+Ayrıntılar [docs/SECURITY.md](../SECURITY.md) ve [PRIVACY.md](../../PRIVACY.md) dosyalarındadır.
 
 ## Neler yapar
 
@@ -129,7 +174,7 @@ OpenPassword'ün sizi neye karşı koruyamadığı da dahil olmak üzere tüm ta
 
 İlk açtığınızda OpenPassword kasanızı ve **Secret Key**'inizi oluşturur. Emergency Kit'i yazdırın veya kaydedin: ana parola ve Secret Key olmadan hiç kimse, siz bile, kasayı açamaz.
 
-**Tarayıcı uzantısı:** **Settings › Browser extension** (Ayarlar › Tarayıcı uzantısı) bölümünde *Chrome and Edge integration* seçeneğini açın ve *Open folder* (Klasörü aç) düğmesine basın. `chrome://extensions` (veya `edge://extensions`) adresine gidin, **Geliştirici modu**'nu açın, **Paketlenmemiş öğe yükle**'yi seçin ve o klasörü belirleyin. Ardından araç çubuğundaki OpenPassword simgesine tıklayın, **Connect** (Bağlan) düğmesine basın ve kodun uygulamadakiyle eşleştiğini kontrol edin.
+**Tarayıcı uzantısı:** bkz. [Kurulum ve bağlantı](#install-and-connect-it): [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj) veya uygulamayla birlikte gelen kopya.
 
 Windows 10 veya 11 (64 bit) ve WebView2 çalışma zamanı gerekir; ikisinde de zaten bulunur. Kasa `%LOCALAPPDATA%\com.cloudbird.openpassword` konumunda durur.
 
@@ -171,7 +216,8 @@ Tarayıcı testleri, uygulamanın bir test kopyasına karşı gerçek bir Chrome
 - [ ] Kendi cihazlarınız arasında bir bulut klasörü üzerinden eşitleme
 - [ ] Kendi sunucunuzda barındırılan, sıfır bilgili (zero-knowledge) eşitleme sunucusu
 - [ ] Android ve iOS uygulamaları
-- [ ] Chrome Web Mağazası ve Edge Eklentileri'nde uzantı; Firefox
+- [x] Chrome Web Store'da uzantı (incelemede)
+- [ ] Edge Add-ons ve Firefox
 - [ ] macOS ve Linux sürümleri
 - [ ] Acil durum erişimi
 - [ ] Kod imzalı sürümler ve otomatik güncellemeler

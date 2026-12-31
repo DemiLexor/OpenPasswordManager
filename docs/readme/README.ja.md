@@ -39,7 +39,7 @@
     <td align="center" width="25%"><h3>2 つの秘密</h3>マスターパスワード + 128 ビットの Secret Key（シークレットキー）<br><sub>両方がそろわなければ、盗まれた保管庫ファイルは役に立ちません</sub></td>
     <td align="center" width="25%"><h3>100%</h3>ディスク上で暗号化<br><sub>タイトル、URL、タグ、保管庫名も含めて</sub></td>
     <td align="center" width="25%"><h3>0</h3>必要なサーバーやアカウント<br><sub>同期はエンドツーエンドで暗号化</sub></td>
-    <td align="center" width="25%"><h3>79</h3>件のエンドツーエンドテスト<br><sub>本物の Chrome と本物のターミナルで実行</sub></td>
+    <td align="center" width="25%"><h3>90</h3>件のエンドツーエンドテスト<br><sub>本物の Chrome と本物のターミナルで実行</sub></td>
   </tr>
 </table>
 
@@ -54,9 +54,10 @@
 <p align="center">
   <a href="https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe"><img alt="Windows 版をダウンロード（x64）" src="https://img.shields.io/badge/Download_for_Windows-0A6CFF?style=for-the-badge&logo=windows11&logoColor=white"></a>
   <a href="https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-x64.msi"><img alt="MSI パッケージ" src="https://img.shields.io/badge/MSI_package-232326?style=for-the-badge&logo=windows11&logoColor=white"></a>
+  <a href="https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj"><img alt="Chrome 拡張機能" src="https://img.shields.io/badge/Chrome_extension-232326?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
   <a href="#build-from-source"><img alt="ソースからビルド" src="https://img.shields.io/badge/Build_from_source-232326?style=for-the-badge&logo=rust&logoColor=white"></a>
   <br>
-  <sub>Windows 10 / 11 用のインストーラーで、管理者権限は不要です。MSI はソフトウェアを配布する IT 部門向けです。</sub>
+  <sub>Windows 10 / 11 用のインストーラーで、管理者権限は不要です。MSI はソフトウェアを配布する IT 部門向けです。<br>Chrome 拡張機能は Chrome、Edge、Brave などの Chromium 系ブラウザーで動作します。ストアの掲載ページは現在 Google の審査中です。</sub>
 </p>
 
 > [!NOTE]
@@ -64,18 +65,16 @@
 > アプリにはまだコード署名がないため、初回起動時に Windows SmartScreen が「Windows によって PC が保護されました」と表示することがあります。その場合は
 > **詳細情報** をクリックし、**実行** をクリックしてください。
 
-## 0.1.0 の新機能
+## 0.2.0 の新機能
 
-最初の公開リリースです。
+- **ブラウザー拡張機能がまもなく [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj) に登場します**（Google の審査中）。デザインを一新し、あらゆる場所に OpenPassword のアイコンを使っています。
+- **拡張機能にパスワード生成機能**：ランダムなパスワードまたは PIN、長さ、数字、記号を選べて、強度バーも表示。**Fill**（入力）を押せばそのままページに入力されます。
+- **メールアドレスやユーザー名だけの入力欄にも入力**：サインインの最初のステップ、パスワードリセットのページ、ラベルでしか識別できない入力欄にも対応します。
+- JavaScript で登録やサインインを行う**最新のサイトでも新しいアカウントを保存**できます。パスワードが変わった場合は **Update**（更新）か **Save as new**（新規として保存）を選べます。
+- **「Google、Facebook、Apple、Microsoft、GitHub… でサインイン」**：OpenPassword はそれを使っているサイトを記憶し、代わりにそのボタンを押します。
+- 設定に**バージョン情報**セクションを追加し、発行元を CloudBird Technologies としました。
 
-- **PC 上の暗号化された保管庫**：ログイン情報、ワンタイムコード（TOTP）、パスキー、クレジットカード、銀行口座、個人情報、セキュアメモ、Wi-Fi、サーバー、SSH 鍵、添付ファイルを、好きなだけ多くの保管庫に保存できます。
-- Chrome と Edge 向けの**ブラウザー拡張機能**：入力欄の中のメニューからログイン情報とワンタイムコードを入力し、パスワードの保存や更新を提案し、強力なパスワードを生成し、**パスキーの作成と利用**にも対応します。
-- **Windows Hello**：顔、指紋、PIN でロックを解除。鍵は PC の TPM チップに保存されます。
-- **共有**：コードを使って誰にでもアイテムを送ったり、連絡先宛てに封をして送ったりできます。また、すでに共有しているフォルダー（OneDrive、Google Drive、Dropbox など）を通じて同期される**グループ**（家族、仕事、友人）も作成できます。
-- **Watchtower**：弱いパスワード、使い回しのパスワード、古いパスワード、漏洩したパスワード（k-匿名性で確認）、侵害されたウェブサイト、流出したメールアドレスを検出します。
-- **トラベルモード**：旅行中に不要な保管庫はパソコンから削除され、ワンタイムコードで元に戻せます。
-- **開発者ツール**：Git と OpenSSH 用の SSH エージェントと、シークレットを書き出さずにスクリプトで使える `opw` コマンドラインツール。
-- **インポート**：1Password（アカウントから直接も可）、Bitwarden、Chrome、Edge、Brave、Firefox、Safari、KeePass、LastPass から取り込めます。
+0.1.0 は最初の公開リリースでした。PC 上の暗号化された保管庫、Windows Hello、共有とグループ、Watchtower、トラベルモード、開発者ツール、そして 1Password、Bitwarden、ブラウザー、KeePass、LastPass からのインポートを備えています。
 
 すべての変更点は [CHANGELOG.md](../../CHANGELOG.md) をご覧ください。
 
@@ -87,6 +86,52 @@
 | ![Watchtower](../screenshots/watchtower.png) **Watchtower**：セキュリティスコアと漏洩検出 | ![共有](../screenshots/sharing.png) **共有**：連絡先と家族・仕事のグループ |
 | ![新規アイテム](../screenshots/new-item.png) パスワード生成機能付きの**新規アイテム** | ![設定](../screenshots/settings.png) **設定**：セキュリティ、同期、ブラウザー、開発者 |
 | ![ロック解除](../screenshots/unlock.png) マスターパスワードまたは Windows Hello で**ロック解除** | ![PassEncrypt](../screenshots/passencrypt.png) **PassEncrypt**：開発者向けのハッシュと暗号化 |
+
+## ブラウザー拡張機能
+
+OpenPassword 拡張機能は、**Chrome、Edge、Brave** などの Chromium 系ブラウザーで、ログイン情報、パスキー、ワンタイムコードを入力し、新しいログイン情報を保存します。デスクトップアプリと連携して動作するため、保管庫があなたの PC から出ることはありません。
+
+| | |
+|---|---|
+| ![ワンクリックでサインイン](../chrome-web-store/images/en/1-autofill.png) **ワンクリックでサインイン**：ログイン欄の中に OpenPassword ボタンが表示されます | ![パスワード生成](../chrome-web-store/images/en/2-generator.png) ツールバーの生成機能で**強力なパスワード**を作成 |
+| ![パスキー](../chrome-web-store/images/en/3-passkeys.png) **パスキー**：作成して、パスワードなしでサインイン | ![ツールバーのポップアップ](../chrome-web-store/images/en/4-popup.png) ツールバーに**このサイトのログイン情報**：入力またはコピー |
+| ![保存の確認](../chrome-web-store/images/en/5-private.png) 同意したときに**新しいログイン情報を保存**し、変更されたパスワードを更新 | |
+
+<a id="install-and-connect-it"></a>
+
+### インストールと接続
+
+1. [OpenPassword アプリ](https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe)をインストールし、保管庫を作成します。
+2. アプリで **Settings › Browser extension**（設定 › ブラウザー拡張機能）を開き、**Chrome and Edge integration**（Chrome と Edge の連携）をオンにします。
+3. **[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)** から拡張機能を追加します。Edge と Brave でもそこからインストールできます。
+   Google の審査が終わるまでは、アプリに付属しているコピーを使ってください。同じ設定ページで **Open folder**（フォルダーを開く）を押し、`chrome://extensions` を開いて**デベロッパー モード**をオンにし、**パッケージ化されていない拡張機能を読み込む**を選んでそのフォルダーを指定します。
+4. ツールバーの OpenPassword アイコンをクリックし（パズルのアイコンから固定できます）、**Connect**（接続）を押します。アプリにコードが表示されるので、両方で同じなら、アプリで **Allow**（許可）を押します。
+
+これで完了です。アイコンには、開いているサイトのログイン情報の数が表示されます。アプリがロックされている間は南京錠 🔒 が表示されます。
+
+### 使い方
+
+- **ログイン情報の入力：** ユーザー名、メールアドレス、パスワードの入力欄をクリックし、その中の OpenPassword ボタンを押すか <kbd>Alt</kbd>+<kbd>↓</kbd> を押して、アカウントを選びます。<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> を押すと、最も一致するものをすぐに入力します。
+- **2 要素認証のコード：** ワンタイムコードの入力欄では、メニューから現在のコードを入力できます。ログイン情報を入力するときも、ページが求めればコードも入力されます。
+- **新しいアカウント：** 登録フォームでは、メニューが強力なパスワードを提案します。新しいパスワードや変更したパスワードを含むフォームを送信すると、OpenPassword が **Save**（保存）、**Update**（更新）、**Save as new**（新規として保存）のどれにするかを尋ねます。
+- **「Google/Facebook/… でサインイン」：** サイトでこれを使うと、OpenPassword がそれを記憶するか尋ねます。次回はメニューに *Sign in with Google*（Google でサインイン）が表示され、サイトのボタンを代わりに押します。
+- **パスキー：** サイトがパスキーの作成や利用を求めると、OpenPassword が保管庫への保存や、そのパスキーでのサインインを提案します。*Use another method*（別の方法を使う）を選ぶとブラウザーに処理を任せます。
+- **ツールバーのポップアップ：** このサイトのログイン情報（入力、ユーザー名・パスワード・2FA コードのコピー）とパスワード生成機能。コピーしたシークレットはクリップボードから自動的に消去されます。
+
+### しくみ
+
+```
+ web page ──► extension (content script) ──► extension (service worker) ══► OpenPassword app ──► encrypted vault
+                 closed shadow root            Chrome native messaging        on the same PC
+                 trusted clicks only           end-to-end encrypted, paired
+```
+
+- 拡張機能は**パスワードを一切持たず**、**どのサーバーとも**通信しません。Chrome のネイティブメッセージングを通じて、あなたの PC 上のアプリに問い合わせます。その通信路はエンドツーエンドで暗号化され、あなたが確認したコードでペアリングされています。
+- ログイン情報は、それが属するサイトでのみ提案されます（登録可能ドメインが同じであること、`https` のログイン情報は `http` では決して使わないこと）。サイトのアドレスはページからではなくブラウザーから取得し、アプリでも改めて確認します。
+- ページの読み込み時には何も入力しません。入力するのは、クリック、ショートカット、ポップアップの操作があったときだけです。ボタンはページから読み取りもクリックもできない closed shadow root の中にあります。
+- ブラウザーの接続はいつでも **Settings › Browser extension**（設定 › ブラウザー拡張機能）で取り消せます。
+
+詳しくは [docs/SECURITY.md](../SECURITY.md) と [PRIVACY.md](../../PRIVACY.md) をご覧ください。
 
 ## できること
 
@@ -129,7 +174,7 @@ OpenPassword が防げないことも含めた設計の全体は [docs/SECURITY.
 
 初めて起動すると、OpenPassword が保管庫と **Secret Key** を作成します。Emergency Kit を印刷または保存してください。マスターパスワードと Secret Key がなければ、あなた自身を含めて誰も保管庫を開けません。
 
-**ブラウザー拡張機能：** **Settings › Browser extension**（設定 › ブラウザー拡張機能）で **Chrome and Edge integration**（Chrome と Edge の連携）をオンにし、**Open folder**（フォルダーを開く）を押します。`chrome://extensions`（または `edge://extensions`）を開いて**デベロッパー モード**をオンにし、**パッケージ化されていない拡張機能を読み込む**を選んでそのフォルダーを指定します。次にツールバーの OpenPassword アイコンをクリックして **Connect**（接続）を押し、表示されたコードがアプリのコードと一致することを確認します。
+**ブラウザー拡張機能：** [インストールと接続](#install-and-connect-it)をご覧ください。[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj) から、またはアプリに付属のコピーを使ってインストールできます。
 
 動作には Windows 10 または 11（64 ビット）と WebView2 ランタイムが必要ですが、どちらにも標準で含まれています。保管庫は `%LOCALAPPDATA%\com.cloudbird.openpassword` に保存されます。
 
@@ -171,7 +216,8 @@ npm run release                        # → target\release\bundle\ (NSIS instal
 - [ ] 自分のデバイス間でクラウドフォルダーを通じて同期
 - [ ] セルフホスト型のゼロ知識同期サーバー
 - [ ] Android アプリと iOS アプリ
-- [ ] Chrome ウェブストアと Edge アドオンでの拡張機能公開、Firefox 対応
+- [x] Chrome Web Store での拡張機能公開（審査中）
+- [ ] Edge アドオンと Firefox
 - [ ] macOS 版と Linux 版
 - [ ] 緊急アクセス
 - [ ] コード署名付きのリリースと自動アップデート

@@ -9,7 +9,7 @@
 //! * IP addresses, `localhost` and single-label hosts need the exact host **and port**.
 //! * An explicit port in the saved URL must match.
 
-use crate::model::Item;
+use crate::model::{Field, FieldKind, Item, ItemData};
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Origin {
@@ -90,6 +90,41 @@ pub fn logins_for<'a>(items: &'a [Item], page_url: &str) -> Vec<(&'a Item, u8)> 
     out
 }
 
+/// Label of the custom field that marks a login done with an identity provider
+/// ("Sign in with Google"). Such logins have no password.
+pub const SIGN_IN_WITH: &str = "Sign in with";
+
+/// Identity providers the browser extension recognises, as shown to the user.
+pub const PROVIDERS: &[&str] = &[
+    "Google", "Facebook", "Apple", "Microsoft", "GitHub", "X", "Discord", "LinkedIn", "Amazon", "Steam", "Twitch",
+    "Epic Games", "PlayStation", "Xbox", "Yahoo", "GitLab", "Slack",
+];
+
+/// The provider of a "sign in with …" login, if the item is one.
+pub fn sign_in_with(data: &ItemData) -> Option<&str> {
+    data.fields.iter().find(|f| f.label == SIGN_IN_WITH && !f.value.trim().is_empty()).map(|f| f.value.trim())
+}
+
+/// The custom field recording that a site is used through `provider`.
+pub fn sign_in_with_field(provider: &str) -> Field {
+    Field { id: uuid::Uuid::new_v4(), label: SIGN_IN_WITH.to_string(), kind: FieldKind::Text, value: provider.to_string() }
+}
+
+/// "Sign in with …" logins (no password needed) that may be offered on `page_url`.
+pub fn social_logins_for<'a>(items: &'a [Item], page_url: &str) -> Vec<(&'a Item, u8, &'a str)> {
+    let mut out: Vec<(&Item, u8, &str)> = items
+        .iter()
+        .filter(|i| !i.data.archived)
+        .filter_map(|i| {
+            let provider = sign_in_with(&i.data)?;
+            let q = i.data.urls.iter().filter_map(|u| match_quality(page_url, u)).max()?;
+            Some((i, q, provider))
+        })
+        .collect();
+    out.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| a.2.cmp(b.2)));
+    out
+}
+
 /// Item ids allowed on `page_url` (used to authorise a credential request).
 pub fn allowed(item: &Item, page_url: &str) -> bool {
     !item.data.archived && item.data.urls.iter().any(|u| match_quality(page_url, u).is_some())
@@ -124,5 +159,33 @@ mod tests {
         assert_eq!(match_quality("file:///C:/x.html", "https://example.com"), None);
         assert_eq!(match_quality("javascript:alert(1)", "https://example.com"), None);
         assert_eq!(match_quality("https://user:pw@example.com/", "example.com"), Some(2));
+    }
+
+    fn item(title: &str, url: &str, password: Option<&str>, provider: Option<&str>) -> Item {
+        let mut data = ItemData::default();
+        data.title = title.into();
+        data.urls = vec![url.into()];
+        data.password = password.map(Into::into);
+        if let Some(p) = provider {
+            data.fields.push(sign_in_with_field(p));
+        }
+        Item { id: uuid::Uuid::new_v4(), vault_id: uuid::Uuid::nil(), created_at: 0, updated_at: 0, revision: 0, data }
+    }
+
+    #[test]
+    fn social_logins_are_matched_by_site() {
+        let items = vec![
+            item("Rockstar", "https://rockstargames.com", None, Some("Google")),
+            item("Rockstar pw", "https://rockstargames.com", Some("pw"), None),
+            item("Other", "https://example.com", None, Some("Facebook")),
+            item("Empty", "https://rockstargames.com", None, Some("  ")),
+        ];
+        let s = social_logins_for(&items, "https://signin.rockstargames.com/login");
+        assert_eq!(s.len(), 1);
+        assert_eq!((s[0].0.data.title.as_str(), s[0].2), ("Rockstar", "Google"));
+        // Password logins and social logins stay separate.
+        assert_eq!(logins_for(&items, "https://rockstargames.com/").len(), 1);
+        assert!(social_logins_for(&items, "https://evil.com/").is_empty());
+        assert_eq!(sign_in_with(&items[1].data), None);
     }
 }

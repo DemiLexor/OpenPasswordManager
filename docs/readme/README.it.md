@@ -39,7 +39,7 @@
     <td align="center" width="25%"><h3>2 segreti</h3>password principale + Secret Key a 128 bit<br><sub>un file della cassaforte rubato è inutile senza entrambi</sub></td>
     <td align="center" width="25%"><h3>100%</h3>cifrato su disco<br><sub>anche titoli, URL, tag e nomi delle casseforti</sub></td>
     <td align="center" width="25%"><h3>0</h3>server o account necessari<br><sub>la sincronizzazione è cifrata end-to-end</sub></td>
-    <td align="center" width="25%"><h3>79</h3>test end-to-end<br><sub>in un vero Chrome e in veri terminali</sub></td>
+    <td align="center" width="25%"><h3>90</h3>test end-to-end<br><sub>in un vero Chrome e in veri terminali</sub></td>
   </tr>
 </table>
 
@@ -54,9 +54,10 @@
 <p align="center">
   <a href="https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe"><img alt="Scarica per Windows (x64)" src="https://img.shields.io/badge/Download_for_Windows-0A6CFF?style=for-the-badge&logo=windows11&logoColor=white"></a>
   <a href="https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-x64.msi"><img alt="Pacchetto MSI" src="https://img.shields.io/badge/MSI_package-232326?style=for-the-badge&logo=windows11&logoColor=white"></a>
+  <a href="https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj"><img alt="Estensione per Chrome" src="https://img.shields.io/badge/Chrome_extension-232326?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
   <a href="#build-from-source"><img alt="Compila dai sorgenti" src="https://img.shields.io/badge/Build_from_source-232326?style=for-the-badge&logo=rust&logoColor=white"></a>
   <br>
-  <sub>Un programma di installazione per Windows 10 e 11, senza bisogno di diritti di amministratore. L'MSI è pensato per i reparti IT che distribuiscono software.</sub>
+  <sub>Un programma di installazione per Windows 10 e 11, senza bisogno di diritti di amministratore. L'MSI è pensato per i reparti IT che distribuiscono software.<br>L'estensione per Chrome funziona con Chrome, Edge, Brave e gli altri browser Chromium; la sua scheda sullo store è in revisione da parte di Google.</sub>
 </p>
 
 > [!NOTE]
@@ -64,18 +65,16 @@
 > La prima volta Windows SmartScreen potrebbe mostrare "PC protetto da Windows", perché l'app non ha ancora una firma digitale: fai clic su
 > **Ulteriori informazioni**, poi su **Esegui comunque**.
 
-## Novità della versione 0.1.0
+## Novità della versione 0.2.0
 
-La prima versione pubblica:
+- **L'estensione per il browser sta arrivando sul [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)** (in revisione da parte di Google), con un nuovo aspetto e l'icona di OpenPassword ovunque.
+- **Generatore di password nell'estensione**: password casuale o PIN, lunghezza, numeri e simboli, una barra di robustezza e **Fill** (Compila) per inserirla direttamente nella pagina.
+- **Compila anche i campi e-mail e nome utente isolati**: il primo passaggio di un accesso, le pagine di reimpostazione della password e i campi riconoscibili solo dalla loro etichetta.
+- **Salva i nuovi account sui siti moderni** che gestiscono registrazione o accesso con JavaScript; se una password cambia, propone **Update** (Aggiorna) o **Save as new** (Salva come nuovo).
+- **"Accedi con Google, Facebook, Apple, Microsoft, GitHub…"**: OpenPassword ricorda i siti in cui lo usi e preme quel pulsante per te.
+- Una sezione **Informazioni** nelle impostazioni, con CloudBird Technologies come editore.
 
-- **Una cassaforte cifrata sul tuo PC**: accessi, codici monouso (TOTP), passkey, carte di credito, conti bancari, identità, note sicure, Wi-Fi, server, chiavi SSH e allegati, in tutte le casseforti che vuoi.
-- **Estensione per il browser** per Chrome ed Edge: compila accessi e codici monouso da un menu all'interno del campo, propone di salvare o aggiornare le password, ne genera di robuste e **crea e usa le passkey**.
-- **Windows Hello**: sblocca con il volto, l'impronta digitale o il PIN, con una chiave custodita nel chip TPM del PC.
-- **Condivisione**: invia elementi a chiunque con un codice, oppure sigillati per un contatto, e crea **gruppi** (famiglia, lavoro, amici) che restano sincronizzati tramite una cartella che condividi già (OneDrive, Google Drive, Dropbox…).
-- **Watchtower**: password deboli, riutilizzate e vecchie, password violate (verificate con k-anonimato), siti web compromessi e indirizzi e-mail esposti.
-- **Modalità Viaggio**: le casseforti che non ti servono in viaggio vengono rimosse dal computer e tornano con un codice monouso.
-- **Strumenti per sviluppatori**: un agente SSH per Git e OpenSSH e lo strumento da riga di comando `opw` per usare i segreti negli script senza scriverli in chiaro.
-- **Importazione** da 1Password (anche direttamente dal tuo account), Bitwarden, Chrome, Edge, Brave, Firefox, Safari, KeePass e LastPass.
+La 0.1.0 è stata la prima versione pubblica: una cassaforte cifrata sul tuo PC, Windows Hello, condivisione e gruppi, Watchtower, Modalità Viaggio, strumenti per sviluppatori e importazione da 1Password, Bitwarden, browser, KeePass e LastPass.
 
 L'elenco completo è in [CHANGELOG.md](../../CHANGELOG.md).
 
@@ -87,6 +86,52 @@ L'elenco completo è in [CHANGELOG.md](../../CHANGELOG.md).
 | ![Watchtower](../screenshots/watchtower.png) **Watchtower**: punteggio di sicurezza e rilevamento delle violazioni | ![Condivisione](../screenshots/sharing.png) **Condivisione**: contatti e gruppi di famiglia o di lavoro |
 | ![Nuovo elemento](../screenshots/new-item.png) **Nuovo elemento** con il generatore di password | ![Impostazioni](../screenshots/settings.png) **Impostazioni**: sicurezza, sincronizzazione, browser, sviluppatore |
 | ![Sblocco](../screenshots/unlock.png) **Sblocco** con la password principale o Windows Hello | ![PassEncrypt](../screenshots/passencrypt.png) **PassEncrypt**: hash e cifratura per sviluppatori |
+
+## Estensione per il browser
+
+L'estensione di OpenPassword compila accessi, passkey e codici monouso in **Chrome, Edge, Brave** e negli altri browser Chromium, e salva quelli nuovi. Funziona insieme all'app desktop: la tua cassaforte non lascia mai il tuo PC.
+
+| | |
+|---|---|
+| ![Accesso con un clic](../chrome-web-store/images/en/1-autofill.png) **Un clic per accedere**: il pulsante di OpenPassword compare all'interno dei campi di accesso | ![Generatore di password](../chrome-web-store/images/en/2-generator.png) **Password robuste** con il generatore nella barra degli strumenti |
+| ![Passkey](../chrome-web-store/images/en/3-passkeys.png) **Passkey**: creale e accedi senza password | ![Popup della barra degli strumenti](../chrome-web-store/images/en/4-popup.png) **Gli accessi di questo sito** nella barra degli strumenti: compila o copia |
+| ![Richiesta di salvataggio](../chrome-web-store/images/en/5-private.png) **Salva i nuovi accessi** quando sei d'accordo e aggiorna le password cambiate | |
+
+<a id="install-and-connect-it"></a>
+
+### Installarla e collegarla
+
+1. Installa l'[app OpenPassword](https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe) e crea la tua cassaforte.
+2. Nell'app, apri **Settings › Browser extension** (Impostazioni › Estensione per il browser) e attiva **Chrome and Edge integration** (integrazione con Chrome ed Edge).
+3. Aggiungi l'estensione dal **[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)**. Anche Edge e Brave possono installarla da lì.
+   Finché Google non ha terminato la revisione, usa la copia inclusa nell'app: premi **Open folder** (Apri cartella) nella stessa pagina delle impostazioni, vai su `chrome://extensions`, attiva la **Modalità sviluppatore**, scegli **Carica estensione non pacchettizzata** e seleziona la cartella.
+4. Fai clic sull'icona di OpenPassword nella barra degli strumenti (fissala con l'icona del puzzle) e premi **Connect** (Connetti). L'app mostra un codice: se è uguale in entrambi, premi **Allow** (Consenti) nell'app.
+
+Fatto. L'icona mostra quanti accessi hai per il sito in cui ti trovi, oppure un lucchetto 🔒 mentre l'app è bloccata.
+
+### Come si usa
+
+- **Compilare un accesso:** fai clic su un campo nome utente, e-mail o password e premi il pulsante di OpenPassword al suo interno, oppure premi <kbd>Alt</kbd>+<kbd>↓</kbd>, poi scegli l'account. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> compila subito la corrispondenza migliore.
+- **Codici a due fattori:** in un campo per codice monouso il menu compila il codice attuale; quando compili un accesso, viene compilato anche il codice se la pagina lo chiede.
+- **Nuovi account:** in un modulo di registrazione il menu suggerisce una password robusta. Quando invii un modulo con una password nuova o cambiata, OpenPassword chiede **Save** (Salva), **Update** (Aggiorna) o **Save as new** (Salva come nuovo).
+- **"Accedi con Google/Facebook/…":** dopo che lo hai usato su un sito, OpenPassword propone di ricordarlo. La volta successiva il menu mostra *Sign in with Google* (Accedi con Google) e preme il pulsante del sito per te.
+- **Passkey:** quando un sito chiede di creare o usare una passkey, OpenPassword propone di salvarla nella tua cassaforte o di farti accedere con essa. *Use another method* (Usa un altro metodo) passa la mano al browser.
+- **Popup della barra degli strumenti:** gli accessi di questo sito (compila, copia nome utente, password o codice 2FA) e il generatore di password. I segreti copiati vengono cancellati automaticamente dagli appunti.
+
+### Come funziona
+
+```
+ web page ──► extension (content script) ──► extension (service worker) ══► OpenPassword app ──► encrypted vault
+                 closed shadow root            Chrome native messaging        on the same PC
+                 trusted clicks only           end-to-end encrypted, paired
+```
+
+- L'estensione **non ha password proprie** e non comunica con **nessun server**. Chiede all'app sul tuo PC, tramite il native messaging di Chrome, attraverso un canale cifrato end-to-end e associato con il codice che hai confermato.
+- Gli accessi vengono proposti solo sul sito a cui appartengono (stesso dominio registrabile, accessi `https` mai su `http`). L'indirizzo del sito viene dal browser, mai dalla pagina, e l'app lo verifica di nuovo.
+- Al caricamento di una pagina non viene compilato nulla: solo dopo il tuo clic, la scorciatoia o il popup. I suoi pulsanti si trovano in uno shadow root chiuso che le pagine non possono leggere né cliccare.
+- Puoi revocare un browser in qualsiasi momento in **Settings › Browser extension** (Impostazioni › Estensione per il browser).
+
+I dettagli sono in [docs/SECURITY.md](../SECURITY.md) e [PRIVACY.md](../../PRIVACY.md).
 
 ## Cosa fa
 
@@ -129,7 +174,7 @@ L'intero progetto, compreso ciò da cui OpenPassword non può proteggerti, è de
 
 Al primo avvio, OpenPassword crea la tua cassaforte e la tua **Secret Key**. Stampa o salva l'Emergency Kit: senza la password principale e la Secret Key nessuno, nemmeno tu, può aprire la cassaforte.
 
-**Estensione per il browser:** in **Settings › Browser extension** attiva *Chrome and Edge integration* (integrazione con Chrome ed Edge) e premi *Open folder* (Apri cartella). Vai su `chrome://extensions` (o `edge://extensions`), attiva la **Modalità sviluppatore**, scegli **Carica estensione non pacchettizzata** e seleziona quella cartella. Poi fai clic sull'icona di OpenPassword nella barra degli strumenti, premi **Connect** (Connetti) e verifica che il codice corrisponda a quello mostrato nell'app.
+**Estensione per il browser:** vedi [Installarla e collegarla](#install-and-connect-it): [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj), oppure la copia inclusa nell'app.
 
 Richiede Windows 10 o 11 (64 bit) con il runtime WebView2, già incluso in entrambi. La cassaforte si trova in `%LOCALAPPDATA%\com.cloudbird.openpassword`.
 
@@ -171,7 +216,8 @@ I test del browser pilotano un vero Chrome su una copia di prova dell'app: vedi 
 - [ ] Sincronizzazione tramite una cartella cloud tra i tuoi dispositivi
 - [ ] Server di sincronizzazione self-hosted a conoscenza zero
 - [ ] App per Android e iOS
-- [ ] Estensione sul Chrome Web Store e su Edge Add-ons; Firefox
+- [x] Estensione sul Chrome Web Store (in revisione)
+- [ ] Edge Add-ons e Firefox
 - [ ] Build per macOS e Linux
 - [ ] Accesso di emergenza
 - [ ] Versioni firmate digitalmente e aggiornamenti automatici

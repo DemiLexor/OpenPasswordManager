@@ -39,7 +39,7 @@
     <td align="center" width="25%"><h3>2 secrets</h3>master password + 128-bit Secret Key<br><sub>a stolen vault file is useless without both</sub></td>
     <td align="center" width="25%"><h3>100%</h3>encrypted on disk<br><sub>titles, URLs, tags and vault names too</sub></td>
     <td align="center" width="25%"><h3>0</h3>servers or accounts needed<br><sub>sync is end-to-end encrypted</sub></td>
-    <td align="center" width="25%"><h3>79</h3>end-to-end checks<br><sub>in real Chrome and real terminals</sub></td>
+    <td align="center" width="25%"><h3>90</h3>end-to-end checks<br><sub>in real Chrome and real terminals</sub></td>
   </tr>
 </table>
 
@@ -54,9 +54,10 @@
 <p align="center">
   <a href="https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe"><img alt="Download for Windows (x64)" src="https://img.shields.io/badge/Download_for_Windows-0A6CFF?style=for-the-badge&logo=windows11&logoColor=white"></a>
   <a href="https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-x64.msi"><img alt="MSI package" src="https://img.shields.io/badge/MSI_package-232326?style=for-the-badge&logo=windows11&logoColor=white"></a>
+  <a href="https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj"><img alt="Chrome extension" src="https://img.shields.io/badge/Chrome_extension-232326?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
   <a href="#build-from-source"><img alt="Build from source" src="https://img.shields.io/badge/Build_from_source-232326?style=for-the-badge&logo=rust&logoColor=white"></a>
   <br>
-  <sub>An installer for Windows 10 and 11, no administrator rights needed. The MSI is for IT departments that deploy software.</sub>
+  <sub>An installer for Windows 10 and 11, no administrator rights needed. The MSI is for IT departments that deploy software.<br>The Chrome extension works with Chrome, Edge, Brave and other Chromium browsers; its store listing is in Google's review.</sub>
 </p>
 
 > [!NOTE]
@@ -64,18 +65,16 @@
 > Windows SmartScreen may say "Windows protected your PC" the first time, because the app isn't code-signed yet: click
 > **More info**, then **Run anyway**.
 
-## What's new in 0.1.0
+## What's new in 0.2.0
 
-The first public release:
+- **The browser extension is on its way to the [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)** (in Google's review), with a new look and the OpenPassword icon everywhere.
+- **Password generator in the extension**: random password or PIN, length, numbers and symbols, a strength bar, and **Fill** to put it straight into the page.
+- **Fills lone e-mail and username fields** too: the first step of a sign-in, password-reset pages and fields known only by their label.
+- **Saves new accounts on modern sites** that sign up or sign in with JavaScript; a changed password offers **Update** or **Save as new**.
+- **"Sign in with Google, Facebook, Apple, Microsoft, GitHub…"**: OpenPassword remembers the sites where you use it and presses that button for you.
+- An **About** section in Settings, and CloudBird Technologies as the publisher.
 
-- **An encrypted vault on your PC**: logins, one-time codes (TOTP), passkeys, credit cards, bank accounts, identities, secure notes, Wi-Fi, servers, SSH keys and file attachments, in as many vaults as you like.
-- **Browser extension** for Chrome and Edge: fills logins and one-time codes from a menu inside the field, offers to save or update passwords, generates strong ones and **creates and uses passkeys**.
-- **Windows Hello**: unlock with your face, fingerprint or PIN, with a key that lives in the PC's TPM chip.
-- **Sharing**: send items to anyone with a code, or sealed to a contact, and create **groups** (family, work, friends) that stay in sync through a folder you already share (OneDrive, Google Drive, Dropbox…).
-- **Watchtower**: weak, reused and old passwords, breached passwords (checked with k-anonymity), compromised websites and exposed e-mail addresses.
-- **Travel Mode**: vaults you don't need on a trip are removed from the computer and come back with a one-time code.
-- **Developer tools**: an SSH agent for Git and OpenSSH, and the `opw` command-line tool to use secrets in scripts without writing them down.
-- **Import** from 1Password (also straight from your account), Bitwarden, Chrome, Edge, Brave, Firefox, Safari, KeePass and LastPass.
+0.1.0 was the first public release: an encrypted vault on your PC, Windows Hello, sharing and groups, Watchtower, Travel Mode, developer tools and imports from 1Password, Bitwarden, browsers, KeePass and LastPass.
 
 The full list is in [CHANGELOG.md](CHANGELOG.md).
 
@@ -87,6 +86,52 @@ The full list is in [CHANGELOG.md](CHANGELOG.md).
 | ![Watchtower](docs/screenshots/watchtower.png) **Watchtower**: security score and breach detection | ![Sharing](docs/screenshots/sharing.png) **Sharing**: contacts and family or work groups |
 | ![New item](docs/screenshots/new-item.png) **New item** with the password generator | ![Settings](docs/screenshots/settings.png) **Settings**: security, sync, browser, developer |
 | ![Unlock](docs/screenshots/unlock.png) **Unlock** with your master password or Windows Hello | ![PassEncrypt](docs/screenshots/passencrypt.png) **PassEncrypt**: hashes and encryption for developers |
+
+## Browser extension
+
+The OpenPassword extension fills your logins, passkeys and one-time codes in **Chrome, Edge, Brave** and other Chromium browsers, and saves the new ones. It works together with the desktop app: your vault never leaves your PC.
+
+| | |
+|---|---|
+| ![Sign in with one click](docs/chrome-web-store/images/en/1-autofill.png) **One click to sign in**: the OpenPassword button appears inside login fields | ![Password generator](docs/chrome-web-store/images/en/2-generator.png) **Strong passwords** with the generator in the toolbar |
+| ![Passkeys](docs/chrome-web-store/images/en/3-passkeys.png) **Passkeys**: create them and sign in without a password | ![Toolbar popup](docs/chrome-web-store/images/en/4-popup.png) **This site's logins** in the toolbar: fill or copy |
+| ![Save prompt](docs/chrome-web-store/images/en/5-private.png) **Saves new logins** when you agree, and updates changed passwords | |
+
+<a id="install-and-connect-it"></a>
+
+### Install and connect it
+
+1. Install the [OpenPassword app](https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe) and create your vault.
+2. In the app, open **Settings › Browser extension** and turn on **Chrome and Edge integration**.
+3. Add the extension from the **[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)**. Edge and Brave can install it from there too.
+   Until Google finishes reviewing it, use the copy that comes with the app: press **Open folder** in that same settings page, go to `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked** and pick the folder.
+4. Click the OpenPassword icon in the toolbar (pin it with the puzzle icon) and press **Connect**. The app shows a code: if it's the same in both, press **Allow** in the app.
+
+That's it. The icon shows how many logins you have for the site you're on, or a padlock 🔒 while the app is locked.
+
+### Using it
+
+- **Fill a login:** click a username, e-mail or password field and press the OpenPassword button inside it, or press <kbd>Alt</kbd>+<kbd>↓</kbd>, then choose the account. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> fills the best match straight away.
+- **Two-factor codes:** in a one-time-code field the menu fills the current code; when you fill a login, the code is filled too if the page asks for it.
+- **New accounts:** in a sign-up form the menu suggests a strong password. When you submit a form with a new or changed password, OpenPassword asks **Save**, **Update** or **Save as new**.
+- **"Sign in with Google/Facebook/…":** after you use it on a site, OpenPassword offers to remember it. Next time the menu shows *Sign in with Google* and presses the site's button for you.
+- **Passkeys:** when a site asks to create or use a passkey, OpenPassword offers to save it in your vault or sign you in with it. *Use another method* hands over to the browser.
+- **Toolbar popup:** this site's logins (fill, copy username, password or 2FA code) and the password generator. Copied secrets are cleared from the clipboard automatically.
+
+### How it works
+
+```
+ web page ──► extension (content script) ──► extension (service worker) ══► OpenPassword app ──► encrypted vault
+                 closed shadow root            Chrome native messaging        on the same PC
+                 trusted clicks only           end-to-end encrypted, paired
+```
+
+- The extension has **no passwords of its own** and talks to **no server**. It asks the app on your PC, through Chrome native messaging, over a channel that is end-to-end encrypted and paired with the code you confirmed.
+- Logins are only offered on the site they belong to (same registrable domain, `https` logins never on `http`). The site's address comes from the browser, never from the page, and the app checks it again.
+- Nothing is filled when a page loads: only after your click, the shortcut or the popup. Its buttons live in a closed shadow root that pages can't read or click.
+- Revoke a browser at any time in **Settings › Browser extension**.
+
+Details are in [docs/SECURITY.md](docs/SECURITY.md) and [PRIVACY.md](PRIVACY.md).
 
 ## What it does
 
@@ -129,7 +174,7 @@ The whole design, including what OpenPassword can't protect you from, is in [doc
 
 The first time you open it, OpenPassword creates your vault and your **Secret Key**. Print or save the Emergency Kit: without the master password and the Secret Key nobody, not even you, can open the vault.
 
-**Browser extension:** in **Settings › Browser extension** turn on *Chrome and Edge integration* and press *Open folder*. Go to `chrome://extensions` (or `edge://extensions`), turn on **Developer mode**, choose **Load unpacked** and pick that folder. Then click the OpenPassword icon in the toolbar, press **Connect** and check that the code matches the one in the app.
+**Browser extension:** see [Install and connect it](#install-and-connect-it): [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj), or the copy that comes with the app.
 
 It needs Windows 10 or 11 (64-bit) with the WebView2 runtime, which both already include. The vault lives in `%LOCALAPPDATA%\com.cloudbird.openpassword`.
 
@@ -171,7 +216,8 @@ The browser tests drive a real Chrome against a test copy of the app: see [tools
 - [ ] Sync through a cloud folder between your own devices
 - [ ] Self-hosted zero-knowledge sync server
 - [ ] Android and iOS apps
-- [ ] Extension in the Chrome Web Store and Edge Add-ons; Firefox
+- [x] Extension in the Chrome Web Store (in review)
+- [ ] Edge Add-ons and Firefox
 - [ ] macOS and Linux builds
 - [ ] Emergency access
 - [ ] Code-signed releases and automatic updates

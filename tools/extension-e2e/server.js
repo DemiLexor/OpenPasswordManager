@@ -10,6 +10,15 @@ const routes = {
   let v=''; const s=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set; window.reactSeen=[]; document.addEventListener('input',e=>window.reactSeen.push(e.target.id),true);},300)</script>`),
   '/otp': page('OTP', `<h1>Código</h1><form action="/welcome"><input id="otp" name="code" autocomplete="one-time-code" inputmode="numeric" placeholder="Código de 6 dígitos"><button id="go">Verificar</button></form>`),
   '/welcome': page('Welcome', `<h1>Bienvenido</h1>`),
+  // Password reset / first sign-in step: one field, recognisable only by its label.
+  '/reset': page('Reset', `<h1>Restablecer tu contraseña</h1><label for="f1">Correo electrónico o nombre de usuario</label><input id="f1" name="f1" type="text"><button id="go" type="button">Restablecer contraseña</button>`),
+  // Sign-up done with JavaScript: no <form>, a button whose text says nothing, the form is replaced.
+  '/spa-signup': page('SPA signup', `<h1>Únete</h1><div id="root"><input id="su-email" name="mail" type="email" placeholder="Correo"><input id="su-pw" type="password" autocomplete="new-password" placeholder="Contraseña"><button id="su-go" type="button">Vamos →</button></div>
+    <script>document.getElementById('su-go').onclick = () => setTimeout(() => { document.getElementById('root').innerHTML = '<h2>¡Listo!</h2>'; }, 300);</script>`),
+  // "Continue with Google": round trip through another site (localhost stands in for the provider).
+  '/social': page('Social', `<h1>Entrar</h1><label for="semail">Correo</label><input id="semail" type="email"><button id="gbtn" type="button">Continuar con Google</button>
+    <script>document.getElementById('gbtn').onclick = () => { sessionStorage.gclicks = (+sessionStorage.gclicks || 0) + 1; location.href = 'http://localhost:8765/oauth'; };</script>`),
+  '/oauth': page('OAuth', `<h1>Proveedor</h1><script>setTimeout(() => { location.href = 'http://127.0.0.1:8765/social?done=1'; }, 500);</script>`),
   // WebAuthn needs a secure context and a domain rpId: open it as http://localhost:8765/passkey.
   // The page checks what a real relying party would: challenge, origin, rpId hash, flags and
   // the ES256 signature against the public key returned at registration.

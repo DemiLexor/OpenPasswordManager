@@ -23,8 +23,8 @@ native messaging, over a channel that is end-to-end encrypted and paired with a 
 talks to a server.
 
 - **What it handles:** the address of the page you are on (to find that site's logins in the app); the passwords,
-  passkeys and one-time codes you choose to fill; and the username and password of a form you submit, so it can offer
-  to save them.
+  passkeys and one-time codes you choose to fill; the username and password of a form you submit, so it can offer
+  to save them; and which provider (Google, Facebook…) you used to sign in to a site, so it can offer to remember it.
 - **What it stores in the browser:** the pairing key with the app and your password-generator preferences, in
   extension storage on this device. A pending "save this password?" prompt is kept in memory only, for up to 3 minutes.
 - **What it never does:** send data to CloudBird Technologies or third parties, track your browsing, run remote code,

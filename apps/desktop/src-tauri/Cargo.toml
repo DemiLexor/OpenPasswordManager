@@ -24,7 +24,7 @@ keyring = "4.2.0"
 keyring-core = "1.1.1"
 md-5 = "0.11.0"
 mdns-sd = "0.23.1"
-op-1password = { version = "0.1.0", path = "../../../crates/op-1password" }
+op-1password = { version = "0.2.0", path = "../../../crates/op-1password" }
 op-core = { path = "../../../crates/op-core" }
 qrcode = { version = "0.15", default-features = false, features = ["svg"] }
 serde = { version = "1.0.230", features = ["derive"] }

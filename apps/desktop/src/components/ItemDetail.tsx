@@ -220,7 +220,7 @@ export function ItemDetail({ item, vaults, onEdit, onToggle, onMove, onDelete, o
                   <div className="grow"><div className="field-label">{f.label}</div><OtpCode secret={f.value} /></div>
                 </div>
               ) : (
-                <Row key={f.id} label={f.label || f.kind} value={f.value} secret={secretKinds.has(f.kind)} url={f.kind === 'url'} />
+                <Row key={f.id} label={f.label === 'Sign in with' ? t.signInWith : f.label || f.kind} value={f.value} secret={secretKinds.has(f.kind)} url={f.kind === 'url'} />
               ),
             )}
           </div>

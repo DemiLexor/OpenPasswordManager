@@ -429,6 +429,7 @@ const es = {
   lockOnMinimize: 'Bloquear al minimizar',
   throttled: 'Demasiados intentos fallidos. Espera {s} segundos.',
   shortcuts: 'Atajos: Ctrl+F buscar · Ctrl+N nuevo · Ctrl+L bloquear',
+  signInWith: 'Inicia sesión con',
   about: 'Acerca de', aboutVersion: 'Versión', aboutDeveloper: 'Desarrollado por CloudBird Technologies', aboutLicense: 'Código abierto · licencia MIT', aboutSource: 'Código fuente',
   // macOS-style UI
   appearance: 'Apariencia',
@@ -1086,6 +1087,7 @@ const en: Dict = {
   lockOnMinimize: 'Lock when minimized',
   throttled: 'Too many failed attempts. Wait {s} seconds.',
   shortcuts: 'Shortcuts: Ctrl+F search · Ctrl+N new · Ctrl+L lock',
+  signInWith: 'Sign in with',
   about: 'About', aboutVersion: 'Version', aboutDeveloper: 'Developed by CloudBird Technologies', aboutLicense: 'Open source · MIT license', aboutSource: 'Source code',
   // macOS-style UI
   appearance: 'Appearance',

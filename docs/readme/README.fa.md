@@ -56,9 +56,10 @@
 <p align="center">
   <a href="https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe"><img alt="دریافت برای Windows ‏(x64)" src="https://img.shields.io/badge/Download_for_Windows-0A6CFF?style=for-the-badge&logo=windows11&logoColor=white"></a>
   <a href="https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-x64.msi"><img alt="بستهٔ MSI" src="https://img.shields.io/badge/MSI_package-232326?style=for-the-badge&logo=windows11&logoColor=white"></a>
+  <a href="https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj"><img alt="افزونهٔ Chrome" src="https://img.shields.io/badge/Chrome_extension-232326?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
   <a href="#build-from-source"><img alt="ساخت از کد منبع" src="https://img.shields.io/badge/Build_from_source-232326?style=for-the-badge&logo=rust&logoColor=white"></a>
   <br>
-  <sub>نصب‌کننده‌ای برای Windows 10 و 11، بدون نیاز به دسترسی مدیر سیستم. بستهٔ MSI برای واحدهای فناوری اطلاعات است که نرم‌افزار را در سازمان مستقر می‌کنند.</sub>
+  <sub>نصب‌کننده‌ای برای Windows 10 و 11، بدون نیاز به دسترسی مدیر سیستم. بستهٔ MSI برای واحدهای فناوری اطلاعات است که نرم‌افزار را در سازمان مستقر می‌کنند.<br>افزونهٔ Chrome با Chrome، Edge، Brave و دیگر مرورگرهای Chromium کار می‌کند؛ صفحهٔ آن در فروشگاه در حال بررسی توسط Google است.</sub>
 </p>
 
 > [!NOTE]
@@ -66,18 +67,16 @@
 > ممکن است Windows SmartScreen بار اول پیام "Windows protected your PC" (ویندوز از رایانهٔ شما محافظت کرد) را نشان دهد، چون برنامه هنوز امضای کد ندارد: روی
 > **More info** (اطلاعات بیشتر) و سپس **Run anyway** (به هر حال اجرا شود) کلیک کنید.
 
-## تازه‌های نسخهٔ 0.1.0
+## تازه‌های نسخهٔ 0.2.0
 
-نخستین انتشار عمومی:
+- **افزونهٔ مرورگر در راه [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj) است** (در حال بررسی توسط Google)، با ظاهری تازه و نماد OpenPassword در همه‌جا.
+- **سازندهٔ رمز عبور در افزونه**: رمز تصادفی یا PIN، طول، اعداد و نمادها، نوار قدرت رمز، و **Fill** (پر کردن) برای گذاشتن مستقیم آن در صفحه.
+- **فیلدهای تنهای ایمیل و نام کاربری** را هم پر می‌کند: نخستین مرحلهٔ ورود، صفحه‌های بازنشانی رمز عبور و فیلدهایی که فقط از روی برچسبشان شناخته می‌شوند.
+- **حساب‌های جدید را در سایت‌های مدرن ذخیره می‌کند** که ثبت‌نام یا ورود را با JavaScript انجام می‌دهند؛ برای رمزی که تغییر کرده، **Update** (به‌روزرسانی) یا **Save as new** (ذخیره به‌عنوان مورد جدید) را پیشنهاد می‌دهد.
+- **«ورود با Google، Facebook، Apple، Microsoft، GitHub…»**: OpenPassword سایت‌هایی را که در آن‌ها از این روش استفاده می‌کنید به خاطر می‌سپارد و آن دکمه را به جای شما می‌زند.
+- بخش **About** (درباره) در تنظیمات، و CloudBird Technologies به‌عنوان ناشر.
 
-- **یک گاوصندوق رمزگذاری‌شده روی رایانهٔ شما**: اطلاعات ورود، کدهای یک‌بارمصرف (TOTP)، گذرکلیدها (passkeys)، کارت‌های اعتباری، حساب‌های بانکی، هویت‌ها، یادداشت‌های امن، Wi-Fi، سرورها، کلیدهای SSH و فایل‌های پیوست، در هر تعداد گاوصندوقی که بخواهید.
-- **افزونهٔ مرورگر** برای Chrome و Edge: اطلاعات ورود و کدهای یک‌بارمصرف را از منویی درون خودِ فیلد پر می‌کند، ذخیره یا به‌روزرسانی رمزهای عبور را پیشنهاد می‌دهد، رمزهای قوی می‌سازد و **گذرکلید می‌سازد و از آن استفاده می‌کند**.
-- **Windows Hello**: با چهره، اثر انگشت یا PIN قفل را باز کنید، با کلیدی که در تراشهٔ TPM رایانه نگهداری می‌شود.
-- **اشتراک‌گذاری**: موارد را با یک کد برای هر کسی بفرستید، یا مُهرشده برای یک مخاطب، و **گروه‌هایی** (خانواده، کار، دوستان) بسازید که از طریق پوشه‌ای که همین حالا به اشتراک می‌گذارید (OneDrive، Google Drive، Dropbox…) همگام می‌مانند.
-- **Watchtower**: رمزهای ضعیف، تکراری و قدیمی، رمزهای لورفته (بررسی‌شده با روش k-anonymity)، وب‌سایت‌های نفوذشده و نشانی‌های ایمیل افشاشده.
-- **حالت سفر**: گاوصندوق‌هایی که در سفر لازم ندارید از رایانه حذف می‌شوند و با یک کد یک‌بارمصرف برمی‌گردند.
-- **ابزارهای توسعه‌دهنده**: یک عامل SSH برای Git و OpenSSH، و ابزار خط فرمان `opw` برای استفاده از رازها در اسکریپت‌ها بدون نوشتن آن‌ها.
-- **درون‌ریزی** از 1Password (و مستقیماً از حساب شما)، Bitwarden، Chrome، Edge، Brave، Firefox، Safari، KeePass و LastPass.
+نسخهٔ 0.1.0 نخستین انتشار عمومی بود: یک گاوصندوق رمزگذاری‌شده روی رایانهٔ شما، Windows Hello، اشتراک‌گذاری و گروه‌ها، Watchtower، حالت سفر، ابزارهای توسعه‌دهنده و درون‌ریزی از 1Password، Bitwarden، مرورگرها، KeePass و LastPass.
 
 فهرست کامل در [CHANGELOG.md](../../CHANGELOG.md) است.
 
@@ -89,6 +88,56 @@
 | ![Watchtower](../screenshots/watchtower.png) **Watchtower**: امتیاز امنیتی و شناسایی نشت اطلاعات | ![اشتراک‌گذاری](../screenshots/sharing.png) **اشتراک‌گذاری**: مخاطبان و گروه‌های خانوادگی یا کاری |
 | ![مورد جدید](../screenshots/new-item.png) **مورد جدید** با سازندهٔ رمز عبور | ![تنظیمات](../screenshots/settings.png) **تنظیمات**: امنیت، همگام‌سازی، مرورگر، توسعه‌دهنده |
 | ![باز کردن قفل](../screenshots/unlock.png) **باز کردن قفل** با رمز عبور اصلی یا Windows Hello | ![PassEncrypt](../screenshots/passencrypt.png) **PassEncrypt**: درهم‌سازی (هش) و رمزگذاری برای توسعه‌دهندگان |
+
+## افزونهٔ مرورگر
+
+افزونهٔ OpenPassword اطلاعات ورود، گذرکلیدها و کدهای یک‌بارمصرف شما را در **Chrome، Edge، Brave** و دیگر مرورگرهای Chromium پر می‌کند و موارد جدید را ذخیره می‌کند. این افزونه همراه با برنامهٔ دسکتاپ کار می‌کند: گاوصندوق شما هرگز رایانه‌تان را ترک نمی‌کند.
+
+| | |
+|---|---|
+| ![ورود با یک کلیک](../chrome-web-store/images/en/1-autofill.png) **ورود با یک کلیک**: دکمهٔ OpenPassword درون فیلدهای ورود ظاهر می‌شود | ![سازندهٔ رمز عبور](../chrome-web-store/images/en/2-generator.png) **رمزهای قوی** با سازندهٔ رمز در نوار ابزار |
+| ![گذرکلیدها](../chrome-web-store/images/en/3-passkeys.png) **گذرکلیدها**: آن‌ها را بسازید و بدون رمز عبور وارد شوید | ![پنجرهٔ بازشوی نوار ابزار](../chrome-web-store/images/en/4-popup.png) **اطلاعات ورود همین سایت** در نوار ابزار: پر کنید یا کپی کنید |
+| ![پیشنهاد ذخیره](../chrome-web-store/images/en/5-private.png) **اطلاعات ورود جدید را ذخیره می‌کند** وقتی موافقت کنید، و رمزهای تغییرکرده را به‌روز می‌کند | |
+
+<a id="install-and-connect-it"></a>
+
+### نصب و اتصال
+
+1. [برنامهٔ OpenPassword](https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe) را نصب کنید و گاوصندوق خود را بسازید.
+2. در برنامه، **Settings › Browser extension** (تنظیمات › افزونهٔ مرورگر) را باز کنید و **Chrome and Edge integration** (یکپارچگی با Chrome و Edge) را روشن کنید.
+3. افزونه را از **[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)** اضافه کنید. Edge و Brave هم می‌توانند آن را از همان‌جا نصب کنند.
+   تا وقتی بررسی Google تمام نشده، از نسخه‌ای که همراه برنامه می‌آید استفاده کنید: در همان صفحهٔ تنظیمات **Open folder** (باز کردن پوشه) را بزنید، به `chrome://extensions` بروید، **حالت برنامه‌نویس** را روشن کنید، **بارگیری بسته‌بندی‌نشده** را انتخاب کنید و آن پوشه را برگزینید.
+4. روی نماد OpenPassword در نوار ابزار کلیک کنید (با نماد پازل آن را سنجاق کنید) و **Connect** (اتصال) را بزنید. برنامه یک کد نشان می‌دهد: اگر در هر دو یکسان بود، در برنامه **Allow** (اجازه) را بزنید.
+
+همین. نماد نشان می‌دهد برای سایتی که در آن هستید چند اطلاعات ورود دارید، یا وقتی برنامه قفل است یک قفل 🔒 نشان می‌دهد.
+
+### استفاده
+
+- **پر کردن اطلاعات ورود:** روی فیلد نام کاربری، ایمیل یا رمز عبور کلیک کنید و دکمهٔ OpenPassword درون آن را بزنید، یا <kbd>Alt</kbd>+<kbd>↓</kbd> را بزنید، سپس حساب را انتخاب کنید. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> بهترین مورد منطبق را بی‌درنگ پر می‌کند.
+- **کدهای دومرحله‌ای:** در فیلد کد یک‌بارمصرف، منو کد فعلی را پر می‌کند؛ وقتی اطلاعات ورود را پر می‌کنید، اگر صفحه کد را بخواهد آن هم پر می‌شود.
+- **حساب‌های جدید:** در فرم ثبت‌نام، منو یک رمز قوی پیشنهاد می‌دهد. وقتی فرمی را با رمز جدید یا تغییرکرده ارسال می‌کنید، OpenPassword می‌پرسد: **Save** (ذخیره)، **Update** (به‌روزرسانی) یا **Save as new** (ذخیره به‌عنوان مورد جدید).
+- **«ورود با Google/Facebook/…»:** پس از آنکه در سایتی از آن استفاده کردید، OpenPassword پیشنهاد می‌دهد آن را به خاطر بسپارد. دفعهٔ بعد منو *Sign in with Google* را نشان می‌دهد و دکمهٔ سایت را به جای شما می‌زند.
+- **گذرکلیدها:** وقتی سایتی می‌خواهد گذرکلیدی بسازد یا از آن استفاده کند، OpenPassword پیشنهاد می‌دهد آن را در گاوصندوق شما ذخیره کند یا با آن شما را وارد کند. *Use another method* (استفاده از روشی دیگر) کار را به مرورگر می‌سپارد.
+- **پنجرهٔ بازشوی نوار ابزار:** اطلاعات ورود همین سایت (پر کردن، کپی نام کاربری، رمز عبور یا کد 2FA) و سازندهٔ رمز عبور. رازهای کپی‌شده خودکار از کلیپ‌بورد پاک می‌شوند.
+
+### چگونه کار می‌کند
+
+</div>
+
+```
+ web page ──► extension (content script) ──► extension (service worker) ══► OpenPassword app ──► encrypted vault
+                 closed shadow root            Chrome native messaging        on the same PC
+                 trusted clicks only           end-to-end encrypted, paired
+```
+
+<div dir="rtl">
+
+- افزونه **هیچ رمز عبوری از خودش ندارد** و با **هیچ سروری** ارتباط ندارد. از طریق Chrome native messaging از برنامهٔ روی رایانهٔ شما می‌پرسد، در کانالی که سرتاسر رمزگذاری‌شده است و با کدی که تأیید کرده‌اید جفت شده است.
+- اطلاعات ورود فقط در سایتی که به آن تعلق دارند پیشنهاد می‌شوند (همان دامنهٔ قابل‌ثبت، و اطلاعات ورود `https` هرگز روی `http`). نشانی سایت از مرورگر می‌آید، هرگز از صفحه، و برنامه دوباره آن را بررسی می‌کند.
+- هنگام بارگیری صفحه هیچ چیزی پر نمی‌شود: فقط پس از کلیک شما، میان‌بر صفحه‌کلید یا پنجرهٔ بازشو. دکمه‌های آن در یک closed shadow root قرار دارند که صفحه‌ها نمی‌توانند آن را بخوانند یا رویش کلیک کنند.
+- هر زمان خواستید، دسترسی یک مرورگر را در **Settings › Browser extension** لغو کنید.
+
+جزئیات در [docs/SECURITY.md](../SECURITY.md) و [PRIVACY.md](../../PRIVACY.md) آمده است.
 
 ## چه کارهایی انجام می‌دهد
 
@@ -139,7 +188,7 @@ ssh -T git@github.com                       # signed by the key stored in your v
 
 نخستین باری که آن را باز می‌کنید، OpenPassword گاوصندوق و **Secret Key** شما را می‌سازد. Emergency Kit را چاپ یا ذخیره کنید: بدون رمز عبور اصلی و Secret Key هیچ‌کس، حتی خود شما، نمی‌تواند گاوصندوق را باز کند.
 
-**افزونهٔ مرورگر:** در **Settings › Browser extension** (تنظیمات › افزونهٔ مرورگر) گزینهٔ *Chrome and Edge integration* را روشن کنید و *Open folder* (باز کردن پوشه) را بزنید. به `chrome://extensions` (یا `edge://extensions`) بروید، **حالت برنامه‌نویس** را روشن کنید، **بارگیری بسته‌بندی‌نشده** را انتخاب کنید و همان پوشه را برگزینید. سپس روی نماد OpenPassword در نوار ابزار کلیک کنید، **Connect** (اتصال) را بزنید و بررسی کنید که کد با کد درون برنامه یکسان باشد.
+**افزونهٔ مرورگر:** [نصب و اتصال](#install-and-connect-it) را ببینید: از [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)، یا نسخه‌ای که همراه برنامه می‌آید.
 
 به Windows 10 یا 11 (۶۴ بیتی) با محیط اجرای WebView2 نیاز دارد که هر دو از پیش آن را دارند. گاوصندوق در `%LOCALAPPDATA%\com.cloudbird.openpassword` نگهداری می‌شود.
 
@@ -185,7 +234,8 @@ npm run release                        # → target\release\bundle\ (NSIS instal
 - [ ] همگام‌سازی از طریق یک پوشهٔ ابری میان دستگاه‌های خودتان
 - [ ] سرور همگام‌سازی خودمیزبان با رویکرد دانش صفر (zero-knowledge)
 - [ ] برنامه‌های Android و iOS
-- [ ] افزونه در Chrome Web Store و Edge Add-ons؛ Firefox
+- [x] افزونه در Chrome Web Store (در حال بررسی)
+- [ ] Edge Add-ons و Firefox
 - [ ] نسخه‌های macOS و Linux
 - [ ] دسترسی اضطراری
 - [ ] انتشارهای دارای امضای کد و به‌روزرسانی خودکار

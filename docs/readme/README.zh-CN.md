@@ -39,7 +39,7 @@
     <td align="center" width="25%"><h3>2 重秘密</h3>主密码 + 128 位 Secret Key（秘密密钥）<br><sub>缺少任何一个，被盗的密码库文件都毫无用处</sub></td>
     <td align="center" width="25%"><h3>100%</h3>磁盘数据全部加密<br><sub>标题、网址、标签和密码库名称也不例外</sub></td>
     <td align="center" width="25%"><h3>0</h3>需要的服务器或账号<br><sub>同步采用端到端加密</sub></td>
-    <td align="center" width="25%"><h3>79</h3>项端到端测试<br><sub>在真实的 Chrome 和真实的终端中运行</sub></td>
+    <td align="center" width="25%"><h3>90</h3>项端到端测试<br><sub>在真实的 Chrome 和真实的终端中运行</sub></td>
   </tr>
 </table>
 
@@ -54,9 +54,10 @@
 <p align="center">
   <a href="https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe"><img alt="下载 Windows 版（x64）" src="https://img.shields.io/badge/Download_for_Windows-0A6CFF?style=for-the-badge&logo=windows11&logoColor=white"></a>
   <a href="https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-x64.msi"><img alt="MSI 安装包" src="https://img.shields.io/badge/MSI_package-232326?style=for-the-badge&logo=windows11&logoColor=white"></a>
+  <a href="https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj"><img alt="Chrome 扩展" src="https://img.shields.io/badge/Chrome_extension-232326?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
   <a href="#build-from-source"><img alt="从源代码构建" src="https://img.shields.io/badge/Build_from_source-232326?style=for-the-badge&logo=rust&logoColor=white"></a>
   <br>
-  <sub>适用于 Windows 10 和 11 的安装程序，无需管理员权限。MSI 安装包供需要批量部署软件的 IT 部门使用。</sub>
+  <sub>适用于 Windows 10 和 11 的安装程序，无需管理员权限。MSI 安装包供需要批量部署软件的 IT 部门使用。<br>Chrome 扩展适用于 Chrome、Edge、Brave 及其他 Chromium 内核浏览器；其商店页面正在接受 Google 审核。</sub>
 </p>
 
 > [!NOTE]
@@ -64,18 +65,16 @@
 > 首次运行时，Windows SmartScreen 可能会提示“Windows 已保护你的电脑”，因为该应用暂未进行代码签名：请点击
 > **更多信息**，然后点击**仍要运行**。
 
-## 0.1.0 版本新功能
+## 0.2.0 版本新功能
 
-首个公开版本：
+- **浏览器扩展即将上架 [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)**（正在接受 Google 审核），焕然一新的外观，各处都换上了 OpenPassword 图标。
+- **扩展内置密码生成器**：随机密码或 PIN 码，可设置长度、数字和符号，带强度条，点击 **Fill**（填充）即可直接填入页面。
+- **也能填充单独的电子邮件和用户名输入框**：例如登录的第一步、密码重置页面，以及只能通过标签识别的输入框。
+- **在现代网站上保存新账号**，即使网站使用 JavaScript 注册或登录；密码变更时会提供 **Update**（更新）或 **Save as new**（另存为新项目）。
+- **“使用 Google、Facebook、Apple、Microsoft、GitHub……登录”**：OpenPassword 会记住你在哪些网站使用这种方式，并替你点击对应按钮。
+- 设置中新增**关于**部分，发布者为 CloudBird Technologies。
 
-- **电脑上的加密密码库**：登录信息、一次性验证码（TOTP）、通行密钥、信用卡、银行账户、身份信息、安全笔记、Wi-Fi、服务器、SSH 密钥和文件附件，密码库数量不限。
-- 适用于 Chrome 和 Edge 的**浏览器扩展**：通过输入框内的菜单填充登录信息和一次性验证码，提示保存或更新密码，生成高强度密码，还能**创建并使用通行密钥**。
-- **Windows Hello**：使用面部、指纹或 PIN 解锁，密钥保存在电脑的 TPM 芯片中。
-- **共享**：通过代码将项目发送给任何人，或加密封装后发送给指定联系人；还可以创建**群组**（家人、工作、朋友），借助你已在共享的文件夹（OneDrive、Google Drive、Dropbox……）保持同步。
-- **Watchtower**：检查弱密码、重复使用的密码和陈旧密码、已泄露的密码（使用 k-匿名机制检查）、已被入侵的网站以及已泄露的电子邮件地址。
-- **旅行模式**：出行时不需要的密码库会从电脑上移除，之后可凭一次性代码恢复。
-- **开发者工具**：用于 Git 和 OpenSSH 的 SSH 代理，以及 `opw` 命令行工具，可在脚本中使用机密信息而无需明文写出。
-- **导入**：支持从 1Password（也可直接从你的账号导入）、Bitwarden、Chrome、Edge、Brave、Firefox、Safari、KeePass 和 LastPass 导入。
+0.1.0 是首个公开版本：电脑上的加密密码库、Windows Hello、共享和群组、Watchtower、旅行模式、开发者工具，以及从 1Password、Bitwarden、浏览器、KeePass 和 LastPass 导入。
 
 完整列表见 [CHANGELOG.md](../../CHANGELOG.md)。
 
@@ -87,6 +86,52 @@
 | ![Watchtower](../screenshots/watchtower.png) **Watchtower**：安全评分与泄露检测 | ![共享](../screenshots/sharing.png) **共享**：联系人以及家庭或工作群组 |
 | ![新建项目](../screenshots/new-item.png) **新建项目**，内置密码生成器 | ![设置](../screenshots/settings.png) **设置**：安全、同步、浏览器、开发者 |
 | ![解锁](../screenshots/unlock.png) 使用主密码或 Windows Hello **解锁** | ![PassEncrypt](../screenshots/passencrypt.png) **PassEncrypt**：面向开发者的哈希与加密工具 |
+
+## 浏览器扩展
+
+OpenPassword 扩展可在 **Chrome、Edge、Brave** 及其他 Chromium 内核浏览器中填充你的登录信息、通行密钥和一次性验证码，并保存新的登录信息。它与桌面应用协同工作：你的密码库永远不会离开你的电脑。
+
+| | |
+|---|---|
+| ![一键登录](../chrome-web-store/images/en/1-autofill.png) **一键登录**：OpenPassword 按钮会出现在登录输入框内 | ![密码生成器](../chrome-web-store/images/en/2-generator.png) 使用工具栏中的生成器创建**高强度密码** |
+| ![通行密钥](../chrome-web-store/images/en/3-passkeys.png) **通行密钥**：创建通行密钥，无需密码即可登录 | ![工具栏弹出窗口](../chrome-web-store/images/en/4-popup.png) 工具栏中显示**当前网站的登录信息**：填充或复制 |
+| ![保存提示](../chrome-web-store/images/en/5-private.png) 经你同意后**保存新的登录信息**，并更新已更改的密码 | |
+
+<a id="install-and-connect-it"></a>
+
+### 安装并连接
+
+1. 安装 [OpenPassword 应用](https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe)并创建你的密码库。
+2. 在应用中打开 **Settings › Browser extension**（设置 › 浏览器扩展），开启 **Chrome and Edge integration**（Chrome 和 Edge 集成）。
+3. 从 **[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)** 添加扩展。Edge 和 Brave 也可以从那里安装。
+   在 Google 完成审核之前，请使用应用自带的副本：在同一设置页面中点击 **Open folder**（打开文件夹），打开 `chrome://extensions`，开启**开发者模式**，选择**加载已解压的扩展程序**并选中该文件夹。
+4. 点击工具栏中的 OpenPassword 图标（可通过拼图图标将其固定），然后点击 **Connect**（连接）。应用会显示一个代码：如果两边的代码一致，请在应用中点击 **Allow**（允许）。
+
+就这么简单。图标会显示你在当前网站拥有的登录信息数量；应用锁定时则显示挂锁 🔒。
+
+### 使用方法
+
+- **填充登录信息：** 点击用户名、电子邮件或密码输入框，然后点击框内的 OpenPassword 按钮，或按 <kbd>Alt</kbd>+<kbd>↓</kbd>，再选择账号。<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> 会立即填充最匹配的登录信息。
+- **两步验证码：** 在一次性验证码输入框中，菜单会填充当前的验证码；填充登录信息时，如果页面要求，验证码也会一并填入。
+- **新账号：** 在注册表单中，菜单会推荐一个高强度密码。当你提交包含新密码或已更改密码的表单时，OpenPassword 会询问 **Save**（保存）、**Update**（更新）或 **Save as new**（另存为新项目）。
+- **“使用 Google/Facebook/……登录”：** 你在某个网站上使用这种方式后，OpenPassword 会提出记住它。下次菜单会显示 *Sign in with Google*（使用 Google 登录），并替你点击网站上的按钮。
+- **通行密钥：** 当网站要求创建或使用通行密钥时，OpenPassword 会提出将其保存到你的密码库，或用它为你登录。*Use another method*（使用其他方式）会交由浏览器处理。
+- **工具栏弹出窗口：** 当前网站的登录信息（填充、复制用户名、密码或两步验证码）以及密码生成器。复制的机密信息会自动从剪贴板中清除。
+
+### 工作原理
+
+```
+ web page ──► extension (content script) ──► extension (service worker) ══► OpenPassword app ──► encrypted vault
+                 closed shadow root            Chrome native messaging        on the same PC
+                 trusted clicks only           end-to-end encrypted, paired
+```
+
+- 扩展**自身不保存任何密码**，也**不与任何服务器**通信。它通过 Chrome 原生消息传递（native messaging）向你电脑上的应用请求数据，所用通道采用端到端加密，并通过你确认过的代码完成配对。
+- 登录信息只会在其所属的网站上提供（相同的可注册域名，`https` 登录信息绝不会用于 `http`）。网站地址来自浏览器而非页面，并且应用会再次核对。
+- 页面加载时不会填充任何内容：只有在你点击、使用快捷键或弹出窗口之后才会填充。扩展的按钮位于封闭的 shadow root 中，页面无法读取或点击。
+- 你可以随时在 **Settings › Browser extension**（设置 › 浏览器扩展）中撤销某个浏览器的授权。
+
+详情请参阅 [docs/SECURITY.md](../SECURITY.md) 和 [PRIVACY.md](../../PRIVACY.md)。
 
 ## 功能一览
 
@@ -129,7 +174,7 @@ ssh -T git@github.com                       # signed by the key stored in your v
 
 首次打开时，OpenPassword 会创建你的密码库和 **Secret Key**。请打印或保存 Emergency Kit：没有主密码和 Secret Key，任何人（包括你自己）都无法打开密码库。
 
-**浏览器扩展：** 在 **Settings › Browser extension**（设置 › 浏览器扩展）中开启 **Chrome and Edge integration**（Chrome 和 Edge 集成），然后点击 **Open folder**（打开文件夹）。打开 `chrome://extensions`（或 `edge://extensions`），开启**开发者模式**，选择**加载已解压的扩展程序**并选中该文件夹。然后点击工具栏中的 OpenPassword 图标，点击 **Connect**（连接），并确认显示的代码与应用中的一致。
+**浏览器扩展：** 请参阅[安装并连接](#install-and-connect-it)：可从 [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj) 安装，或使用应用自带的副本。
 
 需要 Windows 10 或 11（64 位）及 WebView2 运行时，两个系统均已自带。密码库位于 `%LOCALAPPDATA%\com.cloudbird.openpassword`。
 
@@ -171,7 +216,8 @@ npm run release                        # → target\release\bundle\ (NSIS instal
 - [ ] 通过云文件夹在你自己的设备之间同步
 - [ ] 可自托管的零知识同步服务器
 - [ ] Android 和 iOS 应用
-- [ ] 上架 Chrome 应用商店和 Edge 加载项；支持 Firefox
+- [x] 上架 Chrome Web Store（审核中）
+- [ ] Edge 加载项和 Firefox
 - [ ] macOS 和 Linux 版本
 - [ ] 紧急访问
 - [ ] 代码签名的发布版本和自动更新

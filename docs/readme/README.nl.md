@@ -39,7 +39,7 @@
     <td align="center" width="25%"><h3>2 geheimen</h3>hoofdwachtwoord + 128-bits Secret Key<br><sub>een gestolen kluisbestand is zonder beide waardeloos</sub></td>
     <td align="center" width="25%"><h3>100%</h3>versleuteld op schijf<br><sub>ook titels, URL's, tags en kluisnamen</sub></td>
     <td align="center" width="25%"><h3>0</h3>servers of accounts nodig<br><sub>synchronisatie is end-to-end versleuteld</sub></td>
-    <td align="center" width="25%"><h3>79</h3>end-to-endtests<br><sub>in echte Chrome en echte terminals</sub></td>
+    <td align="center" width="25%"><h3>90</h3>end-to-endtests<br><sub>in echte Chrome en echte terminals</sub></td>
   </tr>
 </table>
 
@@ -54,9 +54,10 @@
 <p align="center">
   <a href="https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe"><img alt="Downloaden voor Windows (x64)" src="https://img.shields.io/badge/Download_for_Windows-0A6CFF?style=for-the-badge&logo=windows11&logoColor=white"></a>
   <a href="https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-x64.msi"><img alt="MSI-pakket" src="https://img.shields.io/badge/MSI_package-232326?style=for-the-badge&logo=windows11&logoColor=white"></a>
+  <a href="https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj"><img alt="Chrome-extensie" src="https://img.shields.io/badge/Chrome_extension-232326?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
   <a href="#build-from-source"><img alt="Zelf bouwen vanaf de broncode" src="https://img.shields.io/badge/Build_from_source-232326?style=for-the-badge&logo=rust&logoColor=white"></a>
   <br>
-  <sub>Een installatieprogramma voor Windows 10 en 11, zonder beheerdersrechten. Het MSI-pakket is bedoeld voor IT-afdelingen die software uitrollen.</sub>
+  <sub>Een installatieprogramma voor Windows 10 en 11, zonder beheerdersrechten. Het MSI-pakket is bedoeld voor IT-afdelingen die software uitrollen.<br>De Chrome-extensie werkt in Chrome, Edge, Brave en andere Chromium-browsers; de vermelding in de store wordt nog door Google beoordeeld.</sub>
 </p>
 
 > [!NOTE]
@@ -64,18 +65,16 @@
 > Windows SmartScreen kan de eerste keer "Windows protected your PC" (Uw pc is beschermd door Windows) melden, omdat de app nog geen codehandtekening heeft: klik
 > op **Meer info** en daarna op **Toch uitvoeren**.
 
-## Nieuw in 0.1.0
+## Nieuw in 0.2.0
 
-De eerste openbare release:
+- **De browserextensie is onderweg naar de [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)** (in beoordeling bij Google), met een nieuw uiterlijk en overal het OpenPassword-pictogram.
+- **Wachtwoordgenerator in de extensie**: willekeurig wachtwoord of pincode, lengte, cijfers en symbolen, een sterktebalk en **Fill** (Invullen) om het meteen in de pagina te zetten.
+- **Vult ook losse e-mail- en gebruikersnaamvelden in**: de eerste stap van een aanmelding, pagina's om je wachtwoord te herstellen en velden die alleen aan hun label te herkennen zijn.
+- **Slaat nieuwe accounts op bij moderne sites** die met JavaScript registreren of aanmelden; bij een gewijzigd wachtwoord krijg je **Update** (Bijwerken) of **Save as new** (Opslaan als nieuw).
+- **"Inloggen met Google, Facebook, Apple, Microsoft, GitHub…"**: OpenPassword onthoudt de sites waar je dat gebruikt en drukt die knop voor je in.
+- Een onderdeel **About** (Over) in de instellingen, en CloudBird Technologies als uitgever.
 
-- **Een versleutelde kluis op je pc**: logins, eenmalige codes (TOTP), passkeys, creditcards, bankrekeningen, identiteiten, beveiligde notities, wifi, servers, SSH-sleutels en bijlagen, in zoveel kluizen als je wilt.
-- **Browserextensie** voor Chrome en Edge: vult logins en eenmalige codes in via een menu in het veld, biedt aan wachtwoorden op te slaan of bij te werken, genereert sterke wachtwoorden en **maakt en gebruikt passkeys**.
-- **Windows Hello**: ontgrendel met je gezicht, vingerafdruk of pincode, met een sleutel die in de TPM-chip van je pc staat.
-- **Delen**: stuur items naar iedereen met een code, of verzegeld aan een contactpersoon, en maak **groepen** (gezin, werk, vrienden) die gesynchroniseerd blijven via een map die je al deelt (OneDrive, Google Drive, Dropbox…).
-- **Watchtower**: zwakke, hergebruikte en oude wachtwoorden, gelekte wachtwoorden (gecontroleerd met k-anonimiteit), gehackte websites en gelekte e-mailadressen.
-- **Reismodus**: kluizen die je op reis niet nodig hebt, worden van de computer verwijderd en komen terug met een eenmalige code.
-- **Ontwikkelaarstools**: een SSH-agent voor Git en OpenSSH, en de opdrachtregeltool `opw` om geheimen in scripts te gebruiken zonder ze op te schrijven.
-- **Importeren** uit 1Password (ook rechtstreeks vanuit je account), Bitwarden, Chrome, Edge, Brave, Firefox, Safari, KeePass en LastPass.
+0.1.0 was de eerste openbare release: een versleutelde kluis op je pc, Windows Hello, delen en groepen, Watchtower, Reismodus, ontwikkelaarstools en importeren uit 1Password, Bitwarden, browsers, KeePass en LastPass.
 
 De volledige lijst staat in [CHANGELOG.md](../../CHANGELOG.md).
 
@@ -87,6 +86,52 @@ De volledige lijst staat in [CHANGELOG.md](../../CHANGELOG.md).
 | ![Watchtower](../screenshots/watchtower.png) **Watchtower**: beveiligingsscore en lekdetectie | ![Delen](../screenshots/sharing.png) **Delen**: contactpersonen en gezins- of werkgroepen |
 | ![Nieuw item](../screenshots/new-item.png) **Nieuw item** met de wachtwoordgenerator | ![Instellingen](../screenshots/settings.png) **Instellingen**: beveiliging, synchronisatie, browser, ontwikkelaar |
 | ![Ontgrendelen](../screenshots/unlock.png) **Ontgrendelen** met je hoofdwachtwoord of Windows Hello | ![PassEncrypt](../screenshots/passencrypt.png) **PassEncrypt**: hashes en versleuteling voor ontwikkelaars |
+
+## Browserextensie
+
+De OpenPassword-extensie vult je logins, passkeys en eenmalige codes in in **Chrome, Edge, Brave** en andere Chromium-browsers, en slaat nieuwe op. Hij werkt samen met de desktop-app: je kluis verlaat je pc nooit.
+
+| | |
+|---|---|
+| ![Inloggen met één klik](../chrome-web-store/images/en/1-autofill.png) **Eén klik om in te loggen**: de OpenPassword-knop verschijnt in loginvelden | ![Wachtwoordgenerator](../chrome-web-store/images/en/2-generator.png) **Sterke wachtwoorden** met de generator in de werkbalk |
+| ![Passkeys](../chrome-web-store/images/en/3-passkeys.png) **Passkeys**: maak ze aan en log in zonder wachtwoord | ![Werkbalkpop-up](../chrome-web-store/images/en/4-popup.png) **De logins voor deze site** in de werkbalk: invullen of kopiëren |
+| ![Melding om op te slaan](../chrome-web-store/images/en/5-private.png) **Slaat nieuwe logins op** als je dat goedvindt, en werkt gewijzigde wachtwoorden bij | |
+
+<a id="install-and-connect-it"></a>
+
+### Installeren en verbinden
+
+1. Installeer de [OpenPassword-app](https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe) en maak je kluis aan.
+2. Open in de app **Settings › Browser extension** (Instellingen › Browserextensie) en zet **Chrome and Edge integration** aan.
+3. Voeg de extensie toe vanuit de **[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)**. Edge en Brave kunnen hem daar ook installeren.
+   Tot Google de beoordeling heeft afgerond, gebruik je de kopie die bij de app zit: druk op **Open folder** (Map openen) op diezelfde instellingenpagina, ga naar `chrome://extensions`, zet de **Ontwikkelaarsmodus** aan, kies **Uitgepakte extensie laden** en selecteer de map.
+4. Klik op het OpenPassword-pictogram in de werkbalk (zet het vast met het puzzelstukje) en druk op **Connect** (Verbinden). De app toont een code: als die in beide hetzelfde is, druk je in de app op **Allow** (Toestaan).
+
+Klaar. Het pictogram toont hoeveel logins je hebt voor de site waar je bent, of een hangslot 🔒 zolang de app vergrendeld is.
+
+### Gebruiken
+
+- **Een login invullen:** klik in een veld voor gebruikersnaam, e-mail of wachtwoord en druk op de OpenPassword-knop erin, of druk op <kbd>Alt</kbd>+<kbd>↓</kbd>, en kies het account. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> vult meteen de beste overeenkomst in.
+- **Tweestapscodes:** in een veld voor een eenmalige code vult het menu de huidige code in; als je een login invult, wordt de code ook ingevuld als de pagina erom vraagt.
+- **Nieuwe accounts:** in een registratieformulier stelt het menu een sterk wachtwoord voor. Als je een formulier verstuurt met een nieuw of gewijzigd wachtwoord, vraagt OpenPassword **Save** (Opslaan), **Update** (Bijwerken) of **Save as new** (Opslaan als nieuw).
+- **"Inloggen met Google/Facebook/…":** nadat je het op een site hebt gebruikt, biedt OpenPassword aan dat te onthouden. De volgende keer toont het menu *Sign in with Google* en drukt het de knop van de site voor je in.
+- **Passkeys:** als een site vraagt een passkey te maken of te gebruiken, biedt OpenPassword aan hem in je kluis op te slaan of je ermee aan te melden. *Use another method* (Andere methode gebruiken) geeft het door aan de browser.
+- **Werkbalkpop-up:** de logins voor deze site (invullen, gebruikersnaam, wachtwoord of 2FA-code kopiëren) en de wachtwoordgenerator. Gekopieerde geheimen worden automatisch van het klembord gewist.
+
+### Hoe het werkt
+
+```
+ web page ──► extension (content script) ──► extension (service worker) ══► OpenPassword app ──► encrypted vault
+                 closed shadow root            Chrome native messaging        on the same PC
+                 trusted clicks only           end-to-end encrypted, paired
+```
+
+- De extensie heeft **geen eigen wachtwoorden** en praat met **geen enkele server**. Hij vraagt het aan de app op je pc, via Chrome native messaging, over een kanaal dat end-to-end versleuteld is en gekoppeld met de code die je hebt bevestigd.
+- Logins worden alleen aangeboden op de site waar ze bij horen (hetzelfde registreerbare domein; `https`-logins nooit op `http`). Het adres van de site komt van de browser, nooit van de pagina, en de app controleert het nog een keer.
+- Er wordt niets ingevuld als een pagina laadt: alleen na je klik, de sneltoets of de pop-up. De knoppen zitten in een gesloten shadow root die pagina's niet kunnen lezen of aanklikken.
+- Trek een browser op elk moment in via **Settings › Browser extension**.
+
+Details staan in [docs/SECURITY.md](../SECURITY.md) en [PRIVACY.md](../../PRIVACY.md).
 
 ## Wat het doet
 
@@ -129,7 +174,7 @@ Het volledige ontwerp, inclusief waartegen OpenPassword je niet kan beschermen, 
 
 De eerste keer dat je het opent, maakt OpenPassword je kluis en je **Secret Key** aan. Druk de Emergency Kit af of sla hem op: zonder het hoofdwachtwoord en de Secret Key kan niemand, zelfs jij niet, de kluis openen.
 
-**Browserextensie:** zet in **Settings › Browser extension** (Instellingen › Browserextensie) *Chrome and Edge integration* aan en druk op *Open folder* (Map openen). Ga naar `chrome://extensions` (of `edge://extensions`), zet de **Ontwikkelaarsmodus** aan, kies **Uitgepakte extensie laden** en selecteer die map. Klik daarna op het OpenPassword-pictogram in de werkbalk, druk op **Connect** (Verbinden) en controleer of de code overeenkomt met die in de app.
+**Browserextensie:** zie [Installeren en verbinden](#install-and-connect-it): [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj), of de kopie die bij de app zit.
 
 Je hebt Windows 10 of 11 (64-bits) nodig met de WebView2-runtime, die beide al bevatten. De kluis staat in `%LOCALAPPDATA%\com.cloudbird.openpassword`.
 
@@ -171,7 +216,8 @@ De browsertests besturen een echte Chrome tegen een testkopie van de app: zie [t
 - [ ] Synchronisatie via een cloudmap tussen je eigen apparaten
 - [ ] Zelf gehoste zero-knowledge-synchronisatieserver
 - [ ] Apps voor Android en iOS
-- [ ] Extensie in de Chrome Web Store en Edge Add-ons; Firefox
+- [x] Extensie in de Chrome Web Store (in beoordeling)
+- [ ] Edge Add-ons en Firefox
 - [ ] Versies voor macOS en Linux
 - [ ] Noodtoegang
 - [ ] Releases met codehandtekening en automatische updates

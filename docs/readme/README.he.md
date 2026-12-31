@@ -41,7 +41,7 @@
     <td align="center" width="25%"><h3>2 סודות</h3>סיסמה ראשית + Secret Key של 128 ביט<br><sub>קובץ כספת גנוב חסר ערך בלי שניהם</sub></td>
     <td align="center" width="25%"><h3>100%</h3>מוצפן בדיסק<br><sub>כולל כותרות, כתובות URL, תגיות ושמות כספות</sub></td>
     <td align="center" width="25%"><h3>0</h3>שרתים או חשבונות נדרשים<br><sub>הסנכרון מוצפן מקצה לקצה</sub></td>
-    <td align="center" width="25%"><h3>79</h3>בדיקות מקצה לקצה<br><sub>ב־Chrome אמיתי ובמסופים אמיתיים</sub></td>
+    <td align="center" width="25%"><h3>90</h3>בדיקות מקצה לקצה<br><sub>ב־Chrome אמיתי ובמסופים אמיתיים</sub></td>
   </tr>
 </table>
 
@@ -56,9 +56,10 @@
 <p align="center">
   <a href="https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe"><img alt="הורדה ל־Windows ‏(x64)" src="https://img.shields.io/badge/Download_for_Windows-0A6CFF?style=for-the-badge&logo=windows11&logoColor=white"></a>
   <a href="https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-x64.msi"><img alt="חבילת MSI" src="https://img.shields.io/badge/MSI_package-232326?style=for-the-badge&logo=windows11&logoColor=white"></a>
+  <a href="https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj"><img alt="תוסף Chrome" src="https://img.shields.io/badge/Chrome_extension-232326?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
   <a href="#build-from-source"><img alt="בנייה מקוד המקור" src="https://img.shields.io/badge/Build_from_source-232326?style=for-the-badge&logo=rust&logoColor=white"></a>
   <br>
-  <sub>תוכנת התקנה ל־Windows 10 ו־11, ללא צורך בהרשאות מנהל. חבילת ה־MSI מיועדת למחלקות IT שפורסות תוכנה.</sub>
+  <sub>תוכנת התקנה ל־Windows 10 ו־11, ללא צורך בהרשאות מנהל. חבילת ה־MSI מיועדת למחלקות IT שפורסות תוכנה.<br>תוסף Chrome עובד עם Chrome, ‏Edge, ‏Brave ודפדפני Chromium אחרים; הדף שלו בחנות נמצא בבדיקה של Google.</sub>
 </p>
 
 > [!NOTE]
@@ -66,18 +67,16 @@
 > ייתכן ש־Windows SmartScreen יציג בפעם הראשונה את ההודעה "Windows protected your PC" (‏Windows הגן על המחשב שלך), כי האפליקציה עדיין לא חתומה דיגיטלית: לחץ
 > על **מידע נוסף** ואז על **הפעל בכל מקרה**.
 
-## מה חדש בגרסה 0.1.0
+## מה חדש בגרסה 0.2.0
 
-הגרסה הציבורית הראשונה:
+- **תוסף הדפדפן בדרך ל־[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)** (בבדיקה של Google), עם מראה חדש וסמל OpenPassword בכל מקום.
+- **מחולל סיסמאות בתוסף**: סיסמה אקראית או PIN, אורך, ספרות וסמלים, סרגל חוזק, ו־**Fill** (מילוי) כדי להכניס אותה ישירות לדף.
+- **ממלא גם שדות דוא"ל ושם משתמש בודדים**: השלב הראשון של התחברות, דפי איפוס סיסמה ושדות שמזוהים רק לפי התווית שלהם.
+- **שומר חשבונות חדשים באתרים מודרניים** שמבצעים הרשמה או התחברות ב־JavaScript; לסיסמה שהשתנתה הוא מציע **Update** (עדכון) או **Save as new** (שמירה כפריט חדש).
+- **"התחברות עם Google, ‏Facebook, ‏Apple, ‏Microsoft, ‏GitHub…"**: OpenPassword זוכר את האתרים שבהם אתה משתמש בזה ולוחץ על הכפתור הזה בשבילך.
+- אזור **About** (אודות) בהגדרות, ו־CloudBird Technologies בתור המפרסם.
 
-- **כספת מוצפנת במחשב שלך**: פרטי התחברות, קודים חד־פעמיים (TOTP), מפתחות גישה (passkeys), כרטיסי אשראי, חשבונות בנק, זהויות, פתקים מאובטחים, Wi-Fi, שרתים, מפתחות SSH וקבצים מצורפים, בכמה כספות שתרצה.
-- **תוסף דפדפן** ל־Chrome ול־Edge: ממלא פרטי התחברות וקודים חד־פעמיים מתפריט בתוך השדה, מציע לשמור או לעדכן סיסמאות, מייצר סיסמאות חזקות, ו**יוצר מפתחות גישה ומשתמש בהם**.
-- **Windows Hello**: פתיחה בזיהוי פנים, בטביעת אצבע או ב־PIN, עם מפתח ששמור בשבב ה־TPM של המחשב.
-- **שיתוף**: שלח פריטים לכל אחד עם קוד, או חתומים לאיש קשר מסוים, וצור **קבוצות** (משפחה, עבודה, חברים) שנשארות מסונכרנות דרך תיקייה שאתה כבר משתף (OneDrive, Google Drive, Dropbox…).
-- **Watchtower**: סיסמאות חלשות, ממוחזרות וישנות, סיסמאות שדלפו (נבדקות בשיטת k-anonymity), אתרים שנפרצו וכתובות דוא"ל שנחשפו.
-- **מצב נסיעה**: כספות שאינך צריך בנסיעה מוסרות מהמחשב וחוזרות עם קוד חד־פעמי.
-- **כלים למפתחים**: סוכן SSH ל־Git ול־OpenSSH, וכלי שורת הפקודה `opw` לשימוש בסודות בסקריפטים בלי לכתוב אותם.
-- **ייבוא** מ־1Password (גם ישירות מהחשבון שלך), Bitwarden, Chrome, Edge, Brave, Firefox, Safari, KeePass ו־LastPass.
+גרסה 0.1.0 הייתה הגרסה הציבורית הראשונה: כספת מוצפנת במחשב שלך, Windows Hello, שיתוף וקבוצות, Watchtower, מצב נסיעה, כלים למפתחים וייבוא מ־1Password, ‏Bitwarden, דפדפנים, KeePass ו־LastPass.
 
 הרשימה המלאה נמצאת ב־[CHANGELOG.md](../../CHANGELOG.md).
 
@@ -89,6 +88,56 @@
 | ![Watchtower](../screenshots/watchtower.png) **Watchtower**: ציון אבטחה וזיהוי דליפות | ![שיתוף](../screenshots/sharing.png) **שיתוף**: אנשי קשר וקבוצות משפחה או עבודה |
 | ![פריט חדש](../screenshots/new-item.png) **פריט חדש** עם מחולל הסיסמאות | ![הגדרות](../screenshots/settings.png) **הגדרות**: אבטחה, סנכרון, דפדפן, מפתחים |
 | ![פתיחה](../screenshots/unlock.png) **פתיחה** עם הסיסמה הראשית או Windows Hello | ![PassEncrypt](../screenshots/passencrypt.png) **PassEncrypt**: גיבובים (hash) והצפנה למפתחים |
+
+## תוסף הדפדפן
+
+תוסף OpenPassword ממלא את פרטי ההתחברות, מפתחות הגישה והקודים החד־פעמיים שלך ב־**Chrome, ‏Edge, ‏Brave** ובדפדפני Chromium אחרים, ושומר את החדשים. הוא עובד יחד עם אפליקציית שולחן העבודה: הכספת שלך לעולם לא עוזבת את המחשב שלך.
+
+| | |
+|---|---|
+| ![התחברות בלחיצה אחת](../chrome-web-store/images/en/1-autofill.png) **לחיצה אחת להתחברות**: כפתור OpenPassword מופיע בתוך שדות ההתחברות | ![מחולל סיסמאות](../chrome-web-store/images/en/2-generator.png) **סיסמאות חזקות** עם המחולל שבסרגל הכלים |
+| ![מפתחות גישה](../chrome-web-store/images/en/3-passkeys.png) **מפתחות גישה**: צור אותם והתחבר בלי סיסמה | ![החלון הקופץ בסרגל הכלים](../chrome-web-store/images/en/4-popup.png) **פרטי ההתחברות של האתר הזה** בסרגל הכלים: מילוי או העתקה |
+| ![הצעת שמירה](../chrome-web-store/images/en/5-private.png) **שומר פרטי התחברות חדשים** כשאתה מסכים, ומעדכן סיסמאות שהשתנו | |
+
+<a id="install-and-connect-it"></a>
+
+### התקנה וחיבור
+
+1. התקן את [אפליקציית OpenPassword](https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe) וצור את הכספת שלך.
+2. באפליקציה, פתח את **Settings › Browser extension** (הגדרות › תוסף דפדפן) והפעל את **Chrome and Edge integration** (שילוב עם Chrome ו־Edge).
+3. הוסף את התוסף מ־**[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)**. גם Edge ו־Brave יכולים להתקין אותו משם.
+   עד ש־Google תסיים לבדוק אותו, השתמש בעותק שמגיע עם האפליקציה: לחץ על **Open folder** (פתיחת תיקייה) באותו דף הגדרות, עבור אל `chrome://extensions`, הפעל את **מצב מפתח**, בחר **טעינת פריט לא ארוז** ובחר בתיקייה.
+4. לחץ על סמל OpenPassword בסרגל הכלים (הצמד אותו דרך סמל פיסת הפאזל) ולחץ על **Connect** (התחברות). האפליקציה מציגה קוד: אם הוא זהה בשניהם, לחץ על **Allow** (אישור) באפליקציה.
+
+זהו. הסמל מציג כמה פרטי התחברות יש לך לאתר שבו אתה נמצא, או מנעול 🔒 כשהאפליקציה נעולה.
+
+### שימוש
+
+- **מילוי פרטי התחברות:** לחץ על שדה שם משתמש, דוא"ל או סיסמה ולחץ על כפתור OpenPassword שבתוכו, או הקש <kbd>Alt</kbd>+<kbd>↓</kbd>, ואז בחר את החשבון. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> ממלא מיד את ההתאמה הטובה ביותר.
+- **קודים לאימות דו־שלבי:** בשדה קוד חד־פעמי התפריט ממלא את הקוד הנוכחי; כשאתה ממלא פרטי התחברות, גם הקוד ממולא אם הדף מבקש אותו.
+- **חשבונות חדשים:** בטופס הרשמה התפריט מציע סיסמה חזקה. כשאתה שולח טופס עם סיסמה חדשה או שהשתנתה, OpenPassword שואל **Save** (שמירה), **Update** (עדכון) או **Save as new** (שמירה כפריט חדש).
+- **"התחברות עם Google/Facebook/…":** אחרי שהשתמשת בזה באתר, OpenPassword מציע לזכור את זה. בפעם הבאה התפריט מציג *Sign in with Google* ולוחץ על הכפתור של האתר בשבילך.
+- **מפתחות גישה:** כשאתר מבקש ליצור מפתח גישה או להשתמש בו, OpenPassword מציע לשמור אותו בכספת שלך או לחבר אותך איתו. *Use another method* (שימוש בשיטה אחרת) מעביר את הטיפול לדפדפן.
+- **החלון הקופץ בסרגל הכלים:** פרטי ההתחברות של האתר הזה (מילוי, העתקת שם משתמש, סיסמה או קוד 2FA) ומחולל הסיסמאות. סודות שהועתקו נמחקים מהלוח אוטומטית.
+
+### איך זה עובד
+
+</div>
+
+```
+ web page ──► extension (content script) ──► extension (service worker) ══► OpenPassword app ──► encrypted vault
+                 closed shadow root            Chrome native messaging        on the same PC
+                 trusted clicks only           end-to-end encrypted, paired
+```
+
+<div dir="rtl">
+
+- לתוסף **אין סיסמאות משלו** והוא לא מדבר עם **שום שרת**. הוא שואל את האפליקציה במחשב שלך, דרך Chrome native messaging, בערוץ שמוצפן מקצה לקצה ומשויך באמצעות הקוד שאישרת.
+- פרטי התחברות מוצעים רק באתר שאליו הם שייכים (אותו דומיין שניתן לרישום, ופרטי התחברות של `https` לעולם לא ב־`http`). כתובת האתר מגיעה מהדפדפן, לעולם לא מהדף, והאפליקציה בודקת אותה שוב.
+- שום דבר לא ממולא כשדף נטען: רק אחרי הלחיצה שלך, קיצור המקלדת או החלון הקופץ. הכפתורים שלו נמצאים ב־closed shadow root שדפים לא יכולים לקרוא או ללחוץ עליו.
+- אפשר לבטל את הגישה של דפדפן בכל עת ב־**Settings › Browser extension**.
+
+הפרטים נמצאים ב־[docs/SECURITY.md](../SECURITY.md) וב־[PRIVACY.md](../../PRIVACY.md).
 
 ## מה הוא עושה
 
@@ -139,7 +188,7 @@ ssh -T git@github.com                       # signed by the key stored in your v
 
 בפעם הראשונה שתפתח אותו, OpenPassword ייצור את הכספת שלך ואת ה־**Secret Key** שלך. הדפס או שמור את ה־Emergency Kit: בלי הסיסמה הראשית וה־Secret Key אף אחד, אפילו לא אתה, יכול לפתוח את הכספת.
 
-**תוסף הדפדפן:** ב־**Settings › Browser extension** (הגדרות › תוסף דפדפן) הפעל את *Chrome and Edge integration* ולחץ על *Open folder* (פתיחת תיקייה). עבור אל `chrome://extensions` (או `edge://extensions`), הפעל את **מצב מפתח**, בחר **טעינת פריט לא ארוז** ובחר בתיקייה הזו. לאחר מכן לחץ על סמל OpenPassword בסרגל הכלים, לחץ על **Connect** (התחברות) ובדוק שהקוד זהה לקוד שמופיע באפליקציה.
+**תוסף הדפדפן:** ראה [התקנה וחיבור](#install-and-connect-it): מ־[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj), או העותק שמגיע עם האפליקציה.
 
 נדרש Windows 10 או 11 (‏64 ביט) עם סביבת הריצה WebView2, שכבר כלולה בשניהם. הכספת נשמרת ב־`%LOCALAPPDATA%\com.cloudbird.openpassword`.
 
@@ -185,7 +234,8 @@ npm run release                        # → target\release\bundle\ (NSIS instal
 - [ ] סנכרון דרך תיקיית ענן בין המכשירים שלך
 - [ ] שרת סנכרון באירוח עצמי ללא ידיעה (zero-knowledge)
 - [ ] אפליקציות ל־Android ול־iOS
-- [ ] התוסף בחנות האינטרנט של Chrome וב־Edge Add-ons; ‏Firefox
+- [x] התוסף ב־Chrome Web Store (בבדיקה)
+- [ ] Edge Add-ons ו־Firefox
 - [ ] גרסאות ל־macOS ול־Linux
 - [ ] גישת חירום
 - [ ] גרסאות חתומות דיגיטלית ועדכונים אוטומטיים

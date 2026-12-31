@@ -39,7 +39,7 @@
     <td align="center" width="25%"><h3>2 secrets</h3>mot de passe principal + Secret Key de 128 bits<br><sub>un fichier de coffre volé ne sert à rien sans les deux</sub></td>
     <td align="center" width="25%"><h3>100 %</h3>chiffré sur le disque<br><sub>titres, URL, étiquettes et noms de coffres compris</sub></td>
     <td align="center" width="25%"><h3>0</h3>serveur ou compte nécessaire<br><sub>la synchronisation est chiffrée de bout en bout</sub></td>
-    <td align="center" width="25%"><h3>79</h3>tests de bout en bout<br><sub>dans un vrai Chrome et de vrais terminaux</sub></td>
+    <td align="center" width="25%"><h3>90</h3>tests de bout en bout<br><sub>dans un vrai Chrome et de vrais terminaux</sub></td>
   </tr>
 </table>
 
@@ -54,9 +54,10 @@
 <p align="center">
   <a href="https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe"><img alt="Télécharger pour Windows (x64)" src="https://img.shields.io/badge/Download_for_Windows-0A6CFF?style=for-the-badge&logo=windows11&logoColor=white"></a>
   <a href="https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-x64.msi"><img alt="Paquet MSI" src="https://img.shields.io/badge/MSI_package-232326?style=for-the-badge&logo=windows11&logoColor=white"></a>
+  <a href="https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj"><img alt="Extension Chrome" src="https://img.shields.io/badge/Chrome_extension-232326?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
   <a href="#build-from-source"><img alt="Compiler depuis les sources" src="https://img.shields.io/badge/Build_from_source-232326?style=for-the-badge&logo=rust&logoColor=white"></a>
   <br>
-  <sub>Un programme d'installation pour Windows 10 et 11, sans droits d'administrateur. Le MSI est destiné aux services informatiques qui déploient des logiciels.</sub>
+  <sub>Un programme d'installation pour Windows 10 et 11, sans droits d'administrateur. Le MSI est destiné aux services informatiques qui déploient des logiciels.<br>L'extension Chrome fonctionne avec Chrome, Edge, Brave et les autres navigateurs Chromium ; sa fiche est en cours d'examen par Google.</sub>
 </p>
 
 > [!NOTE]
@@ -64,18 +65,16 @@
 > Windows SmartScreen peut afficher « Windows a protégé votre ordinateur » la première fois, car l'application n'est pas encore signée : cliquez sur
 > **Informations complémentaires**, puis sur **Exécuter quand même**.
 
-## Nouveautés de la version 0.1.0
+## Nouveautés de la version 0.2.0
 
-La première version publique :
+- **L'extension de navigateur arrive sur le [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)** (en cours d'examen par Google), avec un nouveau look et l'icône OpenPassword partout.
+- **Générateur de mots de passe dans l'extension** : mot de passe aléatoire ou code PIN, longueur, chiffres et symboles, une barre de robustesse, et **Fill** (Remplir) pour l'insérer directement dans la page.
+- **Remplit aussi les champs e-mail et nom d'utilisateur isolés** : la première étape d'une connexion, les pages de réinitialisation de mot de passe et les champs reconnaissables uniquement par leur libellé.
+- **Enregistre les nouveaux comptes sur les sites modernes** qui gèrent l'inscription ou la connexion en JavaScript ; un mot de passe modifié propose **Update** (Mettre à jour) ou **Save as new** (Enregistrer comme nouveau).
+- **« Se connecter avec Google, Facebook, Apple, Microsoft, GitHub… »** : OpenPassword retient les sites où vous l'utilisez et appuie sur ce bouton pour vous.
+- Une section **À propos** dans les paramètres, et CloudBird Technologies comme éditeur.
 
-- **Un coffre chiffré sur votre PC** : identifiants, codes à usage unique (TOTP), clés d'accès (passkeys), cartes bancaires, comptes bancaires, identités, notes sécurisées, Wi-Fi, serveurs, clés SSH et pièces jointes, dans autant de coffres que vous le souhaitez.
-- **Extension de navigateur** pour Chrome et Edge : remplit les identifiants et les codes à usage unique depuis un menu intégré au champ, propose d'enregistrer ou de mettre à jour les mots de passe, en génère de robustes et **crée et utilise des clés d'accès**.
-- **Windows Hello** : déverrouillez avec votre visage, votre empreinte digitale ou votre code PIN, grâce à une clé conservée dans la puce TPM du PC.
-- **Partage** : envoyez des éléments à n'importe qui avec un code, ou scellés pour un contact, et créez des **groupes** (famille, travail, amis) qui restent synchronisés via un dossier que vous partagez déjà (OneDrive, Google Drive, Dropbox…).
-- **Watchtower** : mots de passe faibles, réutilisés ou anciens, mots de passe divulgués (vérifiés par k-anonymat), sites web compromis et adresses e-mail exposées.
-- **Mode Voyage** : les coffres dont vous n'avez pas besoin en déplacement sont retirés de l'ordinateur et reviennent grâce à un code à usage unique.
-- **Outils pour développeurs** : un agent SSH pour Git et OpenSSH, et l'outil en ligne de commande `opw` pour utiliser des secrets dans des scripts sans les écrire en clair.
-- **Importation** depuis 1Password (y compris directement depuis votre compte), Bitwarden, Chrome, Edge, Brave, Firefox, Safari, KeePass et LastPass.
+La version 0.1.0 était la première version publique : un coffre chiffré sur votre PC, Windows Hello, le partage et les groupes, Watchtower, le Mode Voyage, des outils pour développeurs et l'importation depuis 1Password, Bitwarden, les navigateurs, KeePass et LastPass.
 
 La liste complète se trouve dans [CHANGELOG.md](../../CHANGELOG.md).
 
@@ -87,6 +86,52 @@ La liste complète se trouve dans [CHANGELOG.md](../../CHANGELOG.md).
 | ![Watchtower](../screenshots/watchtower.png) **Watchtower** : score de sécurité et détection des fuites | ![Partage](../screenshots/sharing.png) **Partage** : contacts et groupes familiaux ou professionnels |
 | ![Nouvel élément](../screenshots/new-item.png) **Nouvel élément** avec le générateur de mots de passe | ![Paramètres](../screenshots/settings.png) **Paramètres** : sécurité, synchronisation, navigateur, développeur |
 | ![Déverrouillage](../screenshots/unlock.png) **Déverrouillage** avec votre mot de passe principal ou Windows Hello | ![PassEncrypt](../screenshots/passencrypt.png) **PassEncrypt** : hachages et chiffrement pour les développeurs |
+
+## Extension de navigateur
+
+L'extension OpenPassword remplit vos identifiants, clés d'accès et codes à usage unique dans **Chrome, Edge, Brave** et les autres navigateurs Chromium, et enregistre les nouveaux. Elle fonctionne avec l'application de bureau : votre coffre ne quitte jamais votre PC.
+
+| | |
+|---|---|
+| ![Connexion en un clic](../chrome-web-store/images/en/1-autofill.png) **Un clic pour se connecter** : le bouton OpenPassword apparaît dans les champs de connexion | ![Générateur de mots de passe](../chrome-web-store/images/en/2-generator.png) **Des mots de passe robustes** avec le générateur de la barre d'outils |
+| ![Clés d'accès](../chrome-web-store/images/en/3-passkeys.png) **Clés d'accès** : créez-les et connectez-vous sans mot de passe | ![Fenêtre de la barre d'outils](../chrome-web-store/images/en/4-popup.png) **Les identifiants de ce site** dans la barre d'outils : remplir ou copier |
+| ![Invite d'enregistrement](../chrome-web-store/images/en/5-private.png) **Enregistre les nouveaux identifiants** avec votre accord, et met à jour les mots de passe modifiés | |
+
+<a id="install-and-connect-it"></a>
+
+### Installer et connecter l'extension
+
+1. Installez l'[application OpenPassword](https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe) et créez votre coffre.
+2. Dans l'application, ouvrez **Settings › Browser extension** (Paramètres › Extension de navigateur) et activez **Chrome and Edge integration** (intégration Chrome et Edge).
+3. Ajoutez l'extension depuis le **[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)**. Edge et Brave peuvent aussi l'installer depuis là.
+   En attendant que Google termine son examen, utilisez la copie fournie avec l'application : appuyez sur **Open folder** (Ouvrir le dossier) dans cette même page de paramètres, allez sur `chrome://extensions`, activez le **Mode développeur**, choisissez **Charger l'extension non empaquetée** et sélectionnez le dossier.
+4. Cliquez sur l'icône OpenPassword dans la barre d'outils (épinglez-la avec l'icône en forme de puzzle) et appuyez sur **Connect** (Connecter). L'application affiche un code : s'il est identique des deux côtés, appuyez sur **Allow** (Autoriser) dans l'application.
+
+C'est tout. L'icône indique combien d'identifiants vous avez pour le site sur lequel vous êtes, ou un cadenas 🔒 tant que l'application est verrouillée.
+
+### Utilisation
+
+- **Remplir un identifiant :** cliquez dans un champ nom d'utilisateur, e-mail ou mot de passe et appuyez sur le bouton OpenPassword qui s'y trouve, ou sur <kbd>Alt</kbd>+<kbd>↓</kbd>, puis choisissez le compte. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> remplit immédiatement la meilleure correspondance.
+- **Codes de double authentification :** dans un champ de code à usage unique, le menu remplit le code actuel ; lorsque vous remplissez un identifiant, le code est aussi rempli si la page le demande.
+- **Nouveaux comptes :** dans un formulaire d'inscription, le menu suggère un mot de passe robuste. Lorsque vous envoyez un formulaire avec un mot de passe nouveau ou modifié, OpenPassword propose **Save** (Enregistrer), **Update** (Mettre à jour) ou **Save as new** (Enregistrer comme nouveau).
+- **« Se connecter avec Google/Facebook/… » :** après l'avoir utilisé sur un site, OpenPassword propose de s'en souvenir. La fois suivante, le menu affiche *Sign in with Google* (Se connecter avec Google) et appuie sur le bouton du site pour vous.
+- **Clés d'accès :** lorsqu'un site demande de créer ou d'utiliser une clé d'accès, OpenPassword propose de l'enregistrer dans votre coffre ou de vous connecter avec. *Use another method* (Utiliser une autre méthode) laisse la main au navigateur.
+- **Fenêtre de la barre d'outils :** les identifiants de ce site (remplir, copier le nom d'utilisateur, le mot de passe ou le code 2FA) et le générateur de mots de passe. Les secrets copiés sont effacés automatiquement du presse-papiers.
+
+### Fonctionnement
+
+```
+ web page ──► extension (content script) ──► extension (service worker) ══► OpenPassword app ──► encrypted vault
+                 closed shadow root            Chrome native messaging        on the same PC
+                 trusted clicks only           end-to-end encrypted, paired
+```
+
+- L'extension n'a **aucun mot de passe à elle** et ne communique avec **aucun serveur**. Elle interroge l'application sur votre PC via le native messaging de Chrome, par un canal chiffré de bout en bout et appairé avec le code que vous avez confirmé.
+- Les identifiants ne sont proposés que sur le site auquel ils appartiennent (même domaine enregistrable, identifiants `https` jamais sur `http`). L'adresse du site provient du navigateur, jamais de la page, et l'application la vérifie à nouveau.
+- Rien n'est rempli au chargement d'une page : seulement après votre clic, le raccourci ou la fenêtre de la barre d'outils. Ses boutons se trouvent dans un shadow root fermé que les pages ne peuvent ni lire ni cliquer.
+- Révoquez un navigateur à tout moment dans **Settings › Browser extension** (Paramètres › Extension de navigateur).
+
+Les détails se trouvent dans [docs/SECURITY.md](../SECURITY.md) et [PRIVACY.md](../../PRIVACY.md).
 
 ## Ce qu'il fait
 
@@ -129,7 +174,7 @@ L'ensemble de la conception, y compris ce contre quoi OpenPassword ne peut pas v
 
 Au premier lancement, OpenPassword crée votre coffre et votre **Secret Key**. Imprimez ou enregistrez l'Emergency Kit : sans le mot de passe principal et la Secret Key, personne, pas même vous, ne peut ouvrir le coffre.
 
-**Extension de navigateur :** dans **Settings › Browser extension**, activez *Chrome and Edge integration* (intégration Chrome et Edge) et appuyez sur *Open folder* (Ouvrir le dossier). Allez sur `chrome://extensions` (ou `edge://extensions`), activez le **Mode développeur**, choisissez **Charger l'extension non empaquetée** et sélectionnez ce dossier. Cliquez ensuite sur l'icône OpenPassword dans la barre d'outils, appuyez sur **Connect** (Connecter) et vérifiez que le code correspond à celui affiché dans l'application.
+**Extension de navigateur :** voir [Installer et connecter l'extension](#install-and-connect-it) : [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj), ou la copie fournie avec l'application.
 
 Il faut Windows 10 ou 11 (64 bits) avec le runtime WebView2, que les deux incluent déjà. Le coffre se trouve dans `%LOCALAPPDATA%\com.cloudbird.openpassword`.
 
@@ -171,7 +216,8 @@ Les tests du navigateur pilotent un vrai Chrome face à une copie de test de l'a
 - [ ] Synchronisation via un dossier cloud entre vos propres appareils
 - [ ] Serveur de synchronisation auto-hébergé à connaissance nulle
 - [ ] Applications Android et iOS
-- [ ] Extension sur le Chrome Web Store et Edge Add-ons ; Firefox
+- [x] Extension sur le Chrome Web Store (en cours d'examen)
+- [ ] Edge Add-ons et Firefox
 - [ ] Versions macOS et Linux
 - [ ] Accès d'urgence
 - [ ] Versions signées et mises à jour automatiques

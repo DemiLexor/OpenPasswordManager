@@ -70,6 +70,7 @@ async function shadow(s) {
 }
 async function shadowFind(s, cls) { return (await shadow(s)).filter((e) => e.cls.split(' ').includes(cls)); }
 async function clickNode(s, nodeId) {
+  await send('DOM.scrollIntoViewIfNeeded', { nodeId }, s).catch(() => {});
   const { model } = await send('DOM.getBoxModel', { nodeId }, s);
   const q = model.border; await click(s, (q[0] + q[4]) / 2, (q[1] + q[5]) / 2);
 }
@@ -355,6 +356,48 @@ async function navigate(p, url) {
   await sleep(500);
   ok('"Not now" does not save', !(await inv('list_items')).some((i) => i.username === 'shot@example.com'));
 
+  // 10e. Lone username/e-mail field (password reset, first sign-in step): button + menu.
+  const qaUser = (await inv('get_item', { id: qa.id })).data.username;
+  await navigate(p, `${BASE}/reset`);
+  await clickSel(p.s, '#f1');
+  await sleep(400);
+  const rb = await poll(async () => (await shadowFind(p.s, 'btn'))[0]);
+  ok('button on a lone e-mail/username field (found by its label)', !!rb);
+  if (rb) {
+    await clickNode(p.s, rb.id);
+    const its = await poll(async () => { const l = await shadowFind(p.s, 'item'); return l.length ? l : null; });
+    let qaIt = null;
+    for (const it of its || []) if (/QA Site/.test(await outer(p.s, it.id))) qaIt = it;
+    if (qaIt) await clickNode(p.s, qaIt.id);
+    await sleep(700);
+    const v = await ev('f1.value', p.s);
+    ok('menu fills the username into the lone field', v === qaUser, v);
+  }
+
+  // 10f. Sign-up done with JavaScript (no submit, unknown button text): saved when the form goes away.
+  const barButtons = async () => { const out = []; for (const b of await shadowFind(p.s, 'b')) out.push({ b, text: await outer(p.s, b.id) }); return out; };
+  await navigate(p, `${BASE}/spa-signup`);
+  await type(p.s, '#su-email', 'spa-new@example.com');
+  await type(p.s, '#su-pw', 'Spa-Pass-123!');
+  await clickSel(p.s, '#su-go');
+  ok('save prompt after a JavaScript sign-up', !!(await poll(async () => (await shadowFind(p.s, 'bar'))[0], 9000)));
+  const y1 = (await barButtons()).find((x) => x.b.cls.split(' ').includes('p'));
+  if (y1) await clickNode(p.s, y1.b.id);
+  await sleep(900);
+  ok('new account saved', (await inv('list_items')).some((i) => i.username === 'spa-new@example.com'));
+  await navigate(p, `${BASE}/spa-signup`);
+  await type(p.s, '#su-email', 'spa-new@example.com');
+  await type(p.s, '#su-pw', 'Spa-Pass-456!');
+  await clickSel(p.s, '#su-go');
+  await poll(async () => (await shadowFind(p.s, 'bar'))[0], 9000);
+  await sleep(300);
+  const bb = await barButtons();
+  ok('changed password offers Update and Save as new', bb.some((x) => /Actualizar|Update/.test(x.text)) && bb.some((x) => /nueva|as new/.test(x.text)), bb.map((x) => x.text).join(' | '));
+  const asNew = bb.find((x) => /nueva|as new/.test(x.text));
+  if (asNew) await clickNode(p.s, asNew.b.id);
+  await sleep(900);
+  ok('"Save as new" keeps both logins', (await inv('list_items')).filter((i) => i.username === 'spa-new@example.com').length === 2);
+
   // 10. Toolbar badge counts this site's logins.
   const badge = await ev(`chrome.tabs.query({ url: '${BASE}/*' }).then(([t]) => chrome.action.getBadgeText({ tabId: t.id }))`, sws);
   await sleep(1500);
@@ -400,6 +443,40 @@ async function navigate(p, url) {
   ok('popup "Fill" puts the generated password in both fields', gp[0] === pin && gp[1] === pin, JSON.stringify(gp));
   // Restore defaults for the rest of the run / later runs.
   await ev('chrome.storage.local.remove("generator").then(() => true)', sws);
+
+  // 11c. "Continue with Google": after the round trip it offers to remember it, and the
+  // inline menu then presses the site's Google button.
+  await navigate(p, `${BASE}/social`);
+  await clickSel(p.s, '#gbtn');
+  await poll(() => ev('location.host === "127.0.0.1:8765" && location.search === "?done=1" && document.readyState === "complete"', p.s), 10000);
+  const socBar = await poll(async () => { const b = (await shadowFind(p.s, 'bar'))[0]; return b && /Google/.test(await outer(p.s, b.id)) ? b : null; }, 9000);
+  ok('offers to save a "sign in with Google" login', !!socBar, socBar ? await outer(p.s, socBar.id) : '');
+  const sy = (await shadowFind(p.s, 'b')).find((x) => x.cls.split(' ').includes('p'));
+  if (sy) await clickNode(p.s, sy.id);
+  await sleep(900);
+  let socialItem = null;
+  for (const i of await inv('list_items')) {
+    const d = (await inv('get_item', { id: i.id })).data;
+    if (d.fields?.some((f) => f.label === 'Sign in with' && f.value === 'Google')) socialItem = d;
+  }
+  ok('"sign in with Google" login saved (no password)', !!socialItem && !socialItem.password, socialItem?.title);
+  await navigate(p, `${BASE}/social`);
+  await clickSel(p.s, '#semail');
+  await sleep(400);
+  const sbtn = await poll(async () => (await shadowFind(p.s, 'btn'))[0]);
+  if (sbtn) await clickNode(p.s, sbtn.id);
+  const sits = await poll(async () => { const l = await shadowFind(p.s, 'item'); return l.length ? l : null; });
+  let gIt = null;
+  for (const it of sits || []) if (/Google/.test(await outer(p.s, it.id))) gIt = it;
+  ok('menu lists the "sign in with Google" login', !!gIt);
+  const clicksBefore = await ev('+sessionStorage.gclicks || 0', p.s);
+  if (gIt) await clickNode(p.s, gIt.id);
+  await sleep(1500);
+  await poll(() => ev('location.search === "?done=1" && document.readyState === "complete"', p.s), 8000);
+  const clicksAfter = await ev('+sessionStorage.gclicks || 0', p.s);
+  ok('choosing it presses the site\'s Google button', clicksAfter === clicksBefore + 1, `${clicksBefore} → ${clicksAfter}`);
+  await sleep(1500);
+  ok('no second prompt once it is saved', !(await shadowFind(p.s, 'bar')).length);
 
   // 12. Locked vault: nothing is answered.
   ctxs.length = 0; await send('Runtime.disable', {}, p.s); await send('Runtime.enable', {}, p.s); await sleep(300);

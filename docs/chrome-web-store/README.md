@@ -49,7 +49,8 @@ prompts against sample data.
 > • Strong passwords in one click: choose the length, numbers and symbols, or a PIN, then fill the field.
 > • Passkeys: create and use passkeys stored in OpenPassword on sites that support them.
 > • Two-factor codes: fills the current one-time code (TOTP) for you.
-> • Saves new logins and updates changed passwords when you agree.
+> • Saves new logins and updates changed passwords when you agree, also on sites that sign in with JavaScript.
+> • Remembers the sites where you use "Sign in with Google, Facebook, Apple, Microsoft…", and presses that button for you.
 > • Toolbar popup with this site's logins: fill, or copy the username, password or 2FA code. The clipboard clears itself.
 > • Keyboard shortcut Ctrl+Shift+L.
 >
@@ -78,7 +79,8 @@ prompts against sample data.
 > • Contraseñas seguras con un clic: elige longitud, números y símbolos, o un PIN, y rellena el campo.
 > • Passkeys: crea y usa passkeys guardadas en OpenPassword en los sitios que las admiten.
 > • Códigos de dos factores: rellena el código de un solo uso (TOTP) del momento.
-> • Guarda inicios de sesión nuevos y actualiza las contraseñas que cambias, si aceptas.
+> • Guarda inicios de sesión nuevos y actualiza las contraseñas que cambias, si aceptas, también en sitios que inician sesión con JavaScript.
+> • Recuerda los sitios donde usas «Iniciar sesión con Google, Facebook, Apple, Microsoft…» y pulsa ese botón por ti.
 > • Ventana en la barra con las cuentas del sitio: rellena, o copia el usuario, la contraseña o el código 2FA. El portapapeles se borra solo.
 > • Atajo de teclado Ctrl+Shift+L.
 >

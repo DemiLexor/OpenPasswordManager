@@ -39,7 +39,7 @@
     <td align="center" width="25%"><h3>2 sekrety</h3>hasło główne + 128-bitowy Secret Key<br><sub>skradziony plik sejfu jest bezużyteczny bez obu</sub></td>
     <td align="center" width="25%"><h3>100%</h3>zaszyfrowane na dysku<br><sub>również tytuły, adresy URL, tagi i nazwy sejfów</sub></td>
     <td align="center" width="25%"><h3>0</h3>potrzebnych serwerów i kont<br><sub>synchronizacja jest szyfrowana end-to-end</sub></td>
-    <td align="center" width="25%"><h3>79</h3>testy end-to-end<br><sub>w prawdziwym Chrome i prawdziwych terminalach</sub></td>
+    <td align="center" width="25%"><h3>90</h3>testy end-to-end<br><sub>w prawdziwym Chrome i prawdziwych terminalach</sub></td>
   </tr>
 </table>
 
@@ -54,9 +54,10 @@
 <p align="center">
   <a href="https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe"><img alt="Pobierz dla Windows (x64)" src="https://img.shields.io/badge/Download_for_Windows-0A6CFF?style=for-the-badge&logo=windows11&logoColor=white"></a>
   <a href="https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-x64.msi"><img alt="Pakiet MSI" src="https://img.shields.io/badge/MSI_package-232326?style=for-the-badge&logo=windows11&logoColor=white"></a>
+  <a href="https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj"><img alt="Rozszerzenie do Chrome" src="https://img.shields.io/badge/Chrome_extension-232326?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
   <a href="#build-from-source"><img alt="Kompilacja ze źródeł" src="https://img.shields.io/badge/Build_from_source-232326?style=for-the-badge&logo=rust&logoColor=white"></a>
   <br>
-  <sub>Instalator dla Windows 10 i 11, bez potrzeby uprawnień administratora. Pakiet MSI jest przeznaczony dla działów IT wdrażających oprogramowanie.</sub>
+  <sub>Instalator dla Windows 10 i 11, bez potrzeby uprawnień administratora. Pakiet MSI jest przeznaczony dla działów IT wdrażających oprogramowanie.<br>Rozszerzenie do Chrome działa w Chrome, Edge, Brave i innych przeglądarkach opartych na Chromium; jego strona w sklepie czeka na weryfikację przez Google.</sub>
 </p>
 
 > [!NOTE]
@@ -64,18 +65,16 @@
 > Przy pierwszym uruchomieniu Windows SmartScreen może wyświetlić komunikat „System Windows ochronił ten komputer”, ponieważ aplikacja nie ma jeszcze podpisu cyfrowego: kliknij
 > **Więcej informacji**, a potem **Uruchom mimo to**.
 
-## Co nowego w wersji 0.1.0
+## Co nowego w wersji 0.2.0
 
-Pierwsze publiczne wydanie:
+- **Rozszerzenie przeglądarki jest w drodze do [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)** (w trakcie weryfikacji przez Google), z nowym wyglądem i ikoną OpenPassword wszędzie.
+- **Generator haseł w rozszerzeniu**: losowe hasło lub PIN, długość, cyfry i symbole, pasek siły oraz **Fill** (Wypełnij), aby wstawić je od razu na stronę.
+- **Wypełnia też pojedyncze pola e-mail i nazwy użytkownika**: pierwszy krok logowania, strony resetowania hasła i pola rozpoznawalne tylko po etykiecie.
+- **Zapisuje nowe konta na nowoczesnych stronach**, które obsługują rejestrację lub logowanie przez JavaScript; przy zmienionym haśle proponuje **Update** (Aktualizuj) lub **Save as new** (Zapisz jako nowe).
+- **„Zaloguj się przez Google, Facebook, Apple, Microsoft, GitHub…”**: OpenPassword zapamiętuje strony, na których z tego korzystasz, i naciska ten przycisk za Ciebie.
+- Sekcja **About** (Informacje) w ustawieniach oraz CloudBird Technologies jako wydawca.
 
-- **Zaszyfrowany sejf na Twoim komputerze**: dane logowania, kody jednorazowe (TOTP), klucze dostępu (passkeys), karty kredytowe, konta bankowe, tożsamości, bezpieczne notatki, Wi-Fi, serwery, klucze SSH i załączniki, w dowolnej liczbie sejfów.
-- **Rozszerzenie przeglądarki** dla Chrome i Edge: wypełnia dane logowania i kody jednorazowe z menu wewnątrz pola, proponuje zapisanie lub aktualizację haseł, generuje silne hasła oraz **tworzy i używa kluczy dostępu**.
-- **Windows Hello**: odblokowanie twarzą, odciskiem palca lub kodem PIN, za pomocą klucza przechowywanego w układzie TPM komputera.
-- **Udostępnianie**: wysyłaj elementy komukolwiek za pomocą kodu lub zapieczętowane dla konkretnego kontaktu i twórz **grupy** (rodzina, praca, znajomi), które synchronizują się przez folder, który już udostępniasz (OneDrive, Google Drive, Dropbox…).
-- **Watchtower**: słabe, powtarzane i stare hasła, hasła z wycieków (sprawdzane z k-anonimowością), przejęte strony internetowe i ujawnione adresy e-mail.
-- **Tryb podróży**: sejfy, których nie potrzebujesz w podróży, są usuwane z komputera i wracają po podaniu kodu jednorazowego.
-- **Narzędzia dla programistów**: agent SSH dla Git i OpenSSH oraz narzędzie wiersza poleceń `opw`, które pozwala używać sekretów w skryptach bez zapisywania ich jawnym tekstem.
-- **Import** z 1Password (także bezpośrednio z Twojego konta), Bitwarden, Chrome, Edge, Brave, Firefox, Safari, KeePass i LastPass.
+Wersja 0.1.0 była pierwszym publicznym wydaniem: zaszyfrowany sejf na Twoim komputerze, Windows Hello, udostępnianie i grupy, Watchtower, tryb podróży, narzędzia dla programistów oraz import z 1Password, Bitwarden, przeglądarek, KeePass i LastPass.
 
 Pełna lista znajduje się w [CHANGELOG.md](../../CHANGELOG.md).
 
@@ -87,6 +86,52 @@ Pełna lista znajduje się w [CHANGELOG.md](../../CHANGELOG.md).
 | ![Watchtower](../screenshots/watchtower.png) **Watchtower**: wynik bezpieczeństwa i wykrywanie wycieków | ![Udostępnianie](../screenshots/sharing.png) **Udostępnianie**: kontakty oraz grupy rodzinne i służbowe |
 | ![Nowy element](../screenshots/new-item.png) **Nowy element** z generatorem haseł | ![Ustawienia](../screenshots/settings.png) **Ustawienia**: bezpieczeństwo, synchronizacja, przeglądarka, programista |
 | ![Odblokowanie](../screenshots/unlock.png) **Odblokowanie** hasłem głównym lub przez Windows Hello | ![PassEncrypt](../screenshots/passencrypt.png) **PassEncrypt**: skróty i szyfrowanie dla programistów |
+
+## Rozszerzenie przeglądarki
+
+Rozszerzenie OpenPassword wypełnia Twoje dane logowania, klucze dostępu i kody jednorazowe w **Chrome, Edge, Brave** i innych przeglądarkach opartych na Chromium, a także zapisuje nowe. Działa razem z aplikacją na komputer: Twój sejf nigdy nie opuszcza Twojego komputera.
+
+| | |
+|---|---|
+| ![Logowanie jednym kliknięciem](../chrome-web-store/images/en/1-autofill.png) **Jedno kliknięcie, by się zalogować**: przycisk OpenPassword pojawia się w polach logowania | ![Generator haseł](../chrome-web-store/images/en/2-generator.png) **Silne hasła** dzięki generatorowi na pasku narzędzi |
+| ![Klucze dostępu](../chrome-web-store/images/en/3-passkeys.png) **Klucze dostępu**: twórz je i loguj się bez hasła | ![Okienko na pasku narzędzi](../chrome-web-store/images/en/4-popup.png) **Dane logowania do tej strony** na pasku narzędzi: wypełnij lub skopiuj |
+| ![Propozycja zapisania](../chrome-web-store/images/en/5-private.png) **Zapisuje nowe dane logowania** za Twoją zgodą i aktualizuje zmienione hasła | |
+
+<a id="install-and-connect-it"></a>
+
+### Instalacja i połączenie
+
+1. Zainstaluj [aplikację OpenPassword](https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe) i utwórz sejf.
+2. W aplikacji otwórz **Settings › Browser extension** (Ustawienia › Rozszerzenie przeglądarki) i włącz **Chrome and Edge integration** (integracja z Chrome i Edge).
+3. Dodaj rozszerzenie z **[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)**. Edge i Brave również mogą je stamtąd zainstalować.
+   Dopóki Google nie zakończy weryfikacji, użyj kopii dołączonej do aplikacji: naciśnij **Open folder** (Otwórz folder) na tej samej stronie ustawień, przejdź do `chrome://extensions`, włącz **Tryb dewelopera**, wybierz **Załaduj rozpakowane** i wskaż ten folder.
+4. Kliknij ikonę OpenPassword na pasku narzędzi (przypnij ją ikoną puzzla) i naciśnij **Connect** (Połącz). Aplikacja pokaże kod: jeśli jest taki sam w obu miejscach, naciśnij **Allow** (Zezwól) w aplikacji.
+
+To wszystko. Ikona pokazuje, ile masz danych logowania do bieżącej strony, albo kłódkę 🔒, gdy aplikacja jest zablokowana.
+
+### Korzystanie
+
+- **Wypełnianie danych logowania:** kliknij pole nazwy użytkownika, e-maila lub hasła i naciśnij znajdujący się w nim przycisk OpenPassword albo naciśnij <kbd>Alt</kbd>+<kbd>↓</kbd>, a następnie wybierz konto. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> od razu wypełnia najlepsze dopasowanie.
+- **Kody dwuskładnikowe:** w polu kodu jednorazowego menu wypełnia bieżący kod; gdy wypełniasz dane logowania, kod też zostaje wypełniony, jeśli strona o niego prosi.
+- **Nowe konta:** w formularzu rejestracji menu proponuje silne hasło. Gdy wysyłasz formularz z nowym lub zmienionym hasłem, OpenPassword pyta: **Save** (Zapisz), **Update** (Aktualizuj) lub **Save as new** (Zapisz jako nowe).
+- **„Zaloguj się przez Google/Facebook/…”:** gdy użyjesz tego na stronie, OpenPassword zaproponuje zapamiętanie. Następnym razem menu pokaże *Sign in with Google* i naciśnie przycisk strony za Ciebie.
+- **Klucze dostępu:** gdy strona prosi o utworzenie lub użycie klucza dostępu, OpenPassword proponuje zapisanie go w sejfie albo zalogowanie się nim. *Use another method* (Użyj innej metody) przekazuje sterowanie przeglądarce.
+- **Okienko na pasku narzędzi:** dane logowania do tej strony (wypełnij, skopiuj nazwę użytkownika, hasło lub kod 2FA) i generator haseł. Skopiowane sekrety są automatycznie usuwane ze schowka.
+
+### Jak to działa
+
+```
+ web page ──► extension (content script) ──► extension (service worker) ══► OpenPassword app ──► encrypted vault
+                 closed shadow root            Chrome native messaging        on the same PC
+                 trusted clicks only           end-to-end encrypted, paired
+```
+
+- Rozszerzenie **nie ma własnych haseł** i **nie łączy się z żadnym serwerem**. Pyta aplikację na Twoim komputerze przez Chrome native messaging, kanałem szyfrowanym end-to-end i sparowanym za pomocą potwierdzonego przez Ciebie kodu.
+- Dane logowania są proponowane tylko na stronie, do której należą (ta sama domena rejestrowalna; dane `https` nigdy na `http`). Adres strony pochodzi z przeglądarki, nigdy ze strony, a aplikacja sprawdza go ponownie.
+- Nic nie jest wypełniane podczas ładowania strony: tylko po Twoim kliknięciu, skrócie klawiszowym lub w okienku. Przyciski rozszerzenia znajdują się w zamkniętym shadow root, którego strony nie mogą odczytać ani kliknąć.
+- W każdej chwili możesz odwołać dostęp przeglądarki w **Settings › Browser extension**.
+
+Szczegóły znajdziesz w [docs/SECURITY.md](../SECURITY.md) i [PRIVACY.md](../../PRIVACY.md).
 
 ## Co potrafi
 
@@ -129,7 +174,7 @@ Cały projekt, łącznie z tym, przed czym OpenPassword nie może Cię ochronić
 
 Przy pierwszym uruchomieniu OpenPassword tworzy Twój sejf i Twój **Secret Key**. Wydrukuj lub zapisz Emergency Kit: bez hasła głównego i Secret Key nikt, nawet Ty, nie otworzy sejfu.
 
-**Rozszerzenie przeglądarki:** w **Settings › Browser extension** włącz *Chrome and Edge integration* (integracja z Chrome i Edge) i naciśnij *Open folder* (Otwórz folder). Przejdź do `chrome://extensions` (lub `edge://extensions`), włącz **Tryb dewelopera**, wybierz **Załaduj rozpakowane** i wskaż ten folder. Następnie kliknij ikonę OpenPassword na pasku narzędzi, naciśnij **Connect** (Połącz) i sprawdź, czy kod zgadza się z kodem w aplikacji.
+**Rozszerzenie przeglądarki:** zobacz [Instalacja i połączenie](#install-and-connect-it): [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj) lub kopia dołączona do aplikacji.
 
 Wymaga systemu Windows 10 lub 11 (64-bitowego) ze środowiskiem uruchomieniowym WebView2, które oba systemy już zawierają. Sejf znajduje się w `%LOCALAPPDATA%\com.cloudbird.openpassword`.
 
@@ -171,7 +216,8 @@ Testy przeglądarki sterują prawdziwym Chrome działającym z testową kopią a
 - [ ] Synchronizacja przez folder w chmurze między Twoimi urządzeniami
 - [ ] Samodzielnie hostowany serwer synchronizacji z wiedzą zerową
 - [ ] Aplikacje na Androida i iOS
-- [ ] Rozszerzenie w Chrome Web Store i Edge Add-ons; Firefox
+- [x] Rozszerzenie w Chrome Web Store (w trakcie weryfikacji)
+- [ ] Edge Add-ons i Firefox
 - [ ] Wersje dla macOS i Linuksa
 - [ ] Dostęp awaryjny
 - [ ] Wydania z podpisem cyfrowym i automatyczne aktualizacje

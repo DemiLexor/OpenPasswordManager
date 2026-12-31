@@ -39,7 +39,7 @@
     <td align="center" width="25%"><h3>2개의 비밀</h3>마스터 비밀번호 + 128비트 Secret Key(비밀 키)<br><sub>둘 다 없으면 도난당한 보관함 파일은 쓸모가 없습니다</sub></td>
     <td align="center" width="25%"><h3>100%</h3>디스크에 암호화되어 저장<br><sub>제목, URL, 태그, 보관함 이름까지</sub></td>
     <td align="center" width="25%"><h3>0</h3>필요한 서버나 계정<br><sub>동기화는 종단 간 암호화</sub></td>
-    <td align="center" width="25%"><h3>79</h3>개의 종단 간 테스트<br><sub>실제 Chrome과 실제 터미널에서 실행</sub></td>
+    <td align="center" width="25%"><h3>90</h3>개의 종단 간 테스트<br><sub>실제 Chrome과 실제 터미널에서 실행</sub></td>
   </tr>
 </table>
 
@@ -54,9 +54,10 @@
 <p align="center">
   <a href="https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe"><img alt="Windows용 다운로드 (x64)" src="https://img.shields.io/badge/Download_for_Windows-0A6CFF?style=for-the-badge&logo=windows11&logoColor=white"></a>
   <a href="https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-x64.msi"><img alt="MSI 패키지" src="https://img.shields.io/badge/MSI_package-232326?style=for-the-badge&logo=windows11&logoColor=white"></a>
+  <a href="https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj"><img alt="Chrome 확장 프로그램" src="https://img.shields.io/badge/Chrome_extension-232326?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
   <a href="#build-from-source"><img alt="소스에서 빌드" src="https://img.shields.io/badge/Build_from_source-232326?style=for-the-badge&logo=rust&logoColor=white"></a>
   <br>
-  <sub>Windows 10 및 11용 설치 프로그램으로, 관리자 권한이 필요 없습니다. MSI는 소프트웨어를 배포하는 IT 부서를 위한 것입니다.</sub>
+  <sub>Windows 10 및 11용 설치 프로그램으로, 관리자 권한이 필요 없습니다. MSI는 소프트웨어를 배포하는 IT 부서를 위한 것입니다.<br>Chrome 확장 프로그램은 Chrome, Edge, Brave 및 기타 Chromium 브라우저에서 작동하며, 스토어 등록은 현재 Google의 심사 중입니다.</sub>
 </p>
 
 > [!NOTE]
@@ -64,18 +65,16 @@
 > 앱에 아직 코드 서명이 없어서, 처음 실행할 때 Windows SmartScreen에 "Windows의 PC 보호" 메시지가 나타날 수 있습니다. 이 경우
 > **추가 정보**를 클릭한 다음 **실행**을 클릭하세요.
 
-## 0.1.0의 새로운 기능
+## 0.2.0의 새로운 기능
 
-첫 번째 공개 릴리스입니다.
+- **브라우저 확장 프로그램이 곧 [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)에 출시됩니다**(Google 심사 중). 새로운 디자인과 함께 모든 곳에 OpenPassword 아이콘이 적용되었습니다.
+- **확장 프로그램 안의 비밀번호 생성기**: 무작위 비밀번호 또는 PIN, 길이, 숫자와 기호, 강도 표시줄을 제공하며, **Fill**(채우기)을 누르면 페이지에 바로 입력됩니다.
+- **이메일이나 사용자 이름만 있는 입력란도 채웁니다**: 로그인의 첫 단계, 비밀번호 재설정 페이지, 레이블로만 알 수 있는 입력란까지.
+- JavaScript로 가입하거나 로그인하는 **최신 사이트에서도 새 계정을 저장**합니다. 비밀번호가 바뀌면 **Update**(업데이트) 또는 **Save as new**(새로 저장)를 제안합니다.
+- **"Google, Facebook, Apple, Microsoft, GitHub…로 로그인"**: OpenPassword가 이 방식을 사용하는 사이트를 기억했다가 그 버튼을 대신 눌러 줍니다.
+- 설정에 **정보** 섹션이 추가되었고, 게시자는 CloudBird Technologies입니다.
 
-- **PC 안의 암호화된 보관함**: 로그인, 일회용 코드(TOTP), 패스키, 신용카드, 은행 계좌, 신원 정보, 보안 메모, Wi-Fi, 서버, SSH 키, 첨부 파일을 원하는 만큼 여러 보관함에 저장합니다.
-- Chrome과 Edge용 **브라우저 확장 프로그램**: 입력란 안의 메뉴에서 로그인과 일회용 코드를 입력하고, 비밀번호 저장이나 업데이트를 제안하고, 강력한 비밀번호를 생성하며, **패스키를 만들고 사용**합니다.
-- **Windows Hello**: 얼굴, 지문 또는 PIN으로 잠금을 해제하며, 키는 PC의 TPM 칩에 보관됩니다.
-- **공유**: 코드를 사용해 누구에게나 항목을 보내거나 특정 연락처에게만 열리도록 봉인해 보낼 수 있고, 이미 공유 중인 폴더(OneDrive, Google Drive, Dropbox 등)를 통해 동기화되는 **그룹**(가족, 직장, 친구)을 만들 수 있습니다.
-- **Watchtower**: 약한 비밀번호, 재사용된 비밀번호, 오래된 비밀번호, 유출된 비밀번호(k-익명성으로 확인), 침해된 웹사이트, 노출된 이메일 주소를 찾아냅니다.
-- **여행 모드**: 여행 중에 필요 없는 보관함은 컴퓨터에서 제거되었다가 일회용 코드로 다시 돌아옵니다.
-- **개발자 도구**: Git과 OpenSSH용 SSH 에이전트, 그리고 비밀 정보를 직접 적지 않고 스크립트에서 사용할 수 있는 `opw` 명령줄 도구.
-- **가져오기**: 1Password(계정에서 바로 가져오기도 가능), Bitwarden, Chrome, Edge, Brave, Firefox, Safari, KeePass, LastPass에서 가져올 수 있습니다.
+0.1.0은 첫 번째 공개 릴리스였습니다. PC 안의 암호화된 보관함, Windows Hello, 공유와 그룹, Watchtower, 여행 모드, 개발자 도구, 그리고 1Password, Bitwarden, 브라우저, KeePass, LastPass에서 가져오기를 제공합니다.
 
 전체 목록은 [CHANGELOG.md](../../CHANGELOG.md)에 있습니다.
 
@@ -87,6 +86,52 @@
 | ![Watchtower](../screenshots/watchtower.png) **Watchtower**: 보안 점수와 유출 감지 | ![공유](../screenshots/sharing.png) **공유**: 연락처와 가족 또는 직장 그룹 |
 | ![새 항목](../screenshots/new-item.png) 비밀번호 생성기가 포함된 **새 항목** | ![설정](../screenshots/settings.png) **설정**: 보안, 동기화, 브라우저, 개발자 |
 | ![잠금 해제](../screenshots/unlock.png) 마스터 비밀번호 또는 Windows Hello로 **잠금 해제** | ![PassEncrypt](../screenshots/passencrypt.png) **PassEncrypt**: 개발자를 위한 해시와 암호화 |
+
+## 브라우저 확장 프로그램
+
+OpenPassword 확장 프로그램은 **Chrome, Edge, Brave** 및 기타 Chromium 브라우저에서 로그인, 패스키, 일회용 코드를 채우고 새 로그인을 저장합니다. 데스크톱 앱과 함께 작동하므로 보관함은 절대 내 PC를 떠나지 않습니다.
+
+| | |
+|---|---|
+| ![한 번의 클릭으로 로그인](../chrome-web-store/images/en/1-autofill.png) **한 번의 클릭으로 로그인**: 로그인 입력란 안에 OpenPassword 버튼이 나타납니다 | ![비밀번호 생성기](../chrome-web-store/images/en/2-generator.png) 도구 모음의 생성기로 만드는 **강력한 비밀번호** |
+| ![패스키](../chrome-web-store/images/en/3-passkeys.png) **패스키**: 패스키를 만들고 비밀번호 없이 로그인 | ![도구 모음 팝업](../chrome-web-store/images/en/4-popup.png) 도구 모음에서 보는 **이 사이트의 로그인**: 채우기 또는 복사 |
+| ![저장 알림](../chrome-web-store/images/en/5-private.png) 동의하면 **새 로그인을 저장**하고, 바뀐 비밀번호를 업데이트 | |
+
+<a id="install-and-connect-it"></a>
+
+### 설치 및 연결
+
+1. [OpenPassword 앱](https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe)을 설치하고 보관함을 만드세요.
+2. 앱에서 **Settings › Browser extension**(설정 › 브라우저 확장 프로그램)을 열고 **Chrome and Edge integration**(Chrome 및 Edge 연동)을 켜세요.
+3. **[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)**에서 확장 프로그램을 추가하세요. Edge와 Brave에서도 그곳에서 설치할 수 있습니다.
+   Google의 심사가 끝나기 전까지는 앱에 포함된 사본을 사용하세요. 같은 설정 페이지에서 **Open folder**(폴더 열기)를 누르고, `chrome://extensions`로 이동해 **개발자 모드**를 켠 뒤, **압축해제된 확장 프로그램을 로드합니다**를 선택하고 그 폴더를 고르세요.
+4. 도구 모음의 OpenPassword 아이콘을 클릭하고(퍼즐 아이콘으로 고정할 수 있습니다) **Connect**(연결)를 누르세요. 앱에 코드가 표시됩니다. 양쪽 코드가 같으면 앱에서 **Allow**(허용)를 누르세요.
+
+이것으로 끝입니다. 아이콘에는 현재 사이트에 저장된 로그인 수가 표시되고, 앱이 잠겨 있는 동안에는 자물쇠 🔒가 표시됩니다.
+
+### 사용 방법
+
+- **로그인 채우기:** 사용자 이름, 이메일 또는 비밀번호 입력란을 클릭하고 그 안의 OpenPassword 버튼을 누르거나 <kbd>Alt</kbd>+<kbd>↓</kbd>를 누른 다음, 계정을 선택하세요. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd>을 누르면 가장 잘 맞는 로그인을 바로 채웁니다.
+- **2단계 인증 코드:** 일회용 코드 입력란에서는 메뉴가 현재 코드를 채웁니다. 로그인을 채울 때 페이지가 요구하면 코드도 함께 채워집니다.
+- **새 계정:** 회원 가입 양식에서는 메뉴가 강력한 비밀번호를 제안합니다. 새 비밀번호나 바뀐 비밀번호가 있는 양식을 제출하면 OpenPassword가 **Save**(저장), **Update**(업데이트) 또는 **Save as new**(새로 저장) 중 무엇을 할지 묻습니다.
+- **"Google/Facebook/…로 로그인":** 어떤 사이트에서 이 방식을 사용하면 OpenPassword가 기억할지 묻습니다. 다음번에는 메뉴에 *Sign in with Google*(Google로 로그인)이 표시되고, 사이트의 버튼을 대신 눌러 줍니다.
+- **패스키:** 사이트가 패스키를 만들거나 사용하라고 요청하면, OpenPassword가 보관함에 저장하거나 그 패스키로 로그인하도록 제안합니다. *Use another method*(다른 방법 사용)를 선택하면 브라우저에 넘깁니다.
+- **도구 모음 팝업:** 이 사이트의 로그인(채우기, 사용자 이름·비밀번호·2FA 코드 복사)과 비밀번호 생성기. 복사한 비밀 정보는 클립보드에서 자동으로 지워집니다.
+
+### 작동 방식
+
+```
+ web page ──► extension (content script) ──► extension (service worker) ══► OpenPassword app ──► encrypted vault
+                 closed shadow root            Chrome native messaging        on the same PC
+                 trusted clicks only           end-to-end encrypted, paired
+```
+
+- 확장 프로그램은 **자체적으로 비밀번호를 갖고 있지 않으며** **어떤 서버와도** 통신하지 않습니다. Chrome 네이티브 메시징을 통해 내 PC의 앱에 요청하며, 이 채널은 종단 간 암호화되고 내가 확인한 코드로 페어링되어 있습니다.
+- 로그인은 해당 사이트에서만 제안됩니다(같은 등록 가능 도메인이어야 하며, `https` 로그인은 `http`에서 절대 사용되지 않음). 사이트 주소는 페이지가 아니라 브라우저에서 가져오며, 앱이 다시 한번 확인합니다.
+- 페이지가 로드될 때는 아무것도 채우지 않습니다. 클릭, 단축키 또는 팝업을 사용한 뒤에만 채웁니다. 버튼은 페이지가 읽거나 클릭할 수 없는 닫힌 shadow root 안에 있습니다.
+- 언제든지 **Settings › Browser extension**(설정 › 브라우저 확장 프로그램)에서 브라우저의 연결을 해제할 수 있습니다.
+
+자세한 내용은 [docs/SECURITY.md](../SECURITY.md)와 [PRIVACY.md](../../PRIVACY.md)에 있습니다.
 
 ## 주요 기능
 
@@ -129,7 +174,7 @@ OpenPassword가 막을 수 없는 부분까지 포함한 전체 설계는 [docs/
 
 처음 실행하면 OpenPassword가 보관함과 **Secret Key**를 만듭니다. Emergency Kit를 인쇄하거나 저장하세요. 마스터 비밀번호와 Secret Key가 없으면 누구도, 심지어 나 자신도 보관함을 열 수 없습니다.
 
-**브라우저 확장 프로그램:** **Settings › Browser extension**(설정 › 브라우저 확장 프로그램)에서 **Chrome and Edge integration**(Chrome 및 Edge 연동)을 켜고 **Open folder**(폴더 열기)를 누르세요. `chrome://extensions`(또는 `edge://extensions`)로 이동해 **개발자 모드**를 켜고, **압축해제된 확장 프로그램을 로드합니다**를 선택한 뒤 그 폴더를 고르세요. 그런 다음 도구 모음의 OpenPassword 아이콘을 클릭하고 **Connect**(연결)를 누른 뒤, 코드가 앱에 표시된 코드와 일치하는지 확인하세요.
+**브라우저 확장 프로그램:** [설치 및 연결](#install-and-connect-it)을 참고하세요. [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)에서 설치하거나 앱에 포함된 사본을 사용할 수 있습니다.
 
 WebView2 런타임이 있는 Windows 10 또는 11(64비트)이 필요하며, 두 버전 모두 이미 포함하고 있습니다. 보관함은 `%LOCALAPPDATA%\com.cloudbird.openpassword`에 저장됩니다.
 
@@ -171,7 +216,8 @@ npm run release                        # → target\release\bundle\ (NSIS instal
 - [ ] 내 기기 간에 클라우드 폴더를 통한 동기화
 - [ ] 자체 호스팅 가능한 제로 지식 동기화 서버
 - [ ] Android 및 iOS 앱
-- [ ] Chrome 웹 스토어와 Edge 추가 기능에 확장 프로그램 출시, Firefox 지원
+- [x] Chrome Web Store에 확장 프로그램 출시(심사 중)
+- [ ] Edge 추가 기능 및 Firefox
 - [ ] macOS 및 Linux 빌드
 - [ ] 비상 접근
 - [ ] 코드 서명된 릴리스와 자동 업데이트

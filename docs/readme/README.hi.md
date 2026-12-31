@@ -39,7 +39,7 @@
     <td align="center" width="25%"><h3>2 रहस्य</h3>मास्टर पासवर्ड + 128-बिट Secret Key<br><sub>चोरी हुई वॉल्ट फ़ाइल दोनों के बिना बेकार है</sub></td>
     <td align="center" width="25%"><h3>100%</h3>डिस्क पर एन्क्रिप्टेड<br><sub>शीर्षक, URL, टैग और वॉल्ट के नाम भी</sub></td>
     <td align="center" width="25%"><h3>0</h3>सर्वर या अकाउंट की ज़रूरत<br><sub>सिंक एंड-टू-एंड एन्क्रिप्टेड है</sub></td>
-    <td align="center" width="25%"><h3>79</h3>एंड-टू-एंड जाँचें<br><sub>असली Chrome और असली टर्मिनल में</sub></td>
+    <td align="center" width="25%"><h3>90</h3>एंड-टू-एंड जाँचें<br><sub>असली Chrome और असली टर्मिनल में</sub></td>
   </tr>
 </table>
 
@@ -54,9 +54,10 @@
 <p align="center">
   <a href="https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe"><img alt="Windows (x64) के लिए डाउनलोड करें" src="https://img.shields.io/badge/Download_for_Windows-0A6CFF?style=for-the-badge&logo=windows11&logoColor=white"></a>
   <a href="https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-x64.msi"><img alt="MSI पैकेज" src="https://img.shields.io/badge/MSI_package-232326?style=for-the-badge&logo=windows11&logoColor=white"></a>
+  <a href="https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj"><img alt="Chrome एक्सटेंशन" src="https://img.shields.io/badge/Chrome_extension-232326?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
   <a href="#build-from-source"><img alt="सोर्स से बिल्ड करें" src="https://img.shields.io/badge/Build_from_source-232326?style=for-the-badge&logo=rust&logoColor=white"></a>
   <br>
-  <sub>Windows 10 और 11 के लिए इंस्टॉलर, एडमिनिस्ट्रेटर अधिकारों की ज़रूरत नहीं। MSI उन IT विभागों के लिए है जो सॉफ़्टवेयर डिप्लॉय करते हैं।</sub>
+  <sub>Windows 10 और 11 के लिए इंस्टॉलर, एडमिनिस्ट्रेटर अधिकारों की ज़रूरत नहीं। MSI उन IT विभागों के लिए है जो सॉफ़्टवेयर डिप्लॉय करते हैं।<br>Chrome एक्सटेंशन Chrome, Edge, Brave और दूसरे Chromium ब्राउज़रों के साथ काम करता है; स्टोर पर इसकी लिस्टिंग Google की समीक्षा में है।</sub>
 </p>
 
 > [!NOTE]
@@ -64,18 +65,16 @@
 > पहली बार Windows SmartScreen "Windows protected your PC" दिखा सकता है, क्योंकि ऐप अभी कोड-साइन नहीं है: पहले
 > **More info** पर क्लिक करें, फिर **Run anyway** पर।
 
-## 0.1.0 में नया क्या है
+## 0.2.0 में नया क्या है
 
-पहली सार्वजनिक रिलीज़:
+- **ब्राउज़र एक्सटेंशन [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj) पर आने वाला है** (Google की समीक्षा में), नए रूप और हर जगह OpenPassword आइकन के साथ।
+- **एक्सटेंशन में पासवर्ड जनरेटर**: रैंडम पासवर्ड या PIN, लंबाई, अंक और चिह्न, एक मज़बूती बार, और उसे सीधे पेज में डालने के लिए **Fill** (भरें)।
+- **अकेले ई-मेल और यूज़रनेम फ़ील्ड** भी भरता है: साइन-इन का पहला चरण, पासवर्ड-रीसेट पेज और वे फ़ील्ड जिन्हें सिर्फ़ उनके लेबल से पहचाना जा सकता है।
+- **आधुनिक साइटों पर नए अकाउंट सेव करता है** जो JavaScript से साइन-अप या साइन-इन करती हैं; बदले हुए पासवर्ड के लिए **Update** (अपडेट करें) या **Save as new** (नए के रूप में सेव करें) का विकल्प देता है।
+- **"Google, Facebook, Apple, Microsoft, GitHub… से साइन इन करें"**: OpenPassword याद रखता है कि आप किन साइटों पर इसका इस्तेमाल करते हैं और आपके लिए वह बटन दबा देता है।
+- सेटिंग्स में एक **About** (परिचय) सेक्शन, और प्रकाशक के रूप में CloudBird Technologies।
 
-- **आपके PC पर एक एन्क्रिप्टेड वॉल्ट**: लॉगिन, वन-टाइम कोड (TOTP), पासकी, क्रेडिट कार्ड, बैंक खाते, पहचान, सुरक्षित नोट्स, Wi-Fi, सर्वर, SSH कुंजियाँ और फ़ाइल अटैचमेंट, जितने चाहें उतने वॉल्ट में।
-- Chrome और Edge के लिए **ब्राउज़र एक्सटेंशन**: फ़ील्ड के अंदर के मेनू से लॉगिन और वन-टाइम कोड भरता है, पासवर्ड सेव या अपडेट करने का सुझाव देता है, मज़बूत पासवर्ड बनाता है और **पासकी बनाता और इस्तेमाल करता है**।
-- **Windows Hello**: अपने चेहरे, फ़िंगरप्रिंट या PIN से अनलॉक करें, ऐसी कुंजी के साथ जो PC की TPM चिप में रहती है।
-- **शेयरिंग**: किसी को भी कोड के साथ आइटम भेजें, या किसी संपर्क के लिए सील करके, और ऐसे **समूह** (परिवार, काम, दोस्त) बनाएँ जो उस फ़ोल्डर के ज़रिए सिंक रहते हैं जिसे आप पहले से शेयर करते हैं (OneDrive, Google Drive, Dropbox…)।
-- **Watchtower**: कमज़ोर, दोबारा इस्तेमाल किए गए और पुराने पासवर्ड, लीक हुए पासवर्ड (k-anonymity से जाँचे गए), हैक हुई वेबसाइटें और उजागर ई-मेल पते।
-- **ट्रैवल मोड**: जिन वॉल्ट की यात्रा में ज़रूरत नहीं, वे कंप्यूटर से हटा दिए जाते हैं और एक वन-टाइम कोड से वापस आ जाते हैं।
-- **डेवलपर टूल**: Git और OpenSSH के लिए एक SSH एजेंट, और `opw` कमांड-लाइन टूल, जिससे स्क्रिप्ट में सीक्रेट बिना लिखे इस्तेमाल किए जा सकते हैं।
-- 1Password (सीधे आपके अकाउंट से भी), Bitwarden, Chrome, Edge, Brave, Firefox, Safari, KeePass और LastPass से **इंपोर्ट**।
+0.1.0 पहली सार्वजनिक रिलीज़ थी: आपके PC पर एक एन्क्रिप्टेड वॉल्ट, Windows Hello, शेयरिंग और समूह, Watchtower, ट्रैवल मोड, डेवलपर टूल और 1Password, Bitwarden, ब्राउज़रों, KeePass और LastPass से इंपोर्ट।
 
 पूरी सूची [CHANGELOG.md](../../CHANGELOG.md) में है।
 
@@ -87,6 +86,52 @@
 | ![Watchtower](../screenshots/watchtower.png) **Watchtower**: सुरक्षा स्कोर और लीक की पहचान | ![शेयरिंग](../screenshots/sharing.png) **शेयरिंग**: संपर्क और परिवार या काम के समूह |
 | ![नया आइटम](../screenshots/new-item.png) पासवर्ड जनरेटर के साथ **नया आइटम** | ![सेटिंग्स](../screenshots/settings.png) **सेटिंग्स**: सुरक्षा, सिंक, ब्राउज़र, डेवलपर |
 | ![अनलॉक](../screenshots/unlock.png) मास्टर पासवर्ड या Windows Hello से **अनलॉक** | ![PassEncrypt](../screenshots/passencrypt.png) **PassEncrypt**: डेवलपर्स के लिए हैश और एन्क्रिप्शन |
+
+## ब्राउज़र एक्सटेंशन
+
+OpenPassword एक्सटेंशन **Chrome, Edge, Brave** और दूसरे Chromium ब्राउज़रों में आपके लॉगिन, पासकी और वन-टाइम कोड भरता है, और नए लॉगिन सेव करता है। यह डेस्कटॉप ऐप के साथ मिलकर काम करता है: आपका वॉल्ट कभी आपके PC से बाहर नहीं जाता।
+
+| | |
+|---|---|
+| ![एक क्लिक में साइन इन](../chrome-web-store/images/en/1-autofill.png) **एक क्लिक में साइन इन**: OpenPassword बटन लॉगिन फ़ील्ड के अंदर दिखता है | ![पासवर्ड जनरेटर](../chrome-web-store/images/en/2-generator.png) टूलबार में जनरेटर से **मज़बूत पासवर्ड** |
+| ![पासकी](../chrome-web-store/images/en/3-passkeys.png) **पासकी**: उन्हें बनाएँ और बिना पासवर्ड के साइन इन करें | ![टूलबार पॉपअप](../chrome-web-store/images/en/4-popup.png) टूलबार में **इस साइट के लॉगिन**: भरें या कॉपी करें |
+| ![सेव करने का सुझाव](../chrome-web-store/images/en/5-private.png) आपकी सहमति पर **नए लॉगिन सेव करता है**, और बदले हुए पासवर्ड अपडेट करता है | |
+
+<a id="install-and-connect-it"></a>
+
+### इंस्टॉल करें और कनेक्ट करें
+
+1. [OpenPassword ऐप](https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe) इंस्टॉल करें और अपना वॉल्ट बनाएँ।
+2. ऐप में **Settings › Browser extension** (सेटिंग्स › ब्राउज़र एक्सटेंशन) खोलें और **Chrome and Edge integration** (Chrome और Edge इंटीग्रेशन) चालू करें।
+3. **[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)** से एक्सटेंशन जोड़ें। Edge और Brave भी इसे वहीं से इंस्टॉल कर सकते हैं।
+   जब तक Google इसकी समीक्षा पूरी नहीं कर लेता, ऐप के साथ आने वाली कॉपी इस्तेमाल करें: उसी सेटिंग्स पेज में **Open folder** (फ़ोल्डर खोलें) दबाएँ, `chrome://extensions` पर जाएँ, **Developer mode** (डेवलपर मोड) चालू करें, **Load unpacked** (अनपैक्ड लोड करें) चुनें और वह फ़ोल्डर चुनें।
+4. टूलबार में OpenPassword आइकन पर क्लिक करें (पज़ल आइकन से इसे पिन करें) और **Connect** (कनेक्ट करें) दबाएँ। ऐप एक कोड दिखाता है: अगर दोनों जगह वही है, तो ऐप में **Allow** (अनुमति दें) दबाएँ।
+
+बस इतना ही। आइकन दिखाता है कि जिस साइट पर आप हैं उसके लिए आपके पास कितने लॉगिन हैं, या ऐप लॉक होने पर एक ताला 🔒।
+
+### इस्तेमाल करना
+
+- **लॉगिन भरें:** किसी यूज़रनेम, ई-मेल या पासवर्ड फ़ील्ड पर क्लिक करें और उसके अंदर OpenPassword बटन दबाएँ, या <kbd>Alt</kbd>+<kbd>↓</kbd> दबाएँ, फिर अकाउंट चुनें। <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> सबसे अच्छा मिलान तुरंत भर देता है।
+- **टू-फ़ैक्टर कोड:** वन-टाइम-कोड फ़ील्ड में मेनू मौजूदा कोड भरता है; जब आप कोई लॉगिन भरते हैं, तो पेज के माँगने पर कोड भी भर दिया जाता है।
+- **नए अकाउंट:** साइन-अप फ़ॉर्म में मेनू एक मज़बूत पासवर्ड सुझाता है। जब आप नए या बदले हुए पासवर्ड के साथ कोई फ़ॉर्म सबमिट करते हैं, तो OpenPassword पूछता है: **Save** (सेव करें), **Update** (अपडेट करें) या **Save as new** (नए के रूप में सेव करें)।
+- **"Google/Facebook/… से साइन इन करें":** किसी साइट पर इसका इस्तेमाल करने के बाद, OpenPassword इसे याद रखने का सुझाव देता है। अगली बार मेनू *Sign in with Google* दिखाता है और आपके लिए साइट का बटन दबा देता है।
+- **पासकी:** जब कोई साइट पासकी बनाने या इस्तेमाल करने को कहती है, तो OpenPassword उसे आपके वॉल्ट में सेव करने या उससे आपको साइन इन कराने का सुझाव देता है। *Use another method* (दूसरा तरीका इस्तेमाल करें) काम ब्राउज़र को सौंप देता है।
+- **टूलबार पॉपअप:** इस साइट के लॉगिन (भरें, यूज़रनेम, पासवर्ड या 2FA कोड कॉपी करें) और पासवर्ड जनरेटर। कॉपी किए गए सीक्रेट क्लिपबोर्ड से अपने-आप मिटा दिए जाते हैं।
+
+### यह कैसे काम करता है
+
+```
+ web page ──► extension (content script) ──► extension (service worker) ══► OpenPassword app ──► encrypted vault
+                 closed shadow root            Chrome native messaging        on the same PC
+                 trusted clicks only           end-to-end encrypted, paired
+```
+
+- एक्सटेंशन के पास **अपना कोई पासवर्ड नहीं** होता और यह **किसी सर्वर** से बात नहीं करता। यह Chrome native messaging के ज़रिए आपके PC पर मौजूद ऐप से पूछता है, ऐसे चैनल पर जो एंड-टू-एंड एन्क्रिप्टेड है और आपके पुष्टि किए गए कोड से पेयर किया गया है।
+- लॉगिन सिर्फ़ उसी साइट पर सुझाए जाते हैं जिसके वे हैं (वही रजिस्टर करने योग्य डोमेन, `https` लॉगिन कभी `http` पर नहीं)। साइट का पता ब्राउज़र से आता है, कभी पेज से नहीं, और ऐप उसे फिर से जाँचता है।
+- पेज लोड होने पर कुछ भी नहीं भरा जाता: सिर्फ़ आपके क्लिक, शॉर्टकट या पॉपअप के बाद। इसके बटन एक closed shadow root में रहते हैं जिसे पेज न पढ़ सकते हैं, न क्लिक कर सकते हैं।
+- किसी भी ब्राउज़र की पहुँच कभी भी **Settings › Browser extension** में रद्द करें।
+
+विवरण [docs/SECURITY.md](../SECURITY.md) और [PRIVACY.md](../../PRIVACY.md) में हैं।
 
 ## यह क्या करता है
 
@@ -129,7 +174,7 @@ ssh -T git@github.com                       # signed by the key stored in your v
 
 पहली बार खोलने पर OpenPassword आपका वॉल्ट और आपकी **Secret Key** बनाता है। Emergency Kit प्रिंट करें या सेव करें: मास्टर पासवर्ड और Secret Key के बिना कोई भी, यहाँ तक कि आप भी, वॉल्ट नहीं खोल सकता।
 
-**ब्राउज़र एक्सटेंशन:** **Settings › Browser extension** (सेटिंग्स › ब्राउज़र एक्सटेंशन) में *Chrome and Edge integration* चालू करें और *Open folder* (फ़ोल्डर खोलें) दबाएँ। `chrome://extensions` (या `edge://extensions`) पर जाएँ, **Developer mode** (डेवलपर मोड) चालू करें, **Load unpacked** (अनपैक्ड लोड करें) चुनें और वही फ़ोल्डर चुनें। फिर टूलबार में OpenPassword आइकन पर क्लिक करें, **Connect** (कनेक्ट करें) दबाएँ और जाँचें कि कोड ऐप में दिख रहे कोड से मेल खाता है।
+**ब्राउज़र एक्सटेंशन:** देखें [इंस्टॉल करें और कनेक्ट करें](#install-and-connect-it): [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj), या ऐप के साथ आने वाली कॉपी।
 
 इसके लिए WebView2 रनटाइम के साथ Windows 10 या 11 (64-बिट) चाहिए, जो दोनों में पहले से शामिल है। वॉल्ट `%LOCALAPPDATA%\com.cloudbird.openpassword` में रहता है।
 
@@ -171,7 +216,8 @@ npm run release                        # → target\release\bundle\ (NSIS instal
 - [ ] आपके अपने डिवाइसों के बीच क्लाउड फ़ोल्डर के ज़रिए सिंक
 - [ ] सेल्फ़-होस्टेड ज़ीरो-नॉलेज सिंक सर्वर
 - [ ] Android और iOS ऐप
-- [ ] Chrome Web Store और Edge Add-ons में एक्सटेंशन; Firefox
+- [x] Chrome Web Store में एक्सटेंशन (समीक्षा में)
+- [ ] Edge Add-ons और Firefox
 - [ ] macOS और Linux बिल्ड
 - [ ] आपातकालीन एक्सेस
 - [ ] कोड-साइन की गई रिलीज़ और ऑटोमैटिक अपडेट

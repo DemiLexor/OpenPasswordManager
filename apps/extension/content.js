@@ -18,6 +18,9 @@
       saveChanged: (t) => `¿Actualizar la contraseña de «${t}» en OpenPassword?`,
       save: 'Guardar', update: 'Actualizar', notNow: 'Ahora no', saved: 'Guardado en OpenPassword', error: 'No se pudo completar',
       notInstalled: 'Instala OpenPassword y activa la integración con el navegador.', code: 'Código', insecure: 'Sitio sin HTTPS',
+      saveAsNew: 'Guardar como nueva', withProvider: (p) => `Inicia sesión con ${p}`,
+      saveSocial: (site, p) => `¿Guardar en OpenPassword que inicias sesión en ${site} con ${p}?`,
+      socialHint: (p) => `Pulsa el botón «Continuar con ${p}» de la página.`,
     },
     en: {
       fill: 'Fill with OpenPassword', none: 'No saved logins for this site.',
@@ -27,6 +30,9 @@
       saveChanged: (t) => `Update the password of “${t}” in OpenPassword?`,
       save: 'Save', update: 'Update', notNow: 'Not now', saved: 'Saved in OpenPassword', error: 'Could not complete',
       notInstalled: 'Install OpenPassword and enable the browser integration.', code: 'Code', insecure: 'Site without HTTPS',
+      saveAsNew: 'Save as new', withProvider: (p) => `Sign in with ${p}`,
+      saveSocial: (site, p) => `Save in OpenPassword that you sign in to ${site} with ${p}?`,
+      socialHint: (p) => `Use the page's “Continue with ${p}” button.`,
     },
   }[lang];
 
@@ -51,8 +57,18 @@
   const isPassword = (el) => el instanceof HTMLInputElement && el.type === 'password';
   const isOtp = (el) => el instanceof HTMLInputElement && TEXTY.has(el.type) && (
     el.autocomplete === 'one-time-code' || OTP_RE.test(`${el.name} ${el.id} ${el.placeholder} ${el.getAttribute('aria-label') || ''}`)) && !isUsernameHint(el);
+  const USER_NAME_RE = /user|login|e-?mail|correo|usuario|account|identifier|signin|logon|phone/i;
+  const USER_LABEL_RE = /e-?mail|correo|usuario|user ?name|nombre de usuario|log ?in|identifi|cuenta|account|tel[eé]fono o|phone or/i;
+  const SEARCH_RE = /search|buscar|query|^q$|filter|filtro|coupon|cup[oó]n|promo/i;
+  /** Visible text describing a field: its <label>, aria-label(ledby) and placeholder. */
+  function labelText(el) {
+    const by = (el.getAttribute('aria-labelledby') || '').split(/\s+/).filter(Boolean).map((id) => el.getRootNode().getElementById?.(id)?.textContent || '');
+    return [...(el.labels ? [...el.labels].map((l) => l.textContent) : []), el.getAttribute('aria-label') || '', el.placeholder || '', ...by].join(' ').slice(0, 300);
+  }
   function isUsernameHint(el) {
-    return /username|email/.test(el.autocomplete) || el.type === 'email' || /user|login|email|correo|usuario|account/i.test(`${el.name} ${el.id}`);
+    if (el.type === 'search' || el.getAttribute('role') === 'searchbox' || SEARCH_RE.test(`${el.name} ${el.id}`)) return false;
+    return /username|email|webauthn/.test(el.autocomplete) || el.type === 'email' ||
+      USER_NAME_RE.test(`${el.name} ${el.id}`) || USER_LABEL_RE.test(labelText(el));
   }
   const scope = (el) => el.form || el.closest('form, [role=form], [role=dialog], main, body') || document.body;
   const inputs = (root) => [...root.querySelectorAll('input')].filter(isVisible);
@@ -73,8 +89,9 @@
     return { username, passwords };
   }
   const isNewPassword = (el) => isPassword(el) && (el.autocomplete === 'new-password' || inputs(scope(el)).filter(isPassword).length >= 2);
+  // Username / e-mail fields count even alone (first step of a sign-in, password reset).
   const isLoginField = (el) => el instanceof HTMLInputElement && isVisible(el) &&
-    (isPassword(el) || isOtp(el) || (TEXTY.has(el.type) && isUsernameHint(el) && loginFields(el).passwords.length > 0));
+    (isPassword(el) || isOtp(el) || (TEXTY.has(el.type) && isUsernameHint(el)));
 
   function setValue(el, value) {
     if (!el || !isVisible(el)) return;
@@ -117,6 +134,7 @@
     .pw, .pw span { font: 12px/1.5 "Cascadia Mono", Consolas, ui-monospace, monospace; }
     .pw { color: #1d1d1f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
     .pw .dg { color: #0a6cff; } .pw .sy { color: #d1345b; }
+    .av.social { background: #fff; color: #1d1d1f; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
     .gen-av { background: linear-gradient(135deg, #3b8bff, #0a6cff); }
     @media (prefers-color-scheme: dark) {
       .menu, .bar { background: #2c2c2f; color: #f5f5f7; box-shadow: 0 10px 34px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.08); }
@@ -186,11 +204,19 @@
       if (location.protocol === 'http:') menu.append(el('div', 'note', `⚠ ${T.insecure}`));
       for (const l of data.logins) {
         const b = el('button', 'item');
-        const av = el('div', 'av', (`${l.title || ''} ${l.username || ''}`.match(/\p{L}/u)?.[0] || '•').toUpperCase());
+        const av = el('div', l.social ? 'av social' : 'av', (`${l.social || l.title || ''} ${l.username || ''}`.match(/\p{L}/u)?.[0] || '•').toUpperCase());
         const txt = el('div', 'grow');
-        txt.append(el('div', 't', l.title), el('div', 's', l.username || l.vault || ''));
+        txt.append(el('div', 't', l.title), el('div', 's', l.social ? [T.withProvider(l.social), l.username].filter(Boolean).join(' · ') : l.username || l.vault || ''));
         b.append(av, txt);
-        b.addEventListener('click', trusted(() => { closeMenu(); fill(l.id, field); }));
+        b.addEventListener('click', trusted(() => {
+          if (l.social) {
+            if (clickSocial(l.social)) closeMenu();
+            else { txt.lastChild.textContent = T.socialHint(l.social); }
+            return;
+          }
+          closeMenu();
+          fill(l.id, field);
+        }));
         menu.append(b);
       }
       if (!data.logins.length) menu.append(el('div', 'note', T.none));
@@ -289,9 +315,15 @@
   // Messages from the extension (popup click / keyboard shortcut → fill this item).
   chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     if (sender.id !== chrome.runtime.id) return false;
+    if (msg.type === 'fill' && typeof msg.social === 'string') {
+      // A "sign in with …" login: press the page's own button (frames without it stay silent).
+      if (!clickSocial(msg.social)) return false;
+      sendResponse(true);
+      return false;
+    }
     if (msg.type === 'fill') {
       const focused = document.activeElement instanceof HTMLInputElement && isLoginField(document.activeElement) ? document.activeElement : null;
-      const hasFields = focused || [...document.querySelectorAll('input')].some((i) => isVisible(i) && (isPassword(i) || isOtp(i)));
+      const hasFields = focused || [...document.querySelectorAll('input')].some(isLoginField);
       // Frames without login fields stay silent so the frame that has them answers.
       if (!hasFields) return false;
       fill(msg.item, focused).then((ok) => sendResponse(ok));
@@ -313,35 +345,127 @@
 
   // ------------------------------------------------------------ save new passwords
 
-  let lastCandidate = 0;
-  function capture(form) {
-    const pw = inputs(form || document.body).filter(isPassword).find((p) => p.value);
-    if (!pw) {
-      // Username-only step of a two-step sign-in: remember it for the password page.
-      const user = inputs(form || document.body).find((i) => TEXTY.has(i.type) && isUsernameHint(i) && !isOtp(i) && i.value.trim());
-      if (user && !inputs(form || document.body).some(isPassword)) send({ type: 'username-step', username: user.value.trim() });
-      return;
+  const SUBMIT_RE = /log.?in|log.?on|sign.?in|sign.?up|iniciar|inicia|entrar|ingres|acceder|continu|submit|next|siguiente|guardar|save|register|registr|crear|create|join|[uú]nete|unirse|get.?started|comenzar|empezar|enviar|send|confirm|aceptar|accept|done|listo|finish|terminar|update|actualizar|change|cambiar|reset|restablecer/i;
+
+  /** What the user typed in the form around `root`: a login, or just a username step. */
+  function snapshot(root) {
+    const all = inputs(root || document.body);
+    const pws = all.filter((p) => isPassword(p) && p.value);
+    if (!pws.length) {
+      const user = all.find((i) => TEXTY.has(i.type) && isUsernameHint(i) && !isOtp(i) && i.value.trim());
+      return user && !all.some(isPassword) ? { usernameOnly: user.value.trim() } : null;
     }
-    if (Date.now() - lastCandidate < 2000) return;
     // Sign-up / change forms: the new password is the last filled one.
-    const filled = inputs(scope(pw)).filter((p) => isPassword(p) && p.value);
-    const password = (filled.length >= 2 ? filled[filled.length - 1] : pw).value;
-    const { username } = loginFields(pw);
-    lastCandidate = Date.now();
-    send({ type: 'candidate', username: username?.value?.trim() || '', password });
+    const filled = inputs(scope(pws[0])).filter((p) => isPassword(p) && p.value);
+    const password = (filled.length >= 2 ? filled[filled.length - 1] : pws[0]).value;
+    const { username } = loginFields(pws[0]);
+    return { username: username?.value?.trim() || '', password, field: pws[0] };
   }
-  // Only real user actions count, so a page can't trigger save prompts by itself.
-  document.addEventListener('submit', (e) => { if (e.isTrusted && e.target instanceof HTMLFormElement) capture(e.target); }, true);
-  document.addEventListener('click', (e) => {
-    if (!e.isTrusted) return;
-    const b = e.target instanceof Element && e.target.closest('button, input[type=submit], [role=button]');
-    if (b && /log.?in|sign.?in|iniciar|entrar|acceder|continu|submit|next|siguiente|guardar|save|register|registr|crear/i.test(`${b.textContent} ${b.value || ''} ${b.id} ${b.className}`)) {
-      capture(b.closest('form') || scope(b));
+
+  const sent = new Set();
+  function commit(snap) {
+    if (!snap) return;
+    if (snap.usernameOnly) { send({ type: 'username-step', username: snap.usernameOnly }); return; }
+    if (snap.password.length > 1024) return;
+    const key = `${snap.username}\n${snap.password}`;
+    if (sent.has(key)) return;
+    sent.add(key);
+    send({ type: 'candidate', username: snap.username, password: snap.password });
+  }
+
+  // Snapshot taken at the user's last submit-like action. Sites that sign in with
+  // JavaScript (no form submit, buttons with any text) are caught when the form goes away
+  // or the page is left shortly after that action.
+  let armed = null;
+  function arm(root, now) {
+    const snap = snapshot(root);
+    if (!snap) return;
+    if (now) { commit(snap); return; }
+    if (snap.usernameOnly) return;
+    armed = { snap, at: Date.now() };
+    for (const ms of [800, 2000, 4500]) {
+      setTimeout(() => {
+        if (armed?.snap === snap && !isVisible(snap.field)) { commit(snap); armed = null; }
+      }, ms);
     }
+  }
+
+  // Only real user actions count, so a page can't trigger save prompts by itself.
+  document.addEventListener('submit', (e) => { if (e.isTrusted && e.target instanceof HTMLFormElement) arm(e.target, true); }, true);
+  document.addEventListener('click', (e) => {
+    if (!e.isTrusted || e.composedPath().includes(host)) return;
+    const t = e.composedPath()[0];
+    const b = t instanceof Element && t.closest('button, input[type=submit], input[type=button], [role=button], a');
+    if (!b) return;
+    const root = b.closest('form') || scope(b);
+    const label = `${b.textContent} ${b.value || ''} ${b.id} ${typeof b.className === 'string' ? b.className : ''} ${b.getAttribute('aria-label') || ''}`;
+    arm(root, b.type === 'submit' || SUBMIT_RE.test(label));
+    const provider = socialProvider(b);
+    if (provider) socialClicked(provider, b);
   }, true);
   document.addEventListener('keydown', (e) => {
-    if (e.isTrusted && e.key === 'Enter' && e.target instanceof HTMLInputElement && e.target.value && (isPassword(e.target) || isUsernameHint(e.target))) capture(scope(e.target));
+    const t = e.composedPath()[0];
+    if (e.isTrusted && e.key === 'Enter' && t instanceof HTMLInputElement && t.value && (isPassword(t) || isUsernameHint(t))) arm(scope(t), true);
   }, true);
+  addEventListener('pagehide', () => {
+    if (armed && Date.now() - armed.at < 10000) commit(armed.snap);
+  });
+
+  // ------------------------------------------------------------ "sign in with Google/…"
+
+  const PROVIDERS = [
+    ['Google', /google/i], ['Facebook', /facebook/i], ['Apple', /\bapple\b/i], ['Microsoft', /microsoft|outlook\.com|\blive\.com/i],
+    ['GitHub', /github/i], ['X', /twitter|\bx\.com\b|(with|con) x\b/i], ['Discord', /discord/i], ['LinkedIn', /linkedin/i],
+    ['Amazon', /amazon/i], ['Steam', /steam/i], ['Twitch', /twitch/i], ['Epic Games', /epic ?games/i], ['PlayStation', /playstation|\bpsn\b/i],
+    ['Xbox', /xbox/i], ['Yahoo', /yahoo/i], ['GitLab', /gitlab/i], ['Slack', /slack/i],
+  ];
+  const SOCIAL_VERB = /continu|sign|log|iniciar|inicia|entrar|ingres|acceder|registr|conect|connect|with\b|\bcon\b|via|using|usar|auth|sso/i;
+  const SOCIAL_META = /social|oauth|sso|provider|connect|login|signin|sign-in|auth|idp/i;
+  const OAUTH_HREF = /accounts\.google\.com|facebook\.com\/.*(oauth|login)|appleid\.apple\.com|login\.(microsoftonline|live)\.com|github\.com\/login|discord\.com\/(api\/)?oauth2|(twitter|x)\.com\/(i\/)?oauth|linkedin\.com\/oauth|amazon\.com\/ap\/oa|steamcommunity\.com\/openid|id\.twitch\.tv|epicgames\.com\/id|gitlab\.com\/oauth|slack\.com\/(openid|oauth)/i;
+
+  /** Identity provider behind a "Continue with …" button, or null. */
+  function socialProvider(el) {
+    const b = el.closest('button, a, [role=button], [role=link], [data-provider]');
+    if (!b) return null;
+    const alt = [...b.querySelectorAll('img[alt], svg title')].map((i) => i.alt || i.textContent || '').join(' ');
+    const text = `${b.innerText || ''} ${b.getAttribute('aria-label') || ''} ${b.title || ''} ${alt}`.replace(/\s+/g, ' ').trim().slice(0, 200);
+    const href = b.getAttribute('href') || b.getAttribute('formaction') || '';
+    const meta = `${b.id} ${typeof b.className === 'string' ? b.className : ''} ${b.getAttribute('data-provider') || ''} ${b.name || ''} ${b.value || ''} ${href}`.slice(0, 500);
+    if (text.length > 80) return null; // a paragraph, not a button
+    for (const [name, re] of PROVIDERS) {
+      if (re.test(href) && OAUTH_HREF.test(href)) return name;
+      if (re.test(text) && (SOCIAL_VERB.test(text) || text.length <= 16)) return name;
+      if (re.test(meta) && SOCIAL_META.test(meta)) return name;
+    }
+    return null;
+  }
+
+  // After a social click: tell the worker, and report when the button goes away (the
+  // site signed the user in without leaving the page, e.g. Google's FedCM prompt).
+  let socialWatch = null;
+  function socialClicked(provider, button) {
+    send({ type: 'social-click', provider });
+    clearInterval(socialWatch);
+    let n = 0;
+    socialWatch = setInterval(() => {
+      if (++n > 90) { clearInterval(socialWatch); return; }
+      if (!button.isConnected || !shown(button)) { clearInterval(socialWatch); send({ type: 'social-done' }); }
+    }, 1000);
+  }
+  function shown(el) {
+    const r = el.getBoundingClientRect();
+    if (r.width < 4 || r.height < 4) return false;
+    const st = getComputedStyle(el);
+    return st.visibility !== 'hidden' && st.display !== 'none' && Number(st.opacity) > 0.1;
+  }
+  /** Clicks this page's "Continue with `provider`" button. */
+  function clickSocial(provider) {
+    const b = [...document.querySelectorAll('button, a, [role=button], [role=link], [data-provider]')]
+      .find((el) => shown(el) && socialProvider(el) === provider);
+    if (!b) return false;
+    b.click();
+    return true;
+  }
 
   async function showSaveBar() {
     const r = await send({ type: 'pending-save' });
@@ -352,19 +476,28 @@
     const head = el('div', 'head bar-head');
     head.append(el('div', 'logo'), document.createTextNode('OpenPassword'));
     bar.append(head);
-    const p = el('p', null, r.data.status === 'changed' ? T.saveChanged(r.data.title) : T.saveNew(r.data.username));
+    const d = r.data;
+    const p = el('p', null, d.kind === 'social' ? T.saveSocial(d.site, d.provider) : d.status === 'changed' ? T.saveChanged(d.title) : T.saveNew(d.username));
     const row = el('div', 'row');
     const no = el('button', 'b', T.notNow);
-    const yes = el('button', 'b p', r.data.status === 'changed' ? T.update : T.save);
-    no.addEventListener('click', trusted(() => { bar.remove(); send({ type: 'save-decision', save: false }); }));
-    yes.addEventListener('click', trusted(async () => {
-      yes.disabled = true;
-      const res = await send({ type: 'save-decision', save: true });
+    const decide = (extra) => trusted(async (e) => {
+      for (const b of row.querySelectorAll('button')) b.disabled = true;
+      const res = await send({ type: 'save-decision', save: true, ...extra });
       p.textContent = res?.ok ? `✓ ${T.saved}` : T.error;
       row.remove();
       setTimeout(() => bar.remove(), 1800);
-    }));
-    row.append(no, yes);
+    });
+    const yes = el('button', 'b p', d.status === 'changed' ? T.update : T.save);
+    no.addEventListener('click', trusted(() => { bar.remove(); send({ type: 'save-decision', save: false }); }));
+    yes.addEventListener('click', decide({}));
+    if (d.status === 'changed') {
+      // Same username, new password: replace it, or keep both (another account).
+      const asNew = el('button', 'b', T.saveAsNew);
+      asNew.addEventListener('click', decide({ asNew: true }));
+      row.append(asNew);
+    }
+    row.prepend(no);
+    row.append(yes);
     bar.append(p, row);
     root.appendChild(bar);
     setTimeout(() => bar.isConnected && bar.remove(), 60000);
