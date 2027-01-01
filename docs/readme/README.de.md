@@ -104,7 +104,6 @@ Die OpenPassword-Erweiterung füllt deine Logins, Passkeys und Einmalcodes in **
 1. Installiere die [OpenPassword-App](https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe) und erstelle deinen Tresor.
 2. Öffne in der App **Settings › Browser extension** (Einstellungen › Browser-Erweiterung) und aktiviere **Chrome and Edge integration** (Chrome- und Edge-Integration).
 3. Füge die Erweiterung aus dem **[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)** hinzu. Edge und Brave können sie ebenfalls von dort installieren.
-   Bis Google die Prüfung abgeschlossen hat, nutze die Kopie, die mit der App kommt: Klicke auf derselben Einstellungsseite auf **Open folder** (Ordner öffnen), rufe `chrome://extensions` auf, aktiviere den **Entwicklermodus**, wähle **Entpackte Erweiterung laden** und dann diesen Ordner.
 4. Klicke auf das OpenPassword-Symbol in der Symbolleiste (anheften kannst du es über das Puzzle-Symbol) und dann auf **Connect** (Verbinden). Die App zeigt einen Code: Wenn er auf beiden Seiten gleich ist, klicke in der App auf **Allow** (Zulassen).
 
 Das war's. Das Symbol zeigt, wie viele Logins du für die aktuelle Website hast, oder ein Schloss 🔒, solange die App gesperrt ist.
@@ -174,7 +173,7 @@ Das gesamte Design, einschließlich dessen, wovor OpenPassword dich nicht schüt
 
 Beim ersten Öffnen erstellt OpenPassword deinen Tresor und deinen **Secret Key**. Drucke oder speichere das Emergency Kit: Ohne Master-Passwort und Secret Key kann niemand, nicht einmal du, den Tresor öffnen.
 
-**Browser-Erweiterung:** siehe [Installieren und verbinden](#install-and-connect-it): [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj) oder die Kopie, die mit der App kommt.
+**Browser-Erweiterung:** siehe [Installieren und verbinden](#install-and-connect-it): [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj).
 
 Benötigt wird Windows 10 oder 11 (64 Bit) mit der WebView2-Laufzeit, die beide bereits mitbringen. Der Tresor liegt in `%LOCALAPPDATA%\com.cloudbird.openpassword`.
 

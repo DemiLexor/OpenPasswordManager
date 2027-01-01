@@ -104,7 +104,6 @@ OpenPassword 擴充功能可在 **Chrome、Edge、Brave** 及其他 Chromium 瀏
 1. 安裝 [OpenPassword 應用程式](https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe)並建立你的保險庫。
 2. 在應用程式中開啟 **Settings › Browser extension**（設定 › 瀏覽器擴充功能），並開啟 **Chrome and Edge integration**（Chrome 與 Edge 整合）。
 3. 從 **[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)** 加入擴充功能。Edge 和 Brave 也能從那裡安裝。
-   在 Google 完成審查之前，請使用應用程式隨附的副本：在同一個設定頁面中按下 **Open folder**（開啟資料夾），前往 `chrome://extensions`，開啟**開發人員模式**，選擇**載入未封裝項目**並選取該資料夾。
 4. 點選工具列上的 OpenPassword 圖示（可用拼圖圖示將它釘選），然後按下 **Connect**（連線）。應用程式會顯示一組代碼：如果兩邊相同，請在應用程式中按下 **Allow**（允許）。
 
 就這樣。圖示會顯示你在目前網站有幾筆登入資訊；應用程式鎖定時則顯示鎖頭 🔒。
@@ -174,7 +173,7 @@ ssh -T git@github.com                       # signed by the key stored in your v
 
 第一次開啟時，OpenPassword 會建立你的保險庫和 **Secret Key**。請列印或儲存 Emergency Kit：沒有主密碼和 Secret Key，任何人（包括你自己）都無法開啟保險庫。
 
-**瀏覽器擴充功能：** 請見[安裝並連線](#install-and-connect-it)：可從 [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj) 安裝，或使用應用程式隨附的副本。
+**瀏覽器擴充功能：** 請見[安裝並連線](#install-and-connect-it)：可從 [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj) 安裝。
 
 需要 Windows 10 或 11（64 位元）及 WebView2 執行階段，兩者皆已內建。保險庫位於 `%LOCALAPPDATA%\com.cloudbird.openpassword`。
 

@@ -193,7 +193,6 @@ export interface BrowserPairing {
 export interface BrowserStatus {
   enabled: boolean;
   pairings: BrowserPairing[];
-  extensionDir: string | null;
 }
 
 export interface ImportPreview {

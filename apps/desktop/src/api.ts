@@ -112,7 +112,7 @@ export const api = {
   browserStatus: () => invoke<BrowserStatus>('browser_status'),
   browserPairRespond: (requestId: string, approve: boolean) => invoke<void>('browser_pair_respond', { requestId, approve }),
   browserRevoke: (id: string) => invoke<void>('browser_revoke', { id }),
-  browserOpenExtensionDir: () => invoke<void>('browser_open_extension_dir'),
+  browserOpenStore: () => invoke<void>('browser_open_store'),
 };
 
 export function errorMessage(e: unknown): string {

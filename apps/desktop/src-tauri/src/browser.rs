@@ -22,7 +22,7 @@
 use std::collections::{HashMap, VecDeque};
 use std::io::{Read, Write};
 use std::net::{TcpListener, TcpStream};
-use std::path::{Path, PathBuf};
+use std::path::Path;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc;
 use std::sync::{Arc, Mutex};
@@ -46,9 +46,8 @@ use zeroize::Zeroizing;
 use crate::{AppState, CmdResult, VaultState, err, visible_vaults};
 
 pub(crate) const HOST_NAME: &str = "com.cloudbird.openpassword";
-/// Extension ids allowed to start the native host (unpacked build; store ids get added here).
-/// Extension ids allowed to use the native-messaging host: the unpacked copy installed
-/// with the app (fixed by the manifest "key") and the Chrome Web Store item.
+/// Extension ids allowed to use the native-messaging host: the Chrome Web Store item and the
+/// unpacked development copy in `apps/extension` (fixed by the manifest "key").
 pub(crate) const EXTENSION_IDS: &[&str] = &["bekndldolhppfhfameahedbnpcooaiaj", "gdfhhgijdnbjbjgjjidbamhiehiedhnj"];
 pub(crate) const ENDPOINT_FILE: &str = "browser-endpoint.json";
 const HOST_MANIFEST: &str = "browser-host.json";
@@ -837,26 +836,14 @@ pub(crate) struct PairingInfo {
 pub(crate) struct BrowserStatus {
     enabled: bool,
     pairings: Vec<PairingInfo>,
-    extension_dir: Option<PathBuf>,
-}
-
-pub(crate) fn extension_dir(app: &AppHandle) -> Option<PathBuf> {
-    use tauri::Manager;
-    let bundled = app.path().resource_dir().ok().map(|d| d.join("extension"));
-    let dev = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../extension");
-    let dir = bundled.filter(|d| d.join("manifest.json").exists()).or_else(|| dev.join("manifest.json").exists().then(|| dev.canonicalize().unwrap_or(dev)))?;
-    // Chrome's "Load unpacked" picker does not accept verbatim (\\?\) paths.
-    let s = dir.to_string_lossy();
-    Some(s.strip_prefix(r"\\?\").map(PathBuf::from).unwrap_or_else(|| dir.clone()))
 }
 
 #[tauri::command]
-pub(crate) fn browser_status(app: AppHandle, state: State<'_, AppState>) -> CmdResult<BrowserStatus> {
+pub(crate) fn browser_status(state: State<'_, AppState>) -> CmdResult<BrowserStatus> {
     let list = load_pairings(&state).map_err(|c| err(c, c))?;
     Ok(BrowserStatus {
         enabled: state.browser.enabled.load(Ordering::SeqCst),
         pairings: list.iter().map(|p| PairingInfo { id: p.id.clone(), name: p.name.clone(), created_at: p.created_at, last_used: p.last_used }).collect(),
-        extension_dir: extension_dir(&app),
     })
 }
 
@@ -874,11 +861,14 @@ pub(crate) fn browser_revoke(state: State<'_, AppState>, id: String) -> CmdResul
     save_pairings(&state, &list).map_err(|c| err(c, c))
 }
 
+/// The extension's Chrome Web Store page (Edge and Brave install from it too).
+pub(crate) const STORE_URL: &str = "https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj";
+
+/// Opens the store page in the default browser. The URL is fixed: the webview can't pass one.
 #[tauri::command]
-pub(crate) fn browser_open_extension_dir(app: AppHandle) -> CmdResult<()> {
-    let dir = extension_dir(&app).ok_or_else(|| err("not_found", "extension folder not found"))?;
+pub(crate) fn browser_open_store() -> CmdResult<()> {
     #[cfg(windows)]
-    std::process::Command::new("explorer.exe").arg(dir).spawn().map_err(|e| err("internal", e.to_string()))?;
+    std::process::Command::new("explorer.exe").arg(STORE_URL).spawn().map_err(|e| err("internal", e.to_string()))?;
     Ok(())
 }
 

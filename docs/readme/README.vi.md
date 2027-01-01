@@ -104,7 +104,6 @@ Tiện ích OpenPassword điền thông tin đăng nhập, passkey và mã dùng
 1. Cài [ứng dụng OpenPassword](https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe) và tạo kho của bạn.
 2. Trong ứng dụng, mở **Settings › Browser extension** (Cài đặt › Tiện ích trình duyệt) và bật **Chrome and Edge integration** (Tích hợp Chrome và Edge).
 3. Thêm tiện ích từ **[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)**. Edge và Brave cũng có thể cài đặt từ đó.
-   Cho đến khi Google xét duyệt xong, hãy dùng bản đi kèm ứng dụng: nhấn **Open folder** (Mở thư mục) ngay trên trang cài đặt đó, truy cập `chrome://extensions`, bật **Chế độ dành cho nhà phát triển**, chọn **Tải tiện ích đã giải nén** và chọn thư mục đó.
 4. Nhấp vào biểu tượng OpenPassword trên thanh công cụ (ghim nó bằng biểu tượng mảnh ghép) và nhấn **Connect** (Kết nối). Ứng dụng hiển thị một mã: nếu mã giống nhau ở cả hai bên, hãy nhấn **Allow** (Cho phép) trong ứng dụng.
 
 Vậy là xong. Biểu tượng cho biết bạn có bao nhiêu thông tin đăng nhập cho trang đang mở, hoặc hiện ổ khóa 🔒 khi ứng dụng đang khóa.
@@ -174,7 +173,7 @@ Toàn bộ thiết kế, bao gồm cả những gì OpenPassword không thể b�
 
 Lần đầu mở, OpenPassword sẽ tạo kho và **Secret Key** của bạn. Hãy in hoặc lưu Emergency Kit: thiếu mật khẩu chính và Secret Key thì không ai, kể cả bạn, có thể mở được kho.
 
-**Tiện ích trình duyệt:** xem [Cài đặt và kết nối](#install-and-connect-it): [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj), hoặc bản đi kèm ứng dụng.
+**Tiện ích trình duyệt:** xem [Cài đặt và kết nối](#install-and-connect-it): [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj).
 
 Yêu cầu Windows 10 hoặc 11 (64 bit) có WebView2 runtime, vốn đã có sẵn trên cả hai. Kho được lưu tại `%LOCALAPPDATA%\com.cloudbird.openpassword`.
 

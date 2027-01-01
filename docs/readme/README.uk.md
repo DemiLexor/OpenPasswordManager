@@ -104,7 +104,6 @@
 1. Встановіть [застосунок OpenPassword](https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe) і створіть сховище.
 2. У застосунку відкрийте **Settings › Browser extension** (Налаштування › Розширення для браузера) й увімкніть **Chrome and Edge integration** (інтеграція з Chrome і Edge).
 3. Додайте розширення з **[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)**. Edge і Brave також можуть установити його звідти.
-   Доки Google не завершить перевірку, використовуйте копію, що постачається разом із застосунком: натисніть **Open folder** (Відкрити папку) на тій самій сторінці налаштувань, перейдіть на `chrome://extensions`, увімкніть **Режим розробника**, виберіть **Завантажити розпаковане розширення** і вкажіть цю папку.
 4. Клацніть значок OpenPassword на панелі інструментів (закріпіть його через значок пазла) і натисніть **Connect** (Підключити). Застосунок покаже код: якщо він однаковий в обох місцях, натисніть **Allow** (Дозволити) в застосунку.
 
 Готово. Значок показує, скільки у вас логінів для відкритого сайту, або замок 🔒, доки застосунок заблоковано.
@@ -174,7 +173,7 @@ ssh -T git@github.com                       # signed by the key stored in your v
 
 Під час першого запуску OpenPassword створює ваше сховище та ваш **Secret Key**. Роздрукуйте або збережіть Emergency Kit: без головного пароля й Secret Key ніхто, навіть ви, не зможе відкрити сховище.
 
-**Розширення для браузера:** див. [Встановлення та підключення](#install-and-connect-it): [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj) або копія, що постачається разом із застосунком.
+**Розширення для браузера:** див. [Встановлення та підключення](#install-and-connect-it): [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj).
 
 Потрібна Windows 10 або 11 (64-біт) із середовищем виконання WebView2, яке вже входить до обох систем. Сховище розташоване в `%LOCALAPPDATA%\com.cloudbird.openpassword`.
 

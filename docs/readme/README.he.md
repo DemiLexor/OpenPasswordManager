@@ -106,7 +106,6 @@
 1. התקן את [אפליקציית OpenPassword](https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe) וצור את הכספת שלך.
 2. באפליקציה, פתח את **Settings › Browser extension** (הגדרות › תוסף דפדפן) והפעל את **Chrome and Edge integration** (שילוב עם Chrome ו־Edge).
 3. הוסף את התוסף מ־**[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)**. גם Edge ו־Brave יכולים להתקין אותו משם.
-   עד ש־Google תסיים לבדוק אותו, השתמש בעותק שמגיע עם האפליקציה: לחץ על **Open folder** (פתיחת תיקייה) באותו דף הגדרות, עבור אל `chrome://extensions`, הפעל את **מצב מפתח**, בחר **טעינת פריט לא ארוז** ובחר בתיקייה.
 4. לחץ על סמל OpenPassword בסרגל הכלים (הצמד אותו דרך סמל פיסת הפאזל) ולחץ על **Connect** (התחברות). האפליקציה מציגה קוד: אם הוא זהה בשניהם, לחץ על **Allow** (אישור) באפליקציה.
 
 זהו. הסמל מציג כמה פרטי התחברות יש לך לאתר שבו אתה נמצא, או מנעול 🔒 כשהאפליקציה נעולה.
@@ -188,7 +187,7 @@ ssh -T git@github.com                       # signed by the key stored in your v
 
 בפעם הראשונה שתפתח אותו, OpenPassword ייצור את הכספת שלך ואת ה־**Secret Key** שלך. הדפס או שמור את ה־Emergency Kit: בלי הסיסמה הראשית וה־Secret Key אף אחד, אפילו לא אתה, יכול לפתוח את הכספת.
 
-**תוסף הדפדפן:** ראה [התקנה וחיבור](#install-and-connect-it): מ־[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj), או העותק שמגיע עם האפליקציה.
+**תוסף הדפדפן:** ראה [התקנה וחיבור](#install-and-connect-it): מ־[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj).
 
 נדרש Windows 10 או 11 (‏64 ביט) עם סביבת הריצה WebView2, שכבר כלולה בשניהם. הכספת נשמרת ב־`%LOCALAPPDATA%\com.cloudbird.openpassword`.
 

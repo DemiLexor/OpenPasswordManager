@@ -106,7 +106,6 @@
 1. ثبّت [تطبيق OpenPassword](https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe) وأنشئ خزنتك.
 2. في التطبيق، افتح **Settings › Browser extension** (الإعدادات › إضافة المتصفح) وفعّل **Chrome and Edge integration** (التكامل مع Chrome وEdge).
 3. أضف الإضافة من **[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)**. ويمكن لـ Edge وBrave تثبيتها من هناك أيضًا.
-   وإلى أن تنتهي Google من مراجعتها، استخدم النسخة المرفقة بالتطبيق: اضغط **Open folder** (فتح المجلد) في صفحة الإعدادات نفسها، وانتقل إلى `chrome://extensions`، وفعّل **وضع مطوّر البرامج**، واختر **تحميل إضافة غير مضغوطة** وحدّد ذلك المجلد.
 4. انقر أيقونة OpenPassword في شريط الأدوات (ثبّتها عبر أيقونة قطعة الأحجية) واضغط **Connect** (اتصال). يعرض التطبيق رمزًا: إذا كان هو نفسه في الجهتين، فاضغط **Allow** (سماح) في التطبيق.
 
 هذا كل شيء. تعرض الأيقونة عدد بيانات تسجيل الدخول التي لديك للموقع الذي تتصفحه، أو قفلًا 🔒 عندما يكون التطبيق مقفلًا.
@@ -188,7 +187,7 @@ ssh -T git@github.com                       # signed by the key stored in your v
 
 في المرة الأولى التي تفتحه فيها، ينشئ OpenPassword خزنتك و**Secret Key** الخاص بك. اطبع Emergency Kit أو احفظها: فبدون كلمة المرور الرئيسية وSecret Key لا يستطيع أحد، ولا حتى أنت، فتح الخزنة.
 
-**إضافة المتصفح:** راجع [التثبيت والربط](#install-and-connect-it): من [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)، أو النسخة المرفقة بالتطبيق.
+**إضافة المتصفح:** راجع [التثبيت والربط](#install-and-connect-it): من [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj).
 
 يتطلب Windows 10 أو 11 (64 بت) مع وقت تشغيل WebView2، وكلاهما يتضمنه مسبقًا. تُحفظ الخزنة في `%LOCALAPPDATA%\com.cloudbird.openpassword`.
 

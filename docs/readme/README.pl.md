@@ -104,7 +104,6 @@ Rozszerzenie OpenPassword wypełnia Twoje dane logowania, klucze dostępu i kody
 1. Zainstaluj [aplikację OpenPassword](https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe) i utwórz sejf.
 2. W aplikacji otwórz **Settings › Browser extension** (Ustawienia › Rozszerzenie przeglądarki) i włącz **Chrome and Edge integration** (integracja z Chrome i Edge).
 3. Dodaj rozszerzenie z **[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)**. Edge i Brave również mogą je stamtąd zainstalować.
-   Dopóki Google nie zakończy weryfikacji, użyj kopii dołączonej do aplikacji: naciśnij **Open folder** (Otwórz folder) na tej samej stronie ustawień, przejdź do `chrome://extensions`, włącz **Tryb dewelopera**, wybierz **Załaduj rozpakowane** i wskaż ten folder.
 4. Kliknij ikonę OpenPassword na pasku narzędzi (przypnij ją ikoną puzzla) i naciśnij **Connect** (Połącz). Aplikacja pokaże kod: jeśli jest taki sam w obu miejscach, naciśnij **Allow** (Zezwól) w aplikacji.
 
 To wszystko. Ikona pokazuje, ile masz danych logowania do bieżącej strony, albo kłódkę 🔒, gdy aplikacja jest zablokowana.
@@ -174,7 +173,7 @@ Cały projekt, łącznie z tym, przed czym OpenPassword nie może Cię ochronić
 
 Przy pierwszym uruchomieniu OpenPassword tworzy Twój sejf i Twój **Secret Key**. Wydrukuj lub zapisz Emergency Kit: bez hasła głównego i Secret Key nikt, nawet Ty, nie otworzy sejfu.
 
-**Rozszerzenie przeglądarki:** zobacz [Instalacja i połączenie](#install-and-connect-it): [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj) lub kopia dołączona do aplikacji.
+**Rozszerzenie przeglądarki:** zobacz [Instalacja i połączenie](#install-and-connect-it): [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj).
 
 Wymaga systemu Windows 10 lub 11 (64-bitowego) ze środowiskiem uruchomieniowym WebView2, które oba systemy już zawierają. Sejf znajduje się w `%LOCALAPPDATA%\com.cloudbird.openpassword`.
 

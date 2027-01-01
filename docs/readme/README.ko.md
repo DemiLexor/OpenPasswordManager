@@ -104,7 +104,6 @@ OpenPassword 확장 프로그램은 **Chrome, Edge, Brave** 및 기타 Chromium 
 1. [OpenPassword 앱](https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe)을 설치하고 보관함을 만드세요.
 2. 앱에서 **Settings › Browser extension**(설정 › 브라우저 확장 프로그램)을 열고 **Chrome and Edge integration**(Chrome 및 Edge 연동)을 켜세요.
 3. **[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)**에서 확장 프로그램을 추가하세요. Edge와 Brave에서도 그곳에서 설치할 수 있습니다.
-   Google의 심사가 끝나기 전까지는 앱에 포함된 사본을 사용하세요. 같은 설정 페이지에서 **Open folder**(폴더 열기)를 누르고, `chrome://extensions`로 이동해 **개발자 모드**를 켠 뒤, **압축해제된 확장 프로그램을 로드합니다**를 선택하고 그 폴더를 고르세요.
 4. 도구 모음의 OpenPassword 아이콘을 클릭하고(퍼즐 아이콘으로 고정할 수 있습니다) **Connect**(연결)를 누르세요. 앱에 코드가 표시됩니다. 양쪽 코드가 같으면 앱에서 **Allow**(허용)를 누르세요.
 
 이것으로 끝입니다. 아이콘에는 현재 사이트에 저장된 로그인 수가 표시되고, 앱이 잠겨 있는 동안에는 자물쇠 🔒가 표시됩니다.
@@ -174,7 +173,7 @@ OpenPassword가 막을 수 없는 부분까지 포함한 전체 설계는 [docs/
 
 처음 실행하면 OpenPassword가 보관함과 **Secret Key**를 만듭니다. Emergency Kit를 인쇄하거나 저장하세요. 마스터 비밀번호와 Secret Key가 없으면 누구도, 심지어 나 자신도 보관함을 열 수 없습니다.
 
-**브라우저 확장 프로그램:** [설치 및 연결](#install-and-connect-it)을 참고하세요. [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)에서 설치하거나 앱에 포함된 사본을 사용할 수 있습니다.
+**브라우저 확장 프로그램:** [설치 및 연결](#install-and-connect-it)을 참고하세요. [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)에서 설치할 수 있습니다.
 
 WebView2 런타임이 있는 Windows 10 또는 11(64비트)이 필요하며, 두 버전 모두 이미 포함하고 있습니다. 보관함은 `%LOCALAPPDATA%\com.cloudbird.openpassword`에 저장됩니다.
 

@@ -104,7 +104,6 @@ La extensión de OpenPassword rellena tus inicios de sesión, llaves de acceso (
 1. Instala la [app de OpenPassword](https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe) y crea tu bóveda.
 2. En la app, abre **Ajustes › Extensión del navegador** y activa **Integración con Chrome y Edge**.
 3. Agrega la extensión desde la **[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)**. Edge y Brave también pueden instalarla desde ahí.
-   Mientras Google termina de revisarla, usa la copia que viene con la app: pulsa **Abrir carpeta** en esa misma página de ajustes, ve a `chrome://extensions`, activa el **Modo de desarrollador**, elige **Cargar descomprimida** y selecciona la carpeta.
 4. Haz clic en el ícono de OpenPassword en la barra (fíjalo con el ícono de la pieza de rompecabezas) y pulsa **Conectar**. La app muestra un código: si es el mismo en los dos, pulsa **Permitir** en la app.
 
 Listo. El ícono muestra cuántas cuentas tienes para el sitio en el que estás, o un candado 🔒 mientras la app está bloqueada.
@@ -174,7 +173,7 @@ Todo el diseño, incluido aquello de lo que OpenPassword no puede protegerte, es
 
 La primera vez que lo abres, OpenPassword crea tu bóveda y tu **Secret Key**. Imprime o guarda el Emergency Kit: sin la contraseña maestra y la Secret Key nadie, ni siquiera tú, puede abrir la bóveda.
 
-**Extensión del navegador:** consulta [Instalarla y conectarla](#install-and-connect-it): [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj), o la copia que viene con la app.
+**Extensión del navegador:** consulta [Instalarla y conectarla](#install-and-connect-it): [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj).
 
 Necesita Windows 10 u 11 (64 bits) con el entorno de ejecución WebView2, que ambos ya incluyen. La bóveda se guarda en `%LOCALAPPDATA%\com.cloudbird.openpassword`.
 

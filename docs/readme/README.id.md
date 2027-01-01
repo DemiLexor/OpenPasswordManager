@@ -104,7 +104,6 @@ Ekstensi OpenPassword mengisi login, passkey, dan kode sekali pakai Anda di **Ch
 1. Pasang [aplikasi OpenPassword](https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe) dan buat brankas Anda.
 2. Di aplikasi, buka **Settings › Browser extension** (Pengaturan › Ekstensi browser) lalu aktifkan **Chrome and Edge integration** (Integrasi Chrome dan Edge).
 3. Tambahkan ekstensi dari **[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)**. Edge dan Brave juga bisa memasangnya dari sana.
-   Sampai Google selesai meninjaunya, gunakan salinan yang disertakan bersama aplikasi: tekan **Open folder** (Buka folder) di halaman pengaturan yang sama, buka `chrome://extensions`, aktifkan **Mode developer**, pilih **Muat yang belum dibuka** lalu pilih folder tersebut.
 4. Klik ikon OpenPassword di bilah alat (sematkan dengan ikon puzzle) lalu tekan **Connect** (Hubungkan). Aplikasi menampilkan sebuah kode: jika kodenya sama di keduanya, tekan **Allow** (Izinkan) di aplikasi.
 
 Selesai. Ikon menampilkan berapa banyak login yang Anda miliki untuk situs yang sedang dibuka, atau gembok 🔒 saat aplikasi terkunci.
@@ -174,7 +173,7 @@ Seluruh desainnya, termasuk hal-hal yang tidak dapat dilindungi oleh OpenPasswor
 
 Saat pertama kali dibuka, OpenPassword membuat brankas dan **Secret Key** Anda. Cetak atau simpan Emergency Kit: tanpa kata sandi utama dan Secret Key, tidak ada seorang pun, bahkan Anda sendiri, yang bisa membuka brankas.
 
-**Ekstensi browser:** lihat [Memasang dan menghubungkannya](#install-and-connect-it): [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj), atau salinan yang disertakan bersama aplikasi.
+**Ekstensi browser:** lihat [Memasang dan menghubungkannya](#install-and-connect-it): [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj).
 
 Diperlukan Windows 10 atau 11 (64-bit) dengan runtime WebView2, yang sudah tersedia di keduanya. Brankas disimpan di `%LOCALAPPDATA%\com.cloudbird.openpassword`.
 

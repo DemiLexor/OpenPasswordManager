@@ -106,7 +106,6 @@
 1. [برنامهٔ OpenPassword](https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe) را نصب کنید و گاوصندوق خود را بسازید.
 2. در برنامه، **Settings › Browser extension** (تنظیمات › افزونهٔ مرورگر) را باز کنید و **Chrome and Edge integration** (یکپارچگی با Chrome و Edge) را روشن کنید.
 3. افزونه را از **[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)** اضافه کنید. Edge و Brave هم می‌توانند آن را از همان‌جا نصب کنند.
-   تا وقتی بررسی Google تمام نشده، از نسخه‌ای که همراه برنامه می‌آید استفاده کنید: در همان صفحهٔ تنظیمات **Open folder** (باز کردن پوشه) را بزنید، به `chrome://extensions` بروید، **حالت برنامه‌نویس** را روشن کنید، **بارگیری بسته‌بندی‌نشده** را انتخاب کنید و آن پوشه را برگزینید.
 4. روی نماد OpenPassword در نوار ابزار کلیک کنید (با نماد پازل آن را سنجاق کنید) و **Connect** (اتصال) را بزنید. برنامه یک کد نشان می‌دهد: اگر در هر دو یکسان بود، در برنامه **Allow** (اجازه) را بزنید.
 
 همین. نماد نشان می‌دهد برای سایتی که در آن هستید چند اطلاعات ورود دارید، یا وقتی برنامه قفل است یک قفل 🔒 نشان می‌دهد.
@@ -188,7 +187,7 @@ ssh -T git@github.com                       # signed by the key stored in your v
 
 نخستین باری که آن را باز می‌کنید، OpenPassword گاوصندوق و **Secret Key** شما را می‌سازد. Emergency Kit را چاپ یا ذخیره کنید: بدون رمز عبور اصلی و Secret Key هیچ‌کس، حتی خود شما، نمی‌تواند گاوصندوق را باز کند.
 
-**افزونهٔ مرورگر:** [نصب و اتصال](#install-and-connect-it) را ببینید: از [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)، یا نسخه‌ای که همراه برنامه می‌آید.
+**افزونهٔ مرورگر:** [نصب و اتصال](#install-and-connect-it) را ببینید: از [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj).
 
 به Windows 10 یا 11 (۶۴ بیتی) با محیط اجرای WebView2 نیاز دارد که هر دو از پیش آن را دارند. گاوصندوق در `%LOCALAPPDATA%\com.cloudbird.openpassword` نگهداری می‌شود.
 

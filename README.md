@@ -104,7 +104,6 @@ The OpenPassword extension fills your logins, passkeys and one-time codes in **C
 1. Install the [OpenPassword app](https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe) and create your vault.
 2. In the app, open **Settings › Browser extension** and turn on **Chrome and Edge integration**.
 3. Add the extension from the **[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)**. Edge and Brave can install it from there too.
-   Until Google finishes reviewing it, use the copy that comes with the app: press **Open folder** in that same settings page, go to `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked** and pick the folder.
 4. Click the OpenPassword icon in the toolbar (pin it with the puzzle icon) and press **Connect**. The app shows a code: if it's the same in both, press **Allow** in the app.
 
 That's it. The icon shows how many logins you have for the site you're on, or a padlock 🔒 while the app is locked.
@@ -174,7 +173,7 @@ The whole design, including what OpenPassword can't protect you from, is in [doc
 
 The first time you open it, OpenPassword creates your vault and your **Secret Key**. Print or save the Emergency Kit: without the master password and the Secret Key nobody, not even you, can open the vault.
 
-**Browser extension:** see [Install and connect it](#install-and-connect-it): [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj), or the copy that comes with the app.
+**Browser extension:** see [Install and connect it](#install-and-connect-it): [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj).
 
 It needs Windows 10 or 11 (64-bit) with the WebView2 runtime, which both already include. The vault lives in `%LOCALAPPDATA%\com.cloudbird.openpassword`.
 

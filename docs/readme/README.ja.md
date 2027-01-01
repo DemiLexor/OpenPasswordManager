@@ -104,7 +104,6 @@ OpenPassword 拡張機能は、**Chrome、Edge、Brave** などの Chromium 系�
 1. [OpenPassword アプリ](https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe)をインストールし、保管庫を作成します。
 2. アプリで **Settings › Browser extension**（設定 › ブラウザー拡張機能）を開き、**Chrome and Edge integration**（Chrome と Edge の連携）をオンにします。
 3. **[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)** から拡張機能を追加します。Edge と Brave でもそこからインストールできます。
-   Google の審査が終わるまでは、アプリに付属しているコピーを使ってください。同じ設定ページで **Open folder**（フォルダーを開く）を押し、`chrome://extensions` を開いて**デベロッパー モード**をオンにし、**パッケージ化されていない拡張機能を読み込む**を選んでそのフォルダーを指定します。
 4. ツールバーの OpenPassword アイコンをクリックし（パズルのアイコンから固定できます）、**Connect**（接続）を押します。アプリにコードが表示されるので、両方で同じなら、アプリで **Allow**（許可）を押します。
 
 これで完了です。アイコンには、開いているサイトのログイン情報の数が表示されます。アプリがロックされている間は南京錠 🔒 が表示されます。
@@ -174,7 +173,7 @@ OpenPassword が防げないことも含めた設計の全体は [docs/SECURITY.
 
 初めて起動すると、OpenPassword が保管庫と **Secret Key** を作成します。Emergency Kit を印刷または保存してください。マスターパスワードと Secret Key がなければ、あなた自身を含めて誰も保管庫を開けません。
 
-**ブラウザー拡張機能：** [インストールと接続](#install-and-connect-it)をご覧ください。[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj) から、またはアプリに付属のコピーを使ってインストールできます。
+**ブラウザー拡張機能：** [インストールと接続](#install-and-connect-it)をご覧ください。[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj) からインストールできます。
 
 動作には Windows 10 または 11（64 ビット）と WebView2 ランタイムが必要ですが、どちらにも標準で含まれています。保管庫は `%LOCALAPPDATA%\com.cloudbird.openpassword` に保存されます。
 

@@ -354,8 +354,8 @@ extension ──Native Messaging──▶ OpenPassword.exe (host mode: relay onl
 * **Limits.** A page running script in the same origin (XSS) can read what is filled
   into its own fields, as with any password manager. The toolbar badge (number of logins
   for the current site) is computed by the app from the tab URL, which never leaves the
-  computer. The extension is loaded unpacked
-  until it is published on the Chrome Web Store. Remote ("server") mode is not
+  computer. The extension is installed from the Chrome Web Store (the unpacked copy in
+  `apps/extension` is for development only). Remote ("server") mode is not
   implemented: it will reuse the same end-to-end channel once the sync server exists.
 * **Tested end to end** in real Chrome against an isolated QA build (`tools/extension-e2e`).
 ### LAN sync

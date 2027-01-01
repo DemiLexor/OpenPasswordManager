@@ -1226,7 +1226,7 @@ pub fn run() {
             browser::browser_status,
             browser::browser_pair_respond,
             browser::browser_revoke,
-            browser::browser_open_extension_dir,
+            browser::browser_open_store,
             attachments::attachment_add,
             attachments::attachment_save,
             attachments::attachment_remove,

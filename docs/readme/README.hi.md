@@ -104,7 +104,6 @@ OpenPassword एक्सटेंशन **Chrome, Edge, Brave** और दू�
 1. [OpenPassword ऐप](https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe) इंस्टॉल करें और अपना वॉल्ट बनाएँ।
 2. ऐप में **Settings › Browser extension** (सेटिंग्स › ब्राउज़र एक्सटेंशन) खोलें और **Chrome and Edge integration** (Chrome और Edge इंटीग्रेशन) चालू करें।
 3. **[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)** से एक्सटेंशन जोड़ें। Edge और Brave भी इसे वहीं से इंस्टॉल कर सकते हैं।
-   जब तक Google इसकी समीक्षा पूरी नहीं कर लेता, ऐप के साथ आने वाली कॉपी इस्तेमाल करें: उसी सेटिंग्स पेज में **Open folder** (फ़ोल्डर खोलें) दबाएँ, `chrome://extensions` पर जाएँ, **Developer mode** (डेवलपर मोड) चालू करें, **Load unpacked** (अनपैक्ड लोड करें) चुनें और वह फ़ोल्डर चुनें।
 4. टूलबार में OpenPassword आइकन पर क्लिक करें (पज़ल आइकन से इसे पिन करें) और **Connect** (कनेक्ट करें) दबाएँ। ऐप एक कोड दिखाता है: अगर दोनों जगह वही है, तो ऐप में **Allow** (अनुमति दें) दबाएँ।
 
 बस इतना ही। आइकन दिखाता है कि जिस साइट पर आप हैं उसके लिए आपके पास कितने लॉगिन हैं, या ऐप लॉक होने पर एक ताला 🔒।
@@ -174,7 +173,7 @@ ssh -T git@github.com                       # signed by the key stored in your v
 
 पहली बार खोलने पर OpenPassword आपका वॉल्ट और आपकी **Secret Key** बनाता है। Emergency Kit प्रिंट करें या सेव करें: मास्टर पासवर्ड और Secret Key के बिना कोई भी, यहाँ तक कि आप भी, वॉल्ट नहीं खोल सकता।
 
-**ब्राउज़र एक्सटेंशन:** देखें [इंस्टॉल करें और कनेक्ट करें](#install-and-connect-it): [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj), या ऐप के साथ आने वाली कॉपी।
+**ब्राउज़र एक्सटेंशन:** देखें [इंस्टॉल करें और कनेक्ट करें](#install-and-connect-it): [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj) से इंस्टॉल करें।
 
 इसके लिए WebView2 रनटाइम के साथ Windows 10 या 11 (64-बिट) चाहिए, जो दोनों में पहले से शामिल है। वॉल्ट `%LOCALAPPDATA%\com.cloudbird.openpassword` में रहता है।
 

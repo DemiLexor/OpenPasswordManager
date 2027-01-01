@@ -104,7 +104,6 @@
 1. Установите [приложение OpenPassword](https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe) и создайте хранилище.
 2. В приложении откройте **Settings › Browser extension** (Настройки › Расширение для браузера) и включите **Chrome and Edge integration** (интеграция с Chrome и Edge).
 3. Добавьте расширение из **[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)**. Edge и Brave тоже могут установить его оттуда.
-   Пока Google не завершит проверку, используйте копию, которая поставляется вместе с приложением: нажмите **Open folder** (Открыть папку) на той же странице настроек, перейдите на `chrome://extensions`, включите **Режим разработчика**, выберите **Загрузить распакованное расширение** и укажите эту папку.
 4. Щёлкните значок OpenPassword на панели инструментов (закрепите его через значок пазла) и нажмите **Connect** (Подключить). Приложение покажет код: если он совпадает в обоих местах, нажмите **Allow** (Разрешить) в приложении.
 
 Готово. Значок показывает, сколько у вас логинов для открытого сайта, или замок 🔒, пока приложение заблокировано.
@@ -174,7 +173,7 @@ ssh -T git@github.com                       # signed by the key stored in your v
 
 При первом запуске OpenPassword создаёт ваше хранилище и ваш **Secret Key**. Распечатайте или сохраните Emergency Kit: без мастер-пароля и Secret Key никто, даже вы, не сможет открыть хранилище.
 
-**Расширение для браузера:** см. [Установка и подключение](#install-and-connect-it): [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj) или копия, которая поставляется вместе с приложением.
+**Расширение для браузера:** см. [Установка и подключение](#install-and-connect-it): [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj).
 
 Требуется Windows 10 или 11 (64-бит) со средой выполнения WebView2, которая уже входит в обе системы. Хранилище находится в `%LOCALAPPDATA%\com.cloudbird.openpassword`.
 

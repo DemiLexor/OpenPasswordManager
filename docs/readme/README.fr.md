@@ -104,7 +104,6 @@ L'extension OpenPassword remplit vos identifiants, clés d'accès et codes à us
 1. Installez l'[application OpenPassword](https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe) et créez votre coffre.
 2. Dans l'application, ouvrez **Settings › Browser extension** (Paramètres › Extension de navigateur) et activez **Chrome and Edge integration** (intégration Chrome et Edge).
 3. Ajoutez l'extension depuis le **[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)**. Edge et Brave peuvent aussi l'installer depuis là.
-   En attendant que Google termine son examen, utilisez la copie fournie avec l'application : appuyez sur **Open folder** (Ouvrir le dossier) dans cette même page de paramètres, allez sur `chrome://extensions`, activez le **Mode développeur**, choisissez **Charger l'extension non empaquetée** et sélectionnez le dossier.
 4. Cliquez sur l'icône OpenPassword dans la barre d'outils (épinglez-la avec l'icône en forme de puzzle) et appuyez sur **Connect** (Connecter). L'application affiche un code : s'il est identique des deux côtés, appuyez sur **Allow** (Autoriser) dans l'application.
 
 C'est tout. L'icône indique combien d'identifiants vous avez pour le site sur lequel vous êtes, ou un cadenas 🔒 tant que l'application est verrouillée.
@@ -174,7 +173,7 @@ L'ensemble de la conception, y compris ce contre quoi OpenPassword ne peut pas v
 
 Au premier lancement, OpenPassword crée votre coffre et votre **Secret Key**. Imprimez ou enregistrez l'Emergency Kit : sans le mot de passe principal et la Secret Key, personne, pas même vous, ne peut ouvrir le coffre.
 
-**Extension de navigateur :** voir [Installer et connecter l'extension](#install-and-connect-it) : [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj), ou la copie fournie avec l'application.
+**Extension de navigateur :** voir [Installer et connecter l'extension](#install-and-connect-it) : [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj).
 
 Il faut Windows 10 ou 11 (64 bits) avec le runtime WebView2, que les deux incluent déjà. Le coffre se trouve dans `%LOCALAPPDATA%\com.cloudbird.openpassword`.
 

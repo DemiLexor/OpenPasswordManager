@@ -104,7 +104,6 @@ L'estensione di OpenPassword compila accessi, passkey e codici monouso in **Chro
 1. Installa l'[app OpenPassword](https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe) e crea la tua cassaforte.
 2. Nell'app, apri **Settings › Browser extension** (Impostazioni › Estensione per il browser) e attiva **Chrome and Edge integration** (integrazione con Chrome ed Edge).
 3. Aggiungi l'estensione dal **[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)**. Anche Edge e Brave possono installarla da lì.
-   Finché Google non ha terminato la revisione, usa la copia inclusa nell'app: premi **Open folder** (Apri cartella) nella stessa pagina delle impostazioni, vai su `chrome://extensions`, attiva la **Modalità sviluppatore**, scegli **Carica estensione non pacchettizzata** e seleziona la cartella.
 4. Fai clic sull'icona di OpenPassword nella barra degli strumenti (fissala con l'icona del puzzle) e premi **Connect** (Connetti). L'app mostra un codice: se è uguale in entrambi, premi **Allow** (Consenti) nell'app.
 
 Fatto. L'icona mostra quanti accessi hai per il sito in cui ti trovi, oppure un lucchetto 🔒 mentre l'app è bloccata.
@@ -174,7 +173,7 @@ L'intero progetto, compreso ciò da cui OpenPassword non può proteggerti, è de
 
 Al primo avvio, OpenPassword crea la tua cassaforte e la tua **Secret Key**. Stampa o salva l'Emergency Kit: senza la password principale e la Secret Key nessuno, nemmeno tu, può aprire la cassaforte.
 
-**Estensione per il browser:** vedi [Installarla e collegarla](#install-and-connect-it): [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj), oppure la copia inclusa nell'app.
+**Estensione per il browser:** vedi [Installarla e collegarla](#install-and-connect-it): [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj).
 
 Richiede Windows 10 o 11 (64 bit) con il runtime WebView2, già incluso in entrambi. La cassaforte si trova in `%LOCALAPPDATA%\com.cloudbird.openpassword`.
 

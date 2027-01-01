@@ -104,7 +104,6 @@ A extensão do OpenPassword preenche seus logins, chaves de acesso e códigos de
 1. Instale o [aplicativo OpenPassword](https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe) e crie seu cofre.
 2. No aplicativo, abra **Settings › Browser extension** (Configurações › Extensão de navegador) e ative **Chrome and Edge integration** (integração com Chrome e Edge).
 3. Adicione a extensão pela **[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)**. O Edge e o Brave também podem instalá-la de lá.
-   Até o Google terminar a análise, use a cópia que vem com o aplicativo: pressione **Open folder** (Abrir pasta) nessa mesma página de configurações, acesse `chrome://extensions`, ative o **Modo do desenvolvedor**, escolha **Carregar sem compactação** e selecione a pasta.
 4. Clique no ícone do OpenPassword na barra de ferramentas (fixe-o com o ícone de quebra-cabeça) e pressione **Connect** (Conectar). O aplicativo mostra um código: se for igual nos dois, pressione **Allow** (Permitir) no aplicativo.
 
 Pronto. O ícone mostra quantos logins você tem para o site em que está, ou um cadeado 🔒 enquanto o aplicativo estiver bloqueado.
@@ -174,7 +173,7 @@ O projeto completo, incluindo aquilo contra o que o OpenPassword não consegue p
 
 Na primeira vez que você o abrir, o OpenPassword cria seu cofre e sua **Secret Key**. Imprima ou salve o Emergency Kit: sem a senha mestra e a Secret Key ninguém, nem mesmo você, consegue abrir o cofre.
 
-**Extensão de navegador:** veja [Instalar e conectar](#install-and-connect-it): [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj), ou a cópia que vem com o aplicativo.
+**Extensão de navegador:** veja [Instalar e conectar](#install-and-connect-it): [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj).
 
 É necessário o Windows 10 ou 11 (64 bits) com o runtime WebView2, que ambos já incluem. O cofre fica em `%LOCALAPPDATA%\com.cloudbird.openpassword`.
 

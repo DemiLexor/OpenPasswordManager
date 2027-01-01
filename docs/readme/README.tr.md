@@ -104,7 +104,6 @@ OpenPassword uzantısı, oturum açma bilgilerinizi, geçiş anahtarlarınızı 
 1. [OpenPassword uygulamasını](https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe) kurun ve kasanızı oluşturun.
 2. Uygulamada **Settings › Browser extension** (Ayarlar › Tarayıcı uzantısı) bölümünü açın ve **Chrome and Edge integration** seçeneğini açın.
 3. Uzantıyı **[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)**'dan ekleyin. Edge ve Brave de onu oradan kurabilir.
-   Google incelemeyi bitirene kadar uygulamayla birlikte gelen kopyayı kullanın: aynı ayarlar sayfasında **Open folder** (Klasörü aç) düğmesine basın, `chrome://extensions` adresine gidin, **Geliştirici modu**'nu açın, **Paketlenmemiş öğe yükle**'yi seçin ve klasörü belirleyin.
 4. Araç çubuğundaki OpenPassword simgesine tıklayın (yapboz simgesiyle sabitleyin) ve **Connect** (Bağlan) düğmesine basın. Uygulama bir kod gösterir: ikisinde de aynıysa uygulamada **Allow** (İzin ver) düğmesine basın.
 
 Bu kadar. Simge, bulunduğunuz site için kaç oturum açma bilginiz olduğunu ya da uygulama kilitliyken bir asma kilit 🔒 gösterir.
@@ -174,7 +173,7 @@ OpenPassword'ün sizi neye karşı koruyamadığı da dahil olmak üzere tüm ta
 
 İlk açtığınızda OpenPassword kasanızı ve **Secret Key**'inizi oluşturur. Emergency Kit'i yazdırın veya kaydedin: ana parola ve Secret Key olmadan hiç kimse, siz bile, kasayı açamaz.
 
-**Tarayıcı uzantısı:** bkz. [Kurulum ve bağlantı](#install-and-connect-it): [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj) veya uygulamayla birlikte gelen kopya.
+**Tarayıcı uzantısı:** bkz. [Kurulum ve bağlantı](#install-and-connect-it): [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj).
 
 Windows 10 veya 11 (64 bit) ve WebView2 çalışma zamanı gerekir; ikisinde de zaten bulunur. Kasa `%LOCALAPPDATA%\com.cloudbird.openpassword` konumunda durur.
 

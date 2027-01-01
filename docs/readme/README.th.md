@@ -104,7 +104,6 @@
 1. ติดตั้ง[แอป OpenPassword](https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe) และสร้างห้องนิรภัยของคุณ
 2. ในแอป เปิด **Settings › Browser extension** (การตั้งค่า › ส่วนขยายเบราว์เซอร์) แล้วเปิด **Chrome and Edge integration** (การผสานรวมกับ Chrome และ Edge)
 3. เพิ่มส่วนขยายจาก **[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)** โดย Edge และ Brave ก็ติดตั้งจากที่นั่นได้เช่นกัน
-   ระหว่างที่ Google ยังตรวจสอบไม่เสร็จ ให้ใช้สำเนาที่มาพร้อมกับแอป: กด **Open folder** (เปิดโฟลเดอร์) ในหน้าการตั้งค่าเดียวกันนั้น ไปที่ `chrome://extensions` เปิด **Developer mode** (โหมดนักพัฒนาซอฟต์แวร์) เลือก **Load unpacked** (โหลดส่วนขยายที่แตกไฟล์แล้ว) และเลือกโฟลเดอร์นั้น
 4. คลิกไอคอน OpenPassword บนแถบเครื่องมือ (ปักหมุดได้ผ่านไอคอนจิ๊กซอว์) แล้วกด **Connect** (เชื่อมต่อ) แอปจะแสดงรหัส: หากรหัสตรงกันทั้งสองฝั่ง ให้กด **Allow** (อนุญาต) ในแอป
 
 เท่านี้ก็เรียบร้อย ไอคอนจะแสดงจำนวนข้อมูลเข้าสู่ระบบที่คุณมีสำหรับเว็บไซต์ที่เปิดอยู่ หรือแสดงแม่กุญแจ 🔒 เมื่อแอปถูกล็อก
@@ -174,7 +173,7 @@ ssh -T git@github.com                       # signed by the key stored in your v
 
 เมื่อเปิดครั้งแรก OpenPassword จะสร้างห้องนิรภัยและ **Secret Key** ของคุณ โปรดพิมพ์หรือบันทึก Emergency Kit ไว้ เพราะหากไม่มีรหัสผ่านหลักและ Secret Key จะไม่มีใครเปิดห้องนิรภัยได้ แม้แต่ตัวคุณเอง
 
-**ส่วนขยายเบราว์เซอร์:** ดู[ติดตั้งและเชื่อมต่อ](#install-and-connect-it): จาก [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj) หรือสำเนาที่มาพร้อมกับแอป
+**ส่วนขยายเบราว์เซอร์:** ดู[ติดตั้งและเชื่อมต่อ](#install-and-connect-it): จาก [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)
 
 ต้องใช้ Windows 10 หรือ 11 (64 บิต) ที่มี WebView2 runtime ซึ่งมีมาให้แล้วในทั้งสองเวอร์ชัน ห้องนิรภัยจะเก็บอยู่ที่ `%LOCALAPPDATA%\com.cloudbird.openpassword`
 

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { listen } from '@tauri-apps/api/event';
-import { Copy, FolderOpen, Globe, ShieldCheck, Trash2 } from 'lucide-react';
+import { ExternalLink, Globe, ShieldCheck, Trash2 } from 'lucide-react';
 import { api } from '../api';
 import { useI18n } from '../i18n';
 import type { BrowserStatus, Settings } from '../types';
@@ -41,25 +41,16 @@ export function BrowserSection({ settings, update }: { settings: Settings; updat
               <ol className="browser-steps">
                 <li>{t.browserStep1}</li>
                 <li>{t.browserStep2}</li>
-                <li>{t.browserStep3}</li>
-                <li>{t.browserStep4}</li>
               </ol>
             </div>
             <div className="setting-row">
               <span className="grow">
-                {t.browserFolder}
-                <div className="muted small" style={{ wordBreak: 'break-all' }}>{status?.extensionDir ?? t.browserFolderMissing}</div>
+                {t.browserStore}
+                <div className="muted small">{t.browserStoreNote}</div>
               </span>
-              {status?.extensionDir && (
-                <>
-                  <button className="btn" onClick={() => navigator.clipboard.writeText(status.extensionDir!).then(() => showToast(t.browserPathCopied))}>
-                    <Copy size={14} />
-                  </button>
-                  <button className="btn" onClick={() => api.browserOpenExtensionDir().catch(() => showToast(t.error))}>
-                    <FolderOpen size={14} /> {t.browserOpenFolder}
-                  </button>
-                </>
-              )}
+              <button className="btn primary" onClick={() => api.browserOpenStore().catch(() => showToast(t.error))}>
+                <ExternalLink size={14} /> {t.browserGetExtension}
+              </button>
             </div>
             <div className="setting-row">
               <span className="grow">{t.browserPairings}</span>

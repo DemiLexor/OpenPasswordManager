@@ -104,7 +104,6 @@ OpenPassword-tillägget fyller i dina inloggningar, passkeys och engångskoder i
 1. Installera [OpenPassword-appen](https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe) och skapa ditt valv.
 2. Öppna **Settings › Browser extension** (Inställningar › Webbläsartillägg) i appen och slå på **Chrome and Edge integration**.
 3. Lägg till tillägget från **[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)**. Edge och Brave kan också installera det därifrån.
-   Tills Google har granskat klart använder du kopian som följer med appen: tryck på **Open folder** (Öppna mapp) på samma inställningssida, gå till `chrome://extensions`, slå på **Utvecklarläge**, välj **Läs in okomprimerat tillägg** och välj mappen.
 4. Klicka på OpenPassword-ikonen i verktygsfältet (fäst den med pusselikonen) och tryck på **Connect** (Anslut). Appen visar en kod: om den är densamma på båda ställena trycker du på **Allow** (Tillåt) i appen.
 
 Klart. Ikonen visar hur många inloggningar du har för webbplatsen du är på, eller ett hänglås 🔒 medan appen är låst.
@@ -174,7 +173,7 @@ Hela designen, inklusive vad OpenPassword inte kan skydda dig mot, finns i [docs
 
 Första gången du öppnar det skapar OpenPassword ditt valv och din **Secret Key**. Skriv ut eller spara ditt Emergency Kit: utan huvudlösenordet och din Secret Key kan ingen, inte ens du, öppna valvet.
 
-**Webbläsartillägg:** se [Installera och anslut](#install-and-connect-it): [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj), eller kopian som följer med appen.
+**Webbläsartillägg:** se [Installera och anslut](#install-and-connect-it): [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj).
 
 Det kräver Windows 10 eller 11 (64-bitars) med WebView2-körningen, som båda redan har. Valvet ligger i `%LOCALAPPDATA%\com.cloudbird.openpassword`.
 

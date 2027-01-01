@@ -104,7 +104,6 @@ OpenPassword 扩展可在 **Chrome、Edge、Brave** 及其他 Chromium 内核浏
 1. 安装 [OpenPassword 应用](https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe)并创建你的密码库。
 2. 在应用中打开 **Settings › Browser extension**（设置 › 浏览器扩展），开启 **Chrome and Edge integration**（Chrome 和 Edge 集成）。
 3. 从 **[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)** 添加扩展。Edge 和 Brave 也可以从那里安装。
-   在 Google 完成审核之前，请使用应用自带的副本：在同一设置页面中点击 **Open folder**（打开文件夹），打开 `chrome://extensions`，开启**开发者模式**，选择**加载已解压的扩展程序**并选中该文件夹。
 4. 点击工具栏中的 OpenPassword 图标（可通过拼图图标将其固定），然后点击 **Connect**（连接）。应用会显示一个代码：如果两边的代码一致，请在应用中点击 **Allow**（允许）。
 
 就这么简单。图标会显示你在当前网站拥有的登录信息数量；应用锁定时则显示挂锁 🔒。
@@ -174,7 +173,7 @@ ssh -T git@github.com                       # signed by the key stored in your v
 
 首次打开时，OpenPassword 会创建你的密码库和 **Secret Key**。请打印或保存 Emergency Kit：没有主密码和 Secret Key，任何人（包括你自己）都无法打开密码库。
 
-**浏览器扩展：** 请参阅[安装并连接](#install-and-connect-it)：可从 [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj) 安装，或使用应用自带的副本。
+**浏览器扩展：** 请参阅[安装并连接](#install-and-connect-it)：可从 [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj) 安装。
 
 需要 Windows 10 或 11（64 位）及 WebView2 运行时，两个系统均已自带。密码库位于 `%LOCALAPPDATA%\com.cloudbird.openpassword`。
 

@@ -15,7 +15,7 @@ native-messaging host only accepts the extension ids listed in `EXTENSION_IDS`
 
 1. Developer dashboard → **New item** → upload the zip and **save it as a draft**. Don't submit it yet.
 2. Copy the item id (32 letters) from the dashboard and add it to `EXTENSION_IDS`. Keep the existing id: it belongs
-   to the unpacked copy installed with the app.
+   to the unpacked development copy (`apps/extension`, fixed by the manifest `key`).
 3. Publish a desktop release with that change, so the reviewer can connect the extension.
 4. Fill in the listing (below) and **submit for review**.
 

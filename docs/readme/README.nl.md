@@ -104,7 +104,6 @@ De OpenPassword-extensie vult je logins, passkeys en eenmalige codes in in **Chr
 1. Installeer de [OpenPassword-app](https://github.com/DemiLexor/OpenPasswordManager/releases/latest/download/OpenPassword-Setup-x64.exe) en maak je kluis aan.
 2. Open in de app **Settings › Browser extension** (Instellingen › Browserextensie) en zet **Chrome and Edge integration** aan.
 3. Voeg de extensie toe vanuit de **[Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj)**. Edge en Brave kunnen hem daar ook installeren.
-   Tot Google de beoordeling heeft afgerond, gebruik je de kopie die bij de app zit: druk op **Open folder** (Map openen) op diezelfde instellingenpagina, ga naar `chrome://extensions`, zet de **Ontwikkelaarsmodus** aan, kies **Uitgepakte extensie laden** en selecteer de map.
 4. Klik op het OpenPassword-pictogram in de werkbalk (zet het vast met het puzzelstukje) en druk op **Connect** (Verbinden). De app toont een code: als die in beide hetzelfde is, druk je in de app op **Allow** (Toestaan).
 
 Klaar. Het pictogram toont hoeveel logins je hebt voor de site waar je bent, of een hangslot 🔒 zolang de app vergrendeld is.
@@ -174,7 +173,7 @@ Het volledige ontwerp, inclusief waartegen OpenPassword je niet kan beschermen, 
 
 De eerste keer dat je het opent, maakt OpenPassword je kluis en je **Secret Key** aan. Druk de Emergency Kit af of sla hem op: zonder het hoofdwachtwoord en de Secret Key kan niemand, zelfs jij niet, de kluis openen.
 
-**Browserextensie:** zie [Installeren en verbinden](#install-and-connect-it): [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj), of de kopie die bij de app zit.
+**Browserextensie:** zie [Installeren en verbinden](#install-and-connect-it): [Chrome Web Store](https://chromewebstore.google.com/detail/gdfhhgijdnbjbjgjjidbamhiehiedhnj).
 
 Je hebt Windows 10 of 11 (64-bits) nodig met de WebView2-runtime, die beide al bevatten. De kluis staat in `%LOCALAPPDATA%\com.cloudbird.openpassword`.
 
