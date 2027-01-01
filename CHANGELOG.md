@@ -2,6 +2,13 @@
 
 OpenPassword is developed by CloudBird Technologies.
 
+## 0.2.1 — 2026-12-31
+
+- Settings › Browser extension: the extension is now installed from the Chrome Web Store (**Get the extension**
+  button). The "Developer mode / Load unpacked" steps and the extension folder are gone, and the installer no longer
+  ships that folder.
+- Security: `zbus` 5.19.3 (RUSTSEC-2026-0752, Linux D-Bus deadlock).
+
 ## 0.2.0 — 2026-12-31
 
 ### Browser extension 0.2.0 (submitted to the Chrome Web Store)
